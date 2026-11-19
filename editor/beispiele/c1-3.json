@@ -7,7 +7,9 @@
   "font": "pixel",
   "shape": "eckig",
   "hero": "logo",
-  "heroImg": ""
+  "heroImg": "",
+  "theme": "grid",
+  "divider": "linie"
  },
  "kicker": "HACKER-CHALLENGE · LEVEL 1.3",
  "title": "Funktions-Hacks",
@@ -531,7 +533,8 @@
      },
      "tips": [],
      "solution": "",
-     "img": ""
+     "img": "",
+     "tag": "Lesen"
     }
    ]
   },

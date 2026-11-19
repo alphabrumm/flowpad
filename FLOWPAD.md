@@ -180,6 +180,9 @@ Zu jedem Level gibt es einen kniffeligen Übungs-Lernpfad: `C1-1_Challenge_Forme
 Aufgabentypen: Formel in eine Zelle schreiben, Diagramm bauen (nur im Diagramm lösbar), Diagramm lesen (Bild im Lernpfad → Formel),
 Ausfüllen (eine Formel, ausgefüllt; der Lernpfad holt sich die Tabelle mit `getSheet`, prüft, dass alle Zellen aus derselben Formel stammen,
 und rechnet mit MiniCalc und acht anderen Testbelegungen nach) und Kopf-Hacks ohne FlowPad. Fortschritt und XP merkt sich der Lernpfad.
+Alle vier gibt es zusätzlich im Stil „Hack the Grid“ als PathFinder-Lernpfad mit SCORM-Paket (Punkte an Moodle):
+`C1-1_…-PathFinder.html` (**KPJ6Y**), `C1-2_…` (**V7QVL**), `C1-3_…` (**FVY6W**), `C1-4_…` (**5TAG7**); Quelle `editor/beispiele/c1-*.json`,
+exportiert mit „für FlowPad“ (`api.buildForApp()`), SCORM-Pakete entstehen beim Bauen unter `dist/scorm/`.
 Die Seiten werden aus einer Aufgabenliste erzeugt; dabei werden alle Musterlösungen und typische falsche Lösungen mit FlowPads Engine gegengeprüft.
 
 ## Lernpfad-Editor (PathFinder)

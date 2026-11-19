@@ -7,7 +7,9 @@
   "font": "pixel",
   "shape": "eckig",
   "hero": "logo",
-  "heroImg": ""
+  "heroImg": "",
+  "theme": "grid",
+  "divider": "linie"
  },
  "kicker": "HACKER-CHALLENGE · LEVEL 1.4",
  "title": "WENN-Hacks",
@@ -460,7 +462,8 @@
      },
      "tips": [],
      "solution": "",
-     "img": ""
+     "img": "",
+     "tag": "Lesen"
     }
    ]
   },
