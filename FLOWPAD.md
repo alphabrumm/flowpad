@@ -106,6 +106,23 @@ Mit Skript: `FlowPad.sheet({...})`, `FlowPad.task({...})`, `FlowPad.select("D2")
 `FlowPad.onResult(r => …)`. Ergebnis: `{ type: "flowpad-result", cell, ok, how: "diagramm" | "formel", formula }` –
 gemeldet bei **Prüfen**, **DFD → Zelle** und wenn eine Formel direkt in eine Aufgabenzelle geschrieben wird.
 
+## FlowPad als probe-App (probe: Lernpfade, Challenges, Prüfungen)
+
+probe (probe.pandapy.de) bindet FlowPad als **probe-App mit eigener Adresse** ein (Protokoll „probe-app“, PathFinder `docs/PROBE-APPS.md`):
+probe öffnet `…/?probeapp=1` links neben einem Lernpfad bzw. bildschirmfüllend in einer Prüfung. Code: `js/probeapp.js`.
+
+- **Steckbrief** `probe-app.json` (Ereignisse, Vorlagen, Prüfungen, Design, **Demo-Lernpfad**). probe lädt ihn von der App (per CORS,
+  GitHub Pages erlaubt das); eine Kopie liegt in probe unter `apps/flowpad.json` – nach Änderungen dorthin kopieren.
+- **Ohne eigenen Speicher:** keine Projektliste, keine Dateien, keine Lernpfade – probe hält den Stand (Reiter mit Tabellen, Diagrammen, Aufgaben).
+- **Ereignisse:** `formel`, `funktion`, `wenn`, `absolut`, `fx-dfd`, `dfd-zelle`, `diagramm-ok`, `ablauf`.
+- **Vorlage** (Text): Tabelle ab A1 als Zeilen `| Artikel | Preis |`, einzelne Zellen `B6: 10%`, `Tabelle: Name`, `Format: B2:B4 eur; B6 pct`,
+  `Stil: A1:E1 kopf`, `Breite: A 110`, `Bearbeitbar: D2:E4`, für die Aufgabe `Zelle: D2`, `Modus: formel | diagramm`,
+  `Diagramm: leer | =Formel`, `Ansichten: tabelle, diagramm` – oder JSON wie die Lernpfad-Aktion `task`. Gleiche Tabelle = gleicher Reiter (Stand bleibt).
+- **Prüfung** (mit ` && ` verbunden, Teilpunkte): `D2: =B2*C2` (Formel oder Diagramm rechnet wie die Musterformel, mit Testwerten),
+  Zusatz `(formel)` bzw. `(diagramm)` (Diagramm muss die Regeln der Schulnotation einhalten). Im Lernpfad wird daraus die bekannte
+  Aufgabenkarte mit Rückmeldung; in Prüfungen (`exam`) gibt es keine Musterformel auf dem Gerät und keine Rückmeldung, bewertet wird
+  bei der Lehrkraft mit `check`.
+
 ## Lehrkraft-Modus
 
 `…/flowpad/?lehrkraft` zeigt beim Start alle Lernpfade unter `learn/9` … `learn/13` mit FlowCode, kopierbarem Link und „Öffnen“ (frische Kopie).

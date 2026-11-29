@@ -578,3 +578,8 @@ body:has(.grid.picking) .dfd-edit .f-pick { background: var(--glow); color: var(
 
 /* Als SCORM-Lernpaket: nur die Challenge des Pakets – keine anderen Projekte, Lernpfade oder Lehrkraft-Werkzeuge */
 body.scorm :is(#drawerNew, #drawerCode, #drawerOpen, #drawerShare, #drawerDemo, #drawerLpAdd, #drawerLpEdit, #drawerLpRemove, #drawerTeacher, #projectList, .lp-edit-fab) { display: none !important; }
+
+/* FlowPad als probe-App (?probeapp=1): probe hält den Stand – keine Projekte, Dateien, Lernpfade */
+body.probeapp :is(#drawerNew, #drawerCode, #drawerOpen, #drawerSave, #drawerShare, #drawerRename, #drawerDemo, #drawerLpAdd, #drawerLpEdit, #drawerLpRemove, #drawerTeacher, #drawerHelp, #projectList, #btnSave, #tgLp, .lp-edit-fab) { display: none !important; }
+body.probeapp .drawer-body > h2:first-of-type { display: none; }
+body.probeapp #projectName { pointer-events: none; }

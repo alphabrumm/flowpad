@@ -12,12 +12,14 @@ import { readLernpfadFile, loadLernpfadUrl, withBridge, titleOf, nameFromUrl } f
 import { scormStart, scormStub, scormMessage } from './scorm.js';
 import { normalizeCode, codeFormatError, resolveCode, codeOfUrl, loadLearnIndex } from './flowcode.js';
 import { sheetToXlsx, xlsxToSheet, isZip } from './zip.js';
+import { ProbeBridge } from './probeapp.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pref = { get(k, d) { try { const v = localStorage.getItem('flowpad.' + k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('flowpad.' + k, v); } catch (e) { } } };
 
 let project = null;          // aktuelles Projekt
+let probe = null;            // FlowPad als probe-App (?probeapp=1): probe hält den Stand, siehe probeapp.js
 let cell = 'A1';             // gewählte Zelle (für sie gilt das Diagramm)
 let undo = [], redo = [], lastDfdUndo = 0, dfdBefore = null;
 
@@ -48,6 +50,7 @@ let saveTimer = null;
 function touch(noUndoSnapshot) {
     syncTab();
     project.modified = Date.now();
+    if (probe) { probe.changed(); return; } // kein Speicher im Browser: der Stand geht an probe
     clearTimeout(saveTimer);
     $('#saved').textContent = '…';
     saveTimer = setTimeout(async () => { saveTimer = null; try { await Store.putProject(project); $('#saved').textContent = 'gespeichert'; } catch (e) { $('#saved').textContent = 'nicht gespeichert!'; console.error(e); } }, 200);
@@ -126,12 +129,14 @@ function labelOf(ref) {
 const grid = Grid($('#grid'), {
     getSheet: () => project.sheet,
     commit(a, raw) {
+        if (document.body.classList.contains('fp-readonly')) { toast('Nur ansehen – Änderungen werden nicht gespeichert.'); grid.refresh(); return; }
         pushUndo(); setCell(a, raw); afterSheetChange();
+        probe?.formula(raw);
         // Aufgabenzelle: nach dem Prüfen auf der Zelle bleiben, solange sie nicht gelöst ist (sonst verschwinden Auftrag und Tipp)
         const t = project.tasks?.[a];
         if (t && t.target && t.mode !== 'diagramm') setTimeout(() => { checkFormulaTask(a); if (!t.done && grid.selected !== a) grid.select(a); if (lastTaskMsg) grid.say(lastTaskMsg.html, lastTaskMsg.cls); }, 0);
     },
-    setMany(map) { pushUndo(); Object.entries(map).forEach(([a, v]) => setCell(a, v)); afterSheetChange(); },
+    setMany(map) { if (document.body.classList.contains('fp-readonly')) return; pushUndo(); Object.entries(map).forEach(([a, v]) => setCell(a, v)); afterSheetChange(); },
     onSelect(a) { showCell(a); },
     onFx() { openHandbuch(txt => grid.insertText(txt)); },
 });
@@ -232,6 +237,7 @@ $('#btnToDfd').addEventListener('click', async () => {
     grid.setMarks(new Set(Object.keys(project.dfds)));
     editor.setModel(model, { outRef: cell }); dfdBefore = JSON.stringify(model);
     editor.say(`Das ist das Datenflussdiagramm zu <code>${esc(raw)}</code>. Lies es von oben (Eingaben) nach unten (Ausgabe).`, 'good');
+    probe?.event('fx-dfd');
     if (layoutMode() === 'narrow') showView('diagramm');
 });
 $('#btnToCell').addEventListener('click', () => {
@@ -244,6 +250,7 @@ $('#btnToCell').addEventListener('click', () => {
     const old = project.sheet.cells[cell], oldIsF = typeof old === 'string' && old.trim().startsWith('=');
     pushUndo(); lastDfdUndo = Date.now();
     setCell(cell, f.text); afterSheetChange();
+    probe?.event('dfd-zelle');
     const v = grid.value(cell), shown = esc(E.display(v, (project.sheet.fmt || {})[cell]));
     const task = project.tasks?.[cell];
     if (task && task.target) {
@@ -266,6 +273,7 @@ $('#btnCheck').addEventListener('click', () => {
     const f = editor.formula(), model = editor.getModel();
     const err = DFD.ruleCheck(model, f);
     if (err) { editor.say('✗ ' + err, 'bad'); return; }
+    probe?.event('diagramm-ok');
     const task = project.tasks?.[cell], raw = project.sheet.cells[cell];
     const target = task?.target || (typeof raw === 'string' && raw.trim().startsWith('=') ? raw : null);
     if (!target) { editor.say(`Das Diagramm hält alle Regeln ein. In <b>${cell}</b> steht noch keine Formel zum Vergleichen – tippe auf <b>DFD → Zelle</b>, um es auszuprobieren.`, 'good'); return; }
@@ -353,7 +361,7 @@ function showTaskBar(t) {
     const ro = new ResizeObserver(() => placeTaskBar());
     ['#gridPane', '#dfdPane', '#left'].forEach(s => { const el = document.querySelector(s); if (el) ro.observe(el); });
 })();
-$('#btnFlow').addEventListener('click', () => editor.runFlow());
+$('#btnFlow').addEventListener('click', () => { if (!editor.flowing) probe?.event('ablauf'); editor.runFlow(); });
 // Diagrammkopf: Passt er nicht in eine Zeile, zeigen „fx → DFD“ und „DFD → Zelle“ nur ihre Symbole
 (() => {
     const head = document.querySelector('.dfd-head'); if (!head) return;
@@ -396,6 +404,7 @@ function checkFormulaTask(a) {
 function report(a, ok, how, formula) {
     const t = project.tasks?.[a]; if (t) { t.done = t.done || ok; touch(); if (a === cell) { showTaskBar(t); editor.setFormulaHidden(t.mode === 'formel' && !t.done); } }
     postToLernpfad({ type: 'flowpad-result', cell: a, ok, how, formula, task: t?.id });
+    probe?.reported();
 }
 
 // ================= Lernpfad =================
@@ -650,7 +659,7 @@ $('#tgLp').addEventListener('click', () => toggleView('lp'));
 async function openProject(p, opts) {
     project = Store.normalizeProject(p);
     if (!project.id) project.id = Store.newProject().id;
-    pref.set('last', project.id);
+    if (!probe) pref.set('last', project.id);
     $('#projectName').textContent = project.name;
     document.title = project.name + ' · FlowPad';
     showTab(project.tabs[project.tab].sel);
@@ -859,6 +868,22 @@ initTips($('#btnBulb'));
 // ================= Start =================
 async function start() {
     applyTheme();
+    // probe-App: kein eigener Speicher, keine Projekte und Lernpfade – probe schickt Stand und Aufgaben
+    if (ProbeBridge.wanted()) {
+        probe = new ProbeBridge({
+            open: async (p, sel) => { await openProject(p || Store.newProject('FlowPad'), { noSave: true }); $('#projectName').textContent = 'FlowPad'; if (sel && validCell(sel)) grid.select(sel); },
+            sheet: m => lernpfadAction({ action: 'sheet', ...m }),
+            task: m => lernpfadAction({ action: 'task', ...m }),
+            dfd: (c, term) => lernpfadAction({ action: 'dfd', cell: c, term }),
+            project: () => { syncTab(); return project; },
+            cell: () => cell,
+            toast: t => toast(esc(t)),
+            setReadonly: on => { document.body.classList.toggle('fp-readonly', !!on); $('#saved').textContent = on ? 'nur ansehen' : ''; },
+        });
+        await probe.start();
+        $('#loading').hidden = true;
+        return;
+    }
     Store.persist();
     const q = new URLSearchParams(location.search);
     const teacherStart = q.has('lehrkraft');
