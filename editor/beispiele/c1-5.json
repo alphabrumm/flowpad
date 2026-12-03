@@ -309,7 +309,7 @@
       "Erst den Zuschuss abziehen, dann teilen – dafür brauchst du Klammern.",
       "Gesamtkosten stehen in B5, der Zuschuss in B7, die Teilnehmer in B6."
      ],
-     "solution": "<code>=(B5-B7)/B6</code>",
+     "solution": "",
      "img": ""
     },
     {
@@ -367,7 +367,7 @@
       "Eine Pizza mit Lieferung kostet B9 + B10.",
       "Das mal die Anzahl der Personen (B6) – die Plus-Ellipse kommt zuerst, ihr Ergebnis fließt in die Mal-Ellipse."
      ],
-     "solution": "<code>=(B9+B10)*B6</code>",
+     "solution": "",
      "img": ""
     },
     {
@@ -417,7 +417,7 @@
       "Ganz unten im Diagramm steht die Funktion, die zuletzt rechnet.",
       "Stunden mal 60 ergibt Minuten – geteilt durch die Kilometer, gerundet auf 2 Stellen."
      ],
-     "solution": "<code>=RUNDEN(B2*60/B3;2)</code>",
+     "solution": "",
      "img": "",
      "tag": "Lesen"
     },
@@ -878,7 +878,7 @@
       "Drei Funktionen bekommen denselben Bereich B2:E2: SUMME, MAX und MIN.",
       "Von der Summe ziehst du erst das Maximum, dann das Minimum ab."
      ],
-     "solution": "<code>=SUMME(B2:E2)-MAX(B2:E2)-MIN(B2:E2)</code>",
+     "solution": "",
      "img": ""
     },
     {
@@ -956,7 +956,7 @@
       "Zwei Funktionen schauen auf die ganze Liga B2:E7.",
       "Bestes Ergebnis minus schlechtestes Ergebnis."
      ],
-     "solution": "<code>=MAX(B2:E7)-MIN(B2:E7)</code>",
+     "solution": "",
      "img": "",
      "tag": "Lesen"
     },
@@ -1282,7 +1282,7 @@
       "Zwei Entscheidungen hintereinander: Die zweite WENN-Ellipse steckt im Sonst-Zweig der ersten.",
       "Unter 45 heißt < 45, höchstens 60 heißt <= 60. Texte stehen in Anführungszeichen."
      ],
-     "solution": "<code>=WENN(C2&lt;45;\"Legende\";WENN(C2&lt;=60;\"geschafft\";\"Game over\"))</code>",
+     "solution": "",
      "img": ""
     },
     {

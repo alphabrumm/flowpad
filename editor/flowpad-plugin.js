@@ -160,7 +160,7 @@ XP: 30
       render(b, x) {
         const a = b.app || {}, ok = x.prog.solved[b.id];
         const buttons = `<button class="lp-btn alt" data-run="task">${a.kind === 'diagramm' ? '⬭ Diagramm-Aufgabe in FlowPad öffnen' : '▶ Aufgabe in FlowPad öffnen'}</button>`
-          + (!x.E() && a.kind === 'diagramm' && (x.prog.tries[b.id] || 0) >= 2 && !ok ? '<button class="lp-btn alt" data-run="solve">Lösung zeigen</button>' : '');
+          + (!x.E() && a.kind === 'diagramm' && (x.prog.tries[b.id] || 0) >= 2 && !ok && b.solution !== '' ? '<button class="lp-btn alt" data-run="solve">Lösung zeigen</button>' : '');
         const hint = `FlowPad prüft <b>${esc(a.cell || '?')}</b> gegen <b>${esc(a.target || '?')}</b> · ${a.kind === 'diagramm' ? 'als Diagramm' : 'als Formel'}${a.dfd === 'vorgegeben' ? ' · Diagramm wird gezeigt' : ''}${b.sheet?.cells ? ' · mit eigener Tabelle' : ''} <span style="opacity:.7">(⚙ zum Ändern)</span>`;
         return x.taskCard(b, { buttons, hint, where: a.tabelle ? '▦ ' + a.tabelle : '' });
       },
@@ -180,7 +180,7 @@ XP: 30
         { k: 'app.tabelle', l: 'Tabelle (Reiter in FlowPad)', t: 'text', help: 'optional, z. B. „LAN-Party“ – wird an der Aufgabe angezeigt' },
         { k: 'sheet', l: 'Eigene Tabelle für diese Aufgabe (optional)', t: 'fp-sheet' },
         { k: 'tips', l: 'Tipps (werden nacheinander aufgedeckt)', t: 'list', ph: 'Tipp', vis: 'tipsHide' },
-        { k: 'solution', l: 'Lösung zum Aufdecken (leer = keine)', t: 'text' },
+        { k: 'solution', l: 'Lösung zum Aufdecken (leer = keine – dann auch kein Lösungsdiagramm nach Fehlversuchen, z. B. für Challenges)', t: 'text' },
         { k: 'solHide', l: 'Lösung für Schüler sichtbar', t: 'shown', show: b => !!b.solution },
         { k: 'img', l: 'Bild oder GIF zur Aufgabe', t: 'image' }, XP,
       ],
