@@ -1,0 +1,128 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Rabatt-Check",
+ "tabs": [
+  {
+   "name": "Rabatt-Check",
+   "sheet": {
+    "rows": 12,
+    "cols": 7,
+    "cells": {
+     "A1": "Kunde",
+     "B1": "Mitglied",
+     "C1": "Geburtstag",
+     "D1": "Einkauf",
+     "E1": "genau ein Bonus?",
+     "F1": "Rabatt",
+     "A2": "Ali",
+     "B2": "ja",
+     "C2": "nein",
+     "D2": "35",
+     "A3": "Bea",
+     "B3": "ja",
+     "C3": "ja",
+     "D3": "18",
+     "A4": "Can",
+     "B4": "nein",
+     "C4": "ja",
+     "D4": "42",
+     "A5": "Dora",
+     "B5": "nein",
+     "C5": "nein",
+     "D5": "60",
+     "E2": "=XODER(B2=\"ja\";C2=\"ja\")",
+     "E3": "=XODER(B3=\"ja\";C3=\"ja\")",
+     "E4": "=XODER(B4=\"ja\";C4=\"ja\")",
+     "E5": "=XODER(B5=\"ja\";C5=\"ja\")",
+     "F2": "=WENN(UND(D2>=20;ODER(B2=\"ja\";C2=\"ja\"));\"10 %\";\"keiner\")",
+     "F3": "=WENN(UND(D3>=20;ODER(B3=\"ja\";C3=\"ja\"));\"10 %\";\"keiner\")",
+     "F4": "=WENN(UND(D4>=20;ODER(B4=\"ja\";C4=\"ja\"));\"10 %\";\"keiner\")",
+     "F5": "=WENN(UND(D5>=20;ODER(B5=\"ja\";C5=\"ja\"));\"10 %\";\"keiner\")",
+     "A7": "💡 XODER: entweder Mitglied oder Geburtstag – Bea hat beides, also",
+     "A8": "   FALSCH. Rabatt gibt es ab 20 € UND wenn mindestens ein Bonus (ODER)",
+     "A9": "   zutrifft – drei Funktionen ineinander."
+    },
+    "widths": {
+     "A": 90,
+     "B": 90,
+     "C": 100,
+     "D": 90,
+     "E": 140,
+     "F": 90
+    },
+    "fmt": {
+     "D2:D5": "eur"
+    },
+    "styles": {
+     "A1:F1": "head",
+     "A7": "note",
+     "A8": "note",
+     "A9": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 7,
+  "cells": {
+   "A1": "Kunde",
+   "B1": "Mitglied",
+   "C1": "Geburtstag",
+   "D1": "Einkauf",
+   "E1": "genau ein Bonus?",
+   "F1": "Rabatt",
+   "A2": "Ali",
+   "B2": "ja",
+   "C2": "nein",
+   "D2": "35",
+   "A3": "Bea",
+   "B3": "ja",
+   "C3": "ja",
+   "D3": "18",
+   "A4": "Can",
+   "B4": "nein",
+   "C4": "ja",
+   "D4": "42",
+   "A5": "Dora",
+   "B5": "nein",
+   "C5": "nein",
+   "D5": "60",
+   "E2": "=XODER(B2=\"ja\";C2=\"ja\")",
+   "E3": "=XODER(B3=\"ja\";C3=\"ja\")",
+   "E4": "=XODER(B4=\"ja\";C4=\"ja\")",
+   "E5": "=XODER(B5=\"ja\";C5=\"ja\")",
+   "F2": "=WENN(UND(D2>=20;ODER(B2=\"ja\";C2=\"ja\"));\"10 %\";\"keiner\")",
+   "F3": "=WENN(UND(D3>=20;ODER(B3=\"ja\";C3=\"ja\"));\"10 %\";\"keiner\")",
+   "F4": "=WENN(UND(D4>=20;ODER(B4=\"ja\";C4=\"ja\"));\"10 %\";\"keiner\")",
+   "F5": "=WENN(UND(D5>=20;ODER(B5=\"ja\";C5=\"ja\"));\"10 %\";\"keiner\")",
+   "A7": "💡 XODER: entweder Mitglied oder Geburtstag – Bea hat beides, also",
+   "A8": "   FALSCH. Rabatt gibt es ab 20 € UND wenn mindestens ein Bonus (ODER)",
+   "A9": "   zutrifft – drei Funktionen ineinander."
+  },
+  "widths": {
+   "A": 90,
+   "B": 90,
+   "C": 100,
+   "D": 90,
+   "E": 140,
+   "F": 90
+  },
+  "fmt": {
+   "D2:D5": "eur"
+  },
+  "styles": {
+   "A1:F1": "head",
+   "A7": "note",
+   "A8": "note",
+   "A9": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "logik-schwer"
+}

@@ -1,0 +1,112 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Achterbahn",
+ "tabs": [
+  {
+   "name": "Achterbahn",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Name",
+     "B1": "Größe (m)",
+     "C1": "Alter",
+     "D1": "darf fahren?",
+     "E1": "muss warten?",
+     "A2": "Ida",
+     "B2": "1,45",
+     "C2": "12",
+     "A3": "Jan",
+     "B3": "1,38",
+     "C3": "11",
+     "A4": "Kim",
+     "B4": "1,52",
+     "C4": "9",
+     "A5": "Leo",
+     "B5": "1,3",
+     "C5": "8",
+     "D2": "=UND(B2>=1,4;C2>=10)",
+     "D3": "=UND(B3>=1,4;C3>=10)",
+     "D4": "=UND(B4>=1,4;C4>=10)",
+     "D5": "=UND(B5>=1,4;C5>=10)",
+     "E2": "=NICHT(D2)",
+     "E3": "=NICHT(D3)",
+     "E4": "=NICHT(D4)",
+     "E5": "=NICHT(D5)",
+     "A7": "💡 Mitfahren darf nur, wer groß genug UND alt genug ist. NICHT dreht das",
+     "A8": "   Ergebnis um: Wer nicht fahren darf, muss warten."
+    },
+    "widths": {
+     "A": 90,
+     "B": 100,
+     "C": 70,
+     "D": 120,
+     "E": 120
+    },
+    "fmt": {
+     "B2:B5": "d2"
+    },
+    "styles": {
+     "A1:E1": "head",
+     "A7": "note",
+     "A8": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Name",
+   "B1": "Größe (m)",
+   "C1": "Alter",
+   "D1": "darf fahren?",
+   "E1": "muss warten?",
+   "A2": "Ida",
+   "B2": "1,45",
+   "C2": "12",
+   "A3": "Jan",
+   "B3": "1,38",
+   "C3": "11",
+   "A4": "Kim",
+   "B4": "1,52",
+   "C4": "9",
+   "A5": "Leo",
+   "B5": "1,3",
+   "C5": "8",
+   "D2": "=UND(B2>=1,4;C2>=10)",
+   "D3": "=UND(B3>=1,4;C3>=10)",
+   "D4": "=UND(B4>=1,4;C4>=10)",
+   "D5": "=UND(B5>=1,4;C5>=10)",
+   "E2": "=NICHT(D2)",
+   "E3": "=NICHT(D3)",
+   "E4": "=NICHT(D4)",
+   "E5": "=NICHT(D5)",
+   "A7": "💡 Mitfahren darf nur, wer groß genug UND alt genug ist. NICHT dreht das",
+   "A8": "   Ergebnis um: Wer nicht fahren darf, muss warten."
+  },
+  "widths": {
+   "A": 90,
+   "B": 100,
+   "C": 70,
+   "D": 120,
+   "E": 120
+  },
+  "fmt": {
+   "B2:B5": "d2"
+  },
+  "styles": {
+   "A1:E1": "head",
+   "A7": "note",
+   "A8": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "logik-einfach"
+}

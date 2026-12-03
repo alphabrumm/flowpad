@@ -1,0 +1,116 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Turmspringen",
+ "tabs": [
+  {
+   "name": "Turmspringen",
+   "sheet": {
+    "rows": 12,
+    "cols": 8,
+    "cells": {
+     "A1": "Springerin",
+     "B1": "Richter 1",
+     "C1": "Richter 2",
+     "D1": "Richter 3",
+     "E1": "Richter 4",
+     "F1": "Richter 5",
+     "G1": "Wertung",
+     "A2": "Ana",
+     "B2": "7",
+     "C2": "7,5",
+     "D2": "6,5",
+     "E2": "8",
+     "F2": "7",
+     "A3": "Bea",
+     "B3": "8,5",
+     "C3": "8",
+     "D3": "9",
+     "E3": "8",
+     "F3": "7,5",
+     "A4": "Cleo",
+     "B4": "6",
+     "C4": "6,5",
+     "D4": "6",
+     "E4": "9",
+     "F4": "6,5",
+     "G2": "=RUNDEN((SUMME(B2:F2)-MAX(B2:F2)-MIN(B2:F2))/3;2)",
+     "G3": "=RUNDEN((SUMME(B3:F3)-MAX(B3:F3)-MIN(B3:F3))/3;2)",
+     "G4": "=RUNDEN((SUMME(B4:F4)-MAX(B4:F4)-MIN(B4:F4))/3;2)",
+     "A6": "💡 Die beste und die schlechteste Wertung werden gestrichen, der Rest",
+     "A7": "   gemittelt und gerundet. Bei Cleo siehst du, warum: Die 9 eines",
+     "A8": "   Richters zählt nicht."
+    },
+    "widths": {
+     "A": 110,
+     "G": 90
+    },
+    "fmt": {
+     "G2:G4": "d2"
+    },
+    "styles": {
+     "A1:G1": "head",
+     "A6": "note",
+     "A7": "note",
+     "A8": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 8,
+  "cells": {
+   "A1": "Springerin",
+   "B1": "Richter 1",
+   "C1": "Richter 2",
+   "D1": "Richter 3",
+   "E1": "Richter 4",
+   "F1": "Richter 5",
+   "G1": "Wertung",
+   "A2": "Ana",
+   "B2": "7",
+   "C2": "7,5",
+   "D2": "6,5",
+   "E2": "8",
+   "F2": "7",
+   "A3": "Bea",
+   "B3": "8,5",
+   "C3": "8",
+   "D3": "9",
+   "E3": "8",
+   "F3": "7,5",
+   "A4": "Cleo",
+   "B4": "6",
+   "C4": "6,5",
+   "D4": "6",
+   "E4": "9",
+   "F4": "6,5",
+   "G2": "=RUNDEN((SUMME(B2:F2)-MAX(B2:F2)-MIN(B2:F2))/3;2)",
+   "G3": "=RUNDEN((SUMME(B3:F3)-MAX(B3:F3)-MIN(B3:F3))/3;2)",
+   "G4": "=RUNDEN((SUMME(B4:F4)-MAX(B4:F4)-MIN(B4:F4))/3;2)",
+   "A6": "💡 Die beste und die schlechteste Wertung werden gestrichen, der Rest",
+   "A7": "   gemittelt und gerundet. Bei Cleo siehst du, warum: Die 9 eines",
+   "A8": "   Richters zählt nicht."
+  },
+  "widths": {
+   "A": 110,
+   "G": 90
+  },
+  "fmt": {
+   "G2:G4": "d2"
+  },
+  "styles": {
+   "A1:G1": "head",
+   "A6": "note",
+   "A7": "note",
+   "A8": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "runden-schwer"
+}

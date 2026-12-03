@@ -1,0 +1,118 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Grenzfälle",
+ "tabs": [
+  {
+   "name": "Grenzfälle",
+   "sheet": {
+    "rows": 12,
+    "cols": 8,
+    "cells": {
+     "A1": "Wert",
+     "B1": "mindestens 60",
+     "C1": "mehr als 60",
+     "D1": "höchstens 60",
+     "E1": "weniger als 60",
+     "F1": "genau 60",
+     "G1": "nicht 60",
+     "A2": "59",
+     "A3": "60",
+     "A4": "61",
+     "B2": "=A2>=60",
+     "B3": "=A3>=60",
+     "B4": "=A4>=60",
+     "C2": "=A2>60",
+     "C3": "=A3>60",
+     "C4": "=A4>60",
+     "D2": "=A2<=60",
+     "D3": "=A3<=60",
+     "D4": "=A4<=60",
+     "E2": "=A2<60",
+     "E3": "=A3<60",
+     "E4": "=A4<60",
+     "F2": "=A2=60",
+     "F3": "=A3=60",
+     "F4": "=A4=60",
+     "G2": "=A2<>60",
+     "G3": "=A3<>60",
+     "G4": "=A4<>60",
+     "A6": "💡 Sechs Vergleiche mit 59, 60 und 61. Schau vor allem auf die Zeile mit",
+     "A7": "   genau 60: Dort unterscheiden sich „mindestens“ und „mehr als“."
+    },
+    "widths": {
+     "A": 70,
+     "B": 120,
+     "C": 110,
+     "D": 120,
+     "E": 130,
+     "F": 90,
+     "G": 90
+    },
+    "fmt": {},
+    "styles": {
+     "A1:G1": "head",
+     "A6": "note",
+     "A7": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 8,
+  "cells": {
+   "A1": "Wert",
+   "B1": "mindestens 60",
+   "C1": "mehr als 60",
+   "D1": "höchstens 60",
+   "E1": "weniger als 60",
+   "F1": "genau 60",
+   "G1": "nicht 60",
+   "A2": "59",
+   "A3": "60",
+   "A4": "61",
+   "B2": "=A2>=60",
+   "B3": "=A3>=60",
+   "B4": "=A4>=60",
+   "C2": "=A2>60",
+   "C3": "=A3>60",
+   "C4": "=A4>60",
+   "D2": "=A2<=60",
+   "D3": "=A3<=60",
+   "D4": "=A4<=60",
+   "E2": "=A2<60",
+   "E3": "=A3<60",
+   "E4": "=A4<60",
+   "F2": "=A2=60",
+   "F3": "=A3=60",
+   "F4": "=A4=60",
+   "G2": "=A2<>60",
+   "G3": "=A3<>60",
+   "G4": "=A4<>60",
+   "A6": "💡 Sechs Vergleiche mit 59, 60 und 61. Schau vor allem auf die Zeile mit",
+   "A7": "   genau 60: Dort unterscheiden sich „mindestens“ und „mehr als“."
+  },
+  "widths": {
+   "A": 70,
+   "B": 120,
+   "C": 110,
+   "D": 120,
+   "E": 130,
+   "F": 90,
+   "G": 90
+  },
+  "fmt": {},
+  "styles": {
+   "A1:G1": "head",
+   "A6": "note",
+   "A7": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "vergleich-schwer"
+}

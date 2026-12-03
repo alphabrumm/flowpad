@@ -1,0 +1,88 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Rechenregeln",
+ "tabs": [
+  {
+   "name": "Rechenregeln",
+   "sheet": {
+    "rows": 14,
+    "cols": 6,
+    "cells": {
+     "A1": "Rechnung",
+     "B1": "Ergebnis",
+     "A2": "plus",
+     "B2": "=12+8",
+     "A3": "minus",
+     "B3": "=20-7",
+     "A4": "mal",
+     "B4": "=6*7",
+     "A5": "geteilt",
+     "B5": "=45/9",
+     "A6": "hoch",
+     "B6": "=2^5",
+     "A7": "Punkt vor Strich",
+     "B7": "=2+3*4",
+     "A8": "Klammer zuerst",
+     "B8": "=(2+3)*4",
+     "A10": "💡 Sieben Formeln mit Zahlen. Tippe eine Zelle in Spalte B an – oben in",
+     "A11": "   der Eingabezeile steht die Formel. Mit dem Auge-Knopf 👁 siehst du",
+     "A12": "   alle Formeln auf einmal."
+    },
+    "widths": {
+     "A": 170,
+     "B": 110
+    },
+    "fmt": {},
+    "styles": {
+     "A1:B1": "head",
+     "A10": "note",
+     "A11": "note",
+     "A12": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 14,
+  "cols": 6,
+  "cells": {
+   "A1": "Rechnung",
+   "B1": "Ergebnis",
+   "A2": "plus",
+   "B2": "=12+8",
+   "A3": "minus",
+   "B3": "=20-7",
+   "A4": "mal",
+   "B4": "=6*7",
+   "A5": "geteilt",
+   "B5": "=45/9",
+   "A6": "hoch",
+   "B6": "=2^5",
+   "A7": "Punkt vor Strich",
+   "B7": "=2+3*4",
+   "A8": "Klammer zuerst",
+   "B8": "=(2+3)*4",
+   "A10": "💡 Sieben Formeln mit Zahlen. Tippe eine Zelle in Spalte B an – oben in",
+   "A11": "   der Eingabezeile steht die Formel. Mit dem Auge-Knopf 👁 siehst du",
+   "A12": "   alle Formeln auf einmal."
+  },
+  "widths": {
+   "A": 170,
+   "B": 110
+  },
+  "fmt": {},
+  "styles": {
+   "A1:B1": "head",
+   "A10": "note",
+   "A11": "note",
+   "A12": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "formeln-einfach"
+}

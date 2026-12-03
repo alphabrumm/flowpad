@@ -583,3 +583,20 @@ body.scorm :is(#drawerNew, #drawerCode, #drawerOpen, #drawerShare, #drawerDemo, 
 body.probeapp :is(#drawerNew, #drawerCode, #drawerOpen, #drawerSave, #drawerShare, #drawerRename, #drawerDemo, #drawerLpAdd, #drawerLpEdit, #drawerLpRemove, #drawerTeacher, #drawerHelp, #projectList, #btnSave, #tgLp, .lp-edit-fab) { display: none !important; }
 body.probeapp .drawer-body > h2:first-of-type { display: none; }
 body.probeapp #projectName { pointer-events: none; }
+
+/* Cheat Sheet: bunter, blinkender Knopf im Hinweis der Glühbirne und großes Fenster (wie in JPad) */
+.tip-cheat-btn { display: block; margin: 10px auto 2px; border: 0; border-radius: 12px; padding: 8px 16px; font: 700 15px var(--font-ui, system-ui); color: #fff; cursor: pointer;
+    background: linear-gradient(90deg, #2bb37a, #3a7bd5, #8e5bd8, #e2557b, #f39c2b, #2bb37a); background-size: 300% 100%;
+    animation: cheat-flow 3s linear infinite, cheat-blink 1.2s ease-in-out infinite; }
+@keyframes cheat-flow { to { background-position: 300% 0; } }
+@keyframes cheat-blink { 50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(243, 156, 43, .25); } }
+@media (prefers-reduced-motion: reduce) { .tip-cheat-btn { animation: none; } }
+.cheat { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 18, 30, .45); display: flex; align-items: center; justify-content: center; padding: max(10px, env(safe-area-inset-top)) 10px 10px; }
+.cheat[hidden] { display: none; }
+.cheat-box { width: 100%; height: 100%; max-width: 1400px; display: flex; flex-direction: column; background: #f4f1ea; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.cheat-bar { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 14px; background: var(--surface, #fff); border-bottom: 1px solid var(--line); color: var(--ink); }
+.cheat-bar b { flex: 1; font-size: 15px; }
+.cheat-box iframe { flex: 1; width: 100%; border: 0; }
+body.scorm #drawerCheat { display: none !important; }
+/* Erklärung unter den Musterbeispielen des Cheat Sheets: läuft über die leeren Zellen rechts */
+.grid td.note { overflow: visible; white-space: nowrap; position: relative; z-index: 1; color: var(--ink2, #5a5f74); font-style: italic; }

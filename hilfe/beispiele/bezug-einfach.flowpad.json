@@ -1,0 +1,106 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Einkaufsliste",
+ "tabs": [
+  {
+   "name": "Einkaufsliste",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Artikel",
+     "B1": "Preis",
+     "C1": "Anzahl",
+     "D1": "Kosten",
+     "A2": "USB-Stick",
+     "B2": "8,99",
+     "C2": "3",
+     "A3": "Energy-Drink",
+     "B3": "1,49",
+     "C3": "6",
+     "A4": "Kabelbinder",
+     "B4": "2,5",
+     "C4": "4",
+     "A5": "Maus",
+     "B5": "12,9",
+     "C5": "1",
+     "A6": "Summe",
+     "D6": "=D2+D3+D4+D5",
+     "D2": "=B2*C2",
+     "D3": "=B3*C3",
+     "D4": "=B4*C4",
+     "D5": "=B5*C5",
+     "A8": "💡 In D2 steht =B2*C2. Nach unten ausgefüllt wird daraus =B3*C3, =B4*C4",
+     "A9": "   … Ändere einen Preis – die Kosten rechnen sich neu."
+    },
+    "widths": {
+     "A": 140,
+     "B": 90,
+     "C": 80,
+     "D": 100
+    },
+    "fmt": {
+     "B2:B5": "eur",
+     "D2:D6": "eur"
+    },
+    "styles": {
+     "A1:D1": "head",
+     "A8": "note",
+     "A9": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Artikel",
+   "B1": "Preis",
+   "C1": "Anzahl",
+   "D1": "Kosten",
+   "A2": "USB-Stick",
+   "B2": "8,99",
+   "C2": "3",
+   "A3": "Energy-Drink",
+   "B3": "1,49",
+   "C3": "6",
+   "A4": "Kabelbinder",
+   "B4": "2,5",
+   "C4": "4",
+   "A5": "Maus",
+   "B5": "12,9",
+   "C5": "1",
+   "A6": "Summe",
+   "D6": "=D2+D3+D4+D5",
+   "D2": "=B2*C2",
+   "D3": "=B3*C3",
+   "D4": "=B4*C4",
+   "D5": "=B5*C5",
+   "A8": "💡 In D2 steht =B2*C2. Nach unten ausgefüllt wird daraus =B3*C3, =B4*C4",
+   "A9": "   … Ändere einen Preis – die Kosten rechnen sich neu."
+  },
+  "widths": {
+   "A": 140,
+   "B": 90,
+   "C": 80,
+   "D": 100
+  },
+  "fmt": {
+   "B2:B5": "eur",
+   "D2:D6": "eur"
+  },
+  "styles": {
+   "A1:D1": "head",
+   "A8": "note",
+   "A9": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "bezug-einfach"
+}

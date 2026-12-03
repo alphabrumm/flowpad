@@ -1,0 +1,124 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Klassenfahrt",
+ "tabs": [
+  {
+   "name": "Klassenfahrt",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Posten",
+     "B1": "Preis",
+     "C1": "Menge",
+     "D1": "Personen",
+     "E1": "Kosten",
+     "A2": "Jugendherberge (Nacht)",
+     "B2": "32,5",
+     "C2": "3",
+     "D2": "26",
+     "A3": "Bus (pro Person)",
+     "B3": "45",
+     "C3": "1",
+     "D3": "26",
+     "A4": "Museum (Eintritt)",
+     "B4": "6",
+     "C4": "1",
+     "D4": "26",
+     "A5": "Mittagessen",
+     "B5": "7,8",
+     "C5": "4",
+     "D5": "26",
+     "A6": "Gesamt",
+     "E6": "=E2+E3+E4+E5",
+     "A7": "pro Person",
+     "E7": "=E6/D2",
+     "E2": "=B2*C2*D2",
+     "E3": "=B3*C3*D3",
+     "E4": "=B4*C4*D4",
+     "E5": "=B5*C5*D5",
+     "A9": "💡 Kosten = Preis · Menge · Personen, einmal geschrieben und ausgefüllt.",
+     "A10": "   Unten: Gesamt und Kosten pro Person – alles hängt an den Zellen."
+    },
+    "widths": {
+     "A": 200,
+     "B": 80,
+     "C": 70,
+     "D": 90,
+     "E": 110
+    },
+    "fmt": {
+     "B2": "eur",
+     "B2:B5": "eur",
+     "E2:E7": "eur"
+    },
+    "styles": {
+     "A1:E1": "head",
+     "A9": "note",
+     "A10": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Posten",
+   "B1": "Preis",
+   "C1": "Menge",
+   "D1": "Personen",
+   "E1": "Kosten",
+   "A2": "Jugendherberge (Nacht)",
+   "B2": "32,5",
+   "C2": "3",
+   "D2": "26",
+   "A3": "Bus (pro Person)",
+   "B3": "45",
+   "C3": "1",
+   "D3": "26",
+   "A4": "Museum (Eintritt)",
+   "B4": "6",
+   "C4": "1",
+   "D4": "26",
+   "A5": "Mittagessen",
+   "B5": "7,8",
+   "C5": "4",
+   "D5": "26",
+   "A6": "Gesamt",
+   "E6": "=E2+E3+E4+E5",
+   "A7": "pro Person",
+   "E7": "=E6/D2",
+   "E2": "=B2*C2*D2",
+   "E3": "=B3*C3*D3",
+   "E4": "=B4*C4*D4",
+   "E5": "=B5*C5*D5",
+   "A9": "💡 Kosten = Preis · Menge · Personen, einmal geschrieben und ausgefüllt.",
+   "A10": "   Unten: Gesamt und Kosten pro Person – alles hängt an den Zellen."
+  },
+  "widths": {
+   "A": 200,
+   "B": 80,
+   "C": 70,
+   "D": 90,
+   "E": 110
+  },
+  "fmt": {
+   "B2": "eur",
+   "B2:B5": "eur",
+   "E2:E7": "eur"
+  },
+  "styles": {
+   "A1:E1": "head",
+   "A9": "note",
+   "A10": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "bezug-schwer"
+}

@@ -152,6 +152,21 @@ im Lehrkraft-Modus über „⇩ SCORM“). Von Hand: `node tools/scorm-paket.mjs
 - **Nach Änderungen an FlowPad oder am Lernpfad** muss das Paket neu hochgeladen werden (es enthält eine feste Fassung der App).
 - Lernpfade im Originaldesign (umgewandelte HTML-Seiten) melden keine Ergebnisse und werden nicht gepackt.
 
+## Cheat Sheet Tabellenkalkulation
+
+`hilfe/CheatSheet-Tabellenkalkulation.html` – Spickzettel mit 12 bunten Kacheln (Formeln, Bezüge, $, gemischte Bezüge,
+Funktionen, RUNDEN, Datenflussdiagramme, Vergleiche, WENN, verschachteltes WENN, Logische Funktionen NICHT/UND/ODER/XODER),
+Lupen-Fenster mit Details, Fehlermeldungen, Tipps und Fachbegriffen. Zu jeder Kachel zwei Musterbeispiele (einfach/schwer)
+in `hilfe/beispiele/*.flowpad.json` sowie FlowCode-Links zu den passenden Lernpfaden/Challenges.
+
+- **In FlowPad:** Glühbirne → „» Cheat Sheet «“ oder Menü → „Cheat Sheet Tabellenkalkulation“ (Overlay; in SCORM-Paketen
+  und Prüfungen ausgeblendet). Musterbeispiele/Lernpfade öffnen sich direkt im laufenden FlowPad (postMessage `flowpad-cheat`).
+- **Eigenständig** (Link auf der Lernplattform): `https://flowpad.pandapy.de/hilfe/CheatSheet-Tabellenkalkulation.html` –
+  Beispiele öffnen sich in einem neuen Tab über `?projekt=…`, Lernpfade über `?code=…`.
+- **Ändern:** Inhalte in `tools/cheatsheet.mjs`, Layout in `tools/cheatsheet-vorlage.html`, dann `node tools/cheatsheet.mjs`.
+  Der Generator rechnet alle Formeln mit der FlowPad-Engine nach (bricht bei Fehlern/falschen Erwartungswerten ab) und
+  zeichnet die Diagramme aus `DFD.fromTerm`.
+
 ## FlowCodes
 
 Wie JCodes: 5 Zeichen aus `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`, berechnet aus dem Pfad unter `learn/`

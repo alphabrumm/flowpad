@@ -863,7 +863,37 @@ async function teacherList() {
 }
 on('#drawerTeacher', teacherList);
 
-initTips($('#btnBulb'));
+// ================= Cheat Sheet (hilfe/CheatSheet-Tabellenkalkulation.html, erzeugt von tools/cheatsheet.mjs) =================
+// Großes Fenster über FlowPad; Musterbeispiele und Lernpfade daraus öffnen hier im selben FlowPad.
+// Nicht in Prüfungen (probe) und nicht im Lernpaket (dort fehlt die Datei, und Challenges sind ohne Hilfen).
+const canCheat = () => !document.body.classList.contains('scorm') && !probe?.exam;
+function openCheatSheet() {
+    if (!canCheat()) return;
+    let ov = $('#cheatOverlay');
+    if (!ov) {
+        ov = document.createElement('div'); ov.id = 'cheatOverlay'; ov.className = 'cheat'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Cheat Sheet Tabellenkalkulation');
+        ov.innerHTML = `<div class="cheat-box"><div class="cheat-bar"><b>Cheat Sheet Tabellenkalkulation</b><button class="iconbtn" data-close aria-label="Cheat Sheet schließen">✕</button></div>`
+            + `<iframe src="hilfe/CheatSheet-Tabellenkalkulation.html" title="Cheat Sheet Tabellenkalkulation" allow="fullscreen"></iframe></div>`;
+        ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.hidden = true; });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) ov.hidden = true; });
+        document.body.appendChild(ov);
+    }
+    ov.hidden = false;
+}
+window.addEventListener('message', async ev => {
+    const ov = $('#cheatOverlay'), m = ev.data;
+    if (!ov || ev.origin !== location.origin || ev.source !== ov.querySelector('iframe')?.contentWindow || !m || m.type !== 'flowpad-cheat') return;
+    try {
+        if (typeof m.projekt === 'string' && /^hilfe\/beispiele\/[\w-]+\.flowpad\.json$/.test(m.projekt)) { ov.hidden = true; await openLink(m.projekt, 'projekt'); toast('Musterbeispiel geöffnet'); }
+        else if (typeof m.code === 'string') {
+            const c = normalizeCode(m.code), r = codeFormatError(c) ? { error: codeFormatError(c) } : await resolveCode(c);
+            if (r.error) { toast(r.error); return; }
+            ov.hidden = true; await openLink(r.path, 'lernpfad');
+        }
+    } catch (e) { console.error(e); alertBox('Das hat nicht geklappt', esc(e.message || String(e))); }
+});
+on('#drawerCheat', async () => { closeDrawer(); openCheatSheet(); });
+initTips($('#btnBulb'), { cheat: openCheatSheet, canCheat });
 
 // ================= Start =================
 async function start() {

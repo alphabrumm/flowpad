@@ -113,10 +113,12 @@ function helpFor(el) {
 }
 
 /** Hilfe aktivieren. bulb: Knopf in der Kopfzeile, der den Hinweis zeigt */
-export function initTips(bulb) {
+/** bulb: Glühbirne; opts.cheat(): öffnet das Cheat Sheet – liefert opts.canCheat() false (Prüfung, Lernpaket), fehlt der Knopf */
+export function initTips(bulb, opts = {}) {
     let timer = null, start = null, suppress = false;
     const cancel = () => { clearTimeout(timer); timer = null; if (start) start.el.classList.remove('tip-holding'); start = null; };
     document.addEventListener('pointerdown', e => {
+        if (pop && e.target.closest?.('.tip-cheat-btn')) return;   // Knopf im Hinweis selbst auslösen lassen
         if (pop) { const inside = pop.contains(e.target); hide(); if (inside) { suppress = true; return; } }
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         const h = helpFor(e.target); if (!h || h.el === bulb) return;
@@ -140,7 +142,8 @@ export function initTips(bulb) {
     addEventListener('resize', hide);
     if (bulb) bulb.addEventListener('click', () => {
         if (pop && pop.dataset.bulb) { hide(); return; }
-        show(`<div class="tip-bulb"><span class="tip-bulb-ic">${bulb.innerHTML}</span><p>Weißt du nicht, was ein Knopf bewirkt? Lege einfach etwa <b>eine Sekunde lang</b> deinen Finger darauf – dann erscheint eine Erklärung. Bei den Rechenzeichen über der Tabelle gibt es auch ein Beispiel.</p></div>`, bulb);
+        show(`<div class="tip-bulb"><span class="tip-bulb-ic">${bulb.innerHTML}</span><p>Weißt du nicht, was ein Knopf bewirkt? Lege einfach etwa <b>eine Sekunde lang</b> deinen Finger darauf – dann erscheint eine Erklärung. Bei den Rechenzeichen über der Tabelle gibt es auch ein Beispiel.</p></div>${opts.cheat && (!opts.canCheat || opts.canCheat()) ? '<button class="tip-cheat-btn" type="button">&raquo; Cheat Sheet &laquo;</button>' : ''}`, bulb);
         pop.dataset.bulb = '1';
+        pop.querySelector('.tip-cheat-btn')?.addEventListener('click', () => { hide(); opts.cheat(); });
     });
 }

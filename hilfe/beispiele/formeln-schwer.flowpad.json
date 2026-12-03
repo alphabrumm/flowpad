@@ -1,0 +1,84 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Rechenregeln-Rätsel",
+ "tabs": [
+  {
+   "name": "Rechenregeln-Rätsel",
+   "sheet": {
+    "rows": 13,
+    "cols": 6,
+    "cells": {
+     "A1": "Rechnung",
+     "B1": "Ergebnis",
+     "A2": "Hoch vor Punkt vor Strich",
+     "B2": "=3+4*2^2",
+     "A3": "Klammer um die Summe",
+     "B3": "=(3+4)*2^2",
+     "A4": "doppelte Klammer",
+     "B4": "=((3+4)*2)^2",
+     "A5": "von links nach rechts",
+     "B5": "=18/3/3",
+     "A6": "Klammer im Nenner",
+     "B6": "=18/(3/3)",
+     "A7": "minus, minus",
+     "B7": "=10-4-3",
+     "A8": "minus mit Klammer",
+     "B8": "=10-(4-3)",
+     "A10": "💡 Gleiche Zahlen, andere Klammern – andere Ergebnisse. Überlege erst im",
+     "A11": "   Kopf, dann tippe die Zelle an und vergleiche."
+    },
+    "widths": {
+     "A": 220,
+     "B": 110
+    },
+    "fmt": {},
+    "styles": {
+     "A1:B1": "head",
+     "A10": "note",
+     "A11": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 13,
+  "cols": 6,
+  "cells": {
+   "A1": "Rechnung",
+   "B1": "Ergebnis",
+   "A2": "Hoch vor Punkt vor Strich",
+   "B2": "=3+4*2^2",
+   "A3": "Klammer um die Summe",
+   "B3": "=(3+4)*2^2",
+   "A4": "doppelte Klammer",
+   "B4": "=((3+4)*2)^2",
+   "A5": "von links nach rechts",
+   "B5": "=18/3/3",
+   "A6": "Klammer im Nenner",
+   "B6": "=18/(3/3)",
+   "A7": "minus, minus",
+   "B7": "=10-4-3",
+   "A8": "minus mit Klammer",
+   "B8": "=10-(4-3)",
+   "A10": "💡 Gleiche Zahlen, andere Klammern – andere Ergebnisse. Überlege erst im",
+   "A11": "   Kopf, dann tippe die Zelle an und vergleiche."
+  },
+  "widths": {
+   "A": 220,
+   "B": 110
+  },
+  "fmt": {},
+  "styles": {
+   "A1:B1": "head",
+   "A10": "note",
+   "A11": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "formeln-schwer"
+}

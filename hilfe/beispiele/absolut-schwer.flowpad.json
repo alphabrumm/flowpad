@@ -1,0 +1,112 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Mehrwertsteuer und Rabatt",
+ "tabs": [
+  {
+   "name": "Mehrwertsteuer und R",
+   "sheet": {
+    "rows": 13,
+    "cols": 6,
+    "cells": {
+     "A1": "MwSt.",
+     "B1": "0,19",
+     "A2": "Rabatt",
+     "B2": "0,15",
+     "A4": "Artikel",
+     "B4": "Netto",
+     "C4": "Brutto",
+     "D4": "Endpreis",
+     "A5": "Kopfhörer",
+     "B5": "42",
+     "A6": "Tastatur",
+     "B6": "25,9",
+     "A7": "Webcam",
+     "B7": "59",
+     "A8": "Mauspad",
+     "B8": "8,4",
+     "C5": "=B5*(1+$B$1)",
+     "C6": "=B6*(1+$B$1)",
+     "C7": "=B7*(1+$B$1)",
+     "C8": "=B8*(1+$B$1)",
+     "D5": "=C5*(1-$B$2)",
+     "D6": "=C6*(1-$B$2)",
+     "D7": "=C7*(1-$B$2)",
+     "D8": "=C8*(1-$B$2)",
+     "A10": "💡 Zwei feste Zellen: MwSt. in $B$1 und Rabatt in $B$2. Brutto = Netto ·",
+     "A11": "   (1 + MwSt.), Endpreis = Brutto · (1 − Rabatt)."
+    },
+    "widths": {
+     "A": 130,
+     "B": 90,
+     "C": 100,
+     "D": 100
+    },
+    "fmt": {
+     "B1:B2": "pct",
+     "B5:D8": "eur"
+    },
+    "styles": {
+     "A4:D4": "head",
+     "A1:A2": "head",
+     "A10": "note",
+     "A11": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 13,
+  "cols": 6,
+  "cells": {
+   "A1": "MwSt.",
+   "B1": "0,19",
+   "A2": "Rabatt",
+   "B2": "0,15",
+   "A4": "Artikel",
+   "B4": "Netto",
+   "C4": "Brutto",
+   "D4": "Endpreis",
+   "A5": "Kopfhörer",
+   "B5": "42",
+   "A6": "Tastatur",
+   "B6": "25,9",
+   "A7": "Webcam",
+   "B7": "59",
+   "A8": "Mauspad",
+   "B8": "8,4",
+   "C5": "=B5*(1+$B$1)",
+   "C6": "=B6*(1+$B$1)",
+   "C7": "=B7*(1+$B$1)",
+   "C8": "=B8*(1+$B$1)",
+   "D5": "=C5*(1-$B$2)",
+   "D6": "=C6*(1-$B$2)",
+   "D7": "=C7*(1-$B$2)",
+   "D8": "=C8*(1-$B$2)",
+   "A10": "💡 Zwei feste Zellen: MwSt. in $B$1 und Rabatt in $B$2. Brutto = Netto ·",
+   "A11": "   (1 + MwSt.), Endpreis = Brutto · (1 − Rabatt)."
+  },
+  "widths": {
+   "A": 130,
+   "B": 90,
+   "C": 100,
+   "D": 100
+  },
+  "fmt": {
+   "B1:B2": "pct",
+   "B5:D8": "eur"
+  },
+  "styles": {
+   "A4:D4": "head",
+   "A1:A2": "head",
+   "A10": "note",
+   "A11": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "absolut-schwer"
+}

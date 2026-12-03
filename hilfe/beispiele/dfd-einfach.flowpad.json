@@ -1,0 +1,234 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Rechteck-Umfang",
+ "tabs": [
+  {
+   "name": "Rechteck-Umfang",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Länge",
+     "B1": "Breite",
+     "C1": "Umfang",
+     "A2": "7",
+     "B2": "4",
+     "C2": "=(A2+B2)*2",
+     "A4": "💡 Das Diagramm zu C2 ist schon gezeichnet: unten im Diagramm-Bereich.",
+     "A5": "   Eingaben oben, dann die Ellipsen, unten die Ausgabe. Mit ▶ (Ablauf)",
+     "A6": "   fließen die Werte hindurch."
+    },
+    "widths": {
+     "A": 90,
+     "B": 90,
+     "C": 100
+    },
+    "fmt": {},
+    "styles": {
+     "A1:C1": "head",
+     "A4": "note",
+     "A5": "note",
+     "A6": "note"
+    }
+   },
+   "dfds": {
+    "C2": {
+     "nodes": [
+      {
+       "kind": "fn",
+       "fn": "*",
+       "id": "n1",
+       "x": 507,
+       "y": 217
+      },
+      {
+       "kind": "fn",
+       "fn": "+",
+       "id": "n2",
+       "x": 407,
+       "y": 131
+      },
+      {
+       "kind": "in",
+       "name": "Länge",
+       "label": "Länge (A2)",
+       "ref": "A2",
+       "id": "n3",
+       "x": 324,
+       "y": 45
+      },
+      {
+       "kind": "in",
+       "name": "Breite",
+       "label": "Breite (B2)",
+       "ref": "B2",
+       "id": "n4",
+       "x": 491,
+       "y": 45
+      },
+      {
+       "kind": "const",
+       "label": "2",
+       "id": "n5",
+       "x": 607,
+       "y": 153
+      },
+      {
+       "kind": "out",
+       "name": "Umfang",
+       "label": "Umfang (C2)",
+       "ref": "C2",
+       "id": "n6",
+       "x": 507,
+       "y": 303
+      }
+     ],
+     "edges": [
+      {
+       "from": "n3",
+       "to": "n2",
+       "slot": 0
+      },
+      {
+       "from": "n4",
+       "to": "n2",
+       "slot": 1
+      },
+      {
+       "from": "n2",
+       "to": "n1",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n1",
+       "slot": 1
+      },
+      {
+       "from": "n1",
+       "to": "n6",
+       "slot": 0
+      }
+     ],
+     "w": 880,
+     "h": 560
+    }
+   },
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Länge",
+   "B1": "Breite",
+   "C1": "Umfang",
+   "A2": "7",
+   "B2": "4",
+   "C2": "=(A2+B2)*2",
+   "A4": "💡 Das Diagramm zu C2 ist schon gezeichnet: unten im Diagramm-Bereich.",
+   "A5": "   Eingaben oben, dann die Ellipsen, unten die Ausgabe. Mit ▶ (Ablauf)",
+   "A6": "   fließen die Werte hindurch."
+  },
+  "widths": {
+   "A": 90,
+   "B": 90,
+   "C": 100
+  },
+  "fmt": {},
+  "styles": {
+   "A1:C1": "head",
+   "A4": "note",
+   "A5": "note",
+   "A6": "note"
+  }
+ },
+ "dfds": {
+  "C2": {
+   "nodes": [
+    {
+     "kind": "fn",
+     "fn": "*",
+     "id": "n1",
+     "x": 507,
+     "y": 217
+    },
+    {
+     "kind": "fn",
+     "fn": "+",
+     "id": "n2",
+     "x": 407,
+     "y": 131
+    },
+    {
+     "kind": "in",
+     "name": "Länge",
+     "label": "Länge (A2)",
+     "ref": "A2",
+     "id": "n3",
+     "x": 324,
+     "y": 45
+    },
+    {
+     "kind": "in",
+     "name": "Breite",
+     "label": "Breite (B2)",
+     "ref": "B2",
+     "id": "n4",
+     "x": 491,
+     "y": 45
+    },
+    {
+     "kind": "const",
+     "label": "2",
+     "id": "n5",
+     "x": 607,
+     "y": 153
+    },
+    {
+     "kind": "out",
+     "name": "Umfang",
+     "label": "Umfang (C2)",
+     "ref": "C2",
+     "id": "n6",
+     "x": 507,
+     "y": 303
+    }
+   ],
+   "edges": [
+    {
+     "from": "n3",
+     "to": "n2",
+     "slot": 0
+    },
+    {
+     "from": "n4",
+     "to": "n2",
+     "slot": 1
+    },
+    {
+     "from": "n2",
+     "to": "n1",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n1",
+     "slot": 1
+    },
+    {
+     "from": "n1",
+     "to": "n6",
+     "slot": 0
+    }
+   ],
+   "w": 880,
+   "h": 560
+  }
+ },
+ "tasks": {},
+ "cheatsheet": "dfd-einfach"
+}

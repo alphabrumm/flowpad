@@ -1,0 +1,90 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Escape-Room",
+ "tabs": [
+  {
+   "name": "Escape-Room",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Team",
+     "B1": "Minuten",
+     "C1": "Bewertung",
+     "A2": "Rot",
+     "B2": "38",
+     "A3": "Blau",
+     "B3": "45",
+     "A4": "Grün",
+     "B4": "60",
+     "A5": "Gelb",
+     "B5": "61",
+     "A6": "Lila",
+     "B6": "72",
+     "C2": "=WENN(B2<45;\"Legende\";WENN(B2<=60;\"geschafft\";\"Game over\"))",
+     "C3": "=WENN(B3<45;\"Legende\";WENN(B3<=60;\"geschafft\";\"Game over\"))",
+     "C4": "=WENN(B4<45;\"Legende\";WENN(B4<=60;\"geschafft\";\"Game over\"))",
+     "C5": "=WENN(B5<45;\"Legende\";WENN(B5<=60;\"geschafft\";\"Game over\"))",
+     "C6": "=WENN(B6<45;\"Legende\";WENN(B6<=60;\"geschafft\";\"Game over\"))",
+     "A8": "💡 Drei Stufen, zwei WENN: Das zweite WENN steht im Sonst-Teil des",
+     "A9": "   ersten. Teste die Grenzen 45 und 60."
+    },
+    "widths": {
+     "A": 90,
+     "B": 90,
+     "C": 130
+    },
+    "fmt": {},
+    "styles": {
+     "A1:C1": "head",
+     "A8": "note",
+     "A9": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Team",
+   "B1": "Minuten",
+   "C1": "Bewertung",
+   "A2": "Rot",
+   "B2": "38",
+   "A3": "Blau",
+   "B3": "45",
+   "A4": "Grün",
+   "B4": "60",
+   "A5": "Gelb",
+   "B5": "61",
+   "A6": "Lila",
+   "B6": "72",
+   "C2": "=WENN(B2<45;\"Legende\";WENN(B2<=60;\"geschafft\";\"Game over\"))",
+   "C3": "=WENN(B3<45;\"Legende\";WENN(B3<=60;\"geschafft\";\"Game over\"))",
+   "C4": "=WENN(B4<45;\"Legende\";WENN(B4<=60;\"geschafft\";\"Game over\"))",
+   "C5": "=WENN(B5<45;\"Legende\";WENN(B5<=60;\"geschafft\";\"Game over\"))",
+   "C6": "=WENN(B6<45;\"Legende\";WENN(B6<=60;\"geschafft\";\"Game over\"))",
+   "A8": "💡 Drei Stufen, zwei WENN: Das zweite WENN steht im Sonst-Teil des",
+   "A9": "   ersten. Teste die Grenzen 45 und 60."
+  },
+  "widths": {
+   "A": 90,
+   "B": 90,
+   "C": 130
+  },
+  "fmt": {},
+  "styles": {
+   "A1:C1": "head",
+   "A8": "note",
+   "A9": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "wenn2-einfach"
+}

@@ -1,0 +1,132 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Fahrtkosten",
+ "tabs": [
+  {
+   "name": "Fahrtkosten",
+   "sheet": {
+    "rows": 13,
+    "cols": 6,
+    "cells": {
+     "A1": "Preis pro km",
+     "B1": "0,25",
+     "A3": "Personen ↓  km →",
+     "B3": "10",
+     "C3": "25",
+     "D3": "50",
+     "E3": "100",
+     "A4": "1",
+     "A5": "2",
+     "A6": "3",
+     "A7": "4",
+     "A8": "5",
+     "B4": "=$A4*B$3*$B$1",
+     "C4": "=$A4*C$3*$B$1",
+     "D4": "=$A4*D$3*$B$1",
+     "E4": "=$A4*E$3*$B$1",
+     "B5": "=$A5*B$3*$B$1",
+     "C5": "=$A5*C$3*$B$1",
+     "D5": "=$A5*D$3*$B$1",
+     "E5": "=$A5*E$3*$B$1",
+     "B6": "=$A6*B$3*$B$1",
+     "C6": "=$A6*C$3*$B$1",
+     "D6": "=$A6*D$3*$B$1",
+     "E6": "=$A6*E$3*$B$1",
+     "B7": "=$A7*B$3*$B$1",
+     "C7": "=$A7*C$3*$B$1",
+     "D7": "=$A7*D$3*$B$1",
+     "E7": "=$A7*E$3*$B$1",
+     "B8": "=$A8*B$3*$B$1",
+     "C8": "=$A8*C$3*$B$1",
+     "D8": "=$A8*D$3*$B$1",
+     "E8": "=$A8*E$3*$B$1",
+     "A10": "💡 Alle drei Arten in einer Formel: $A4 (Spalte fest), B$3 (Zeile fest)",
+     "A11": "   und $B$1 (ganz fest). Probiere, was passiert, wenn ein $ fehlt."
+    },
+    "widths": {
+     "A": 160,
+     "B": 90,
+     "C": 90,
+     "D": 90,
+     "E": 90
+    },
+    "fmt": {
+     "B1": "eur",
+     "B4:E8": "eur"
+    },
+    "styles": {
+     "A3:E3": "head",
+     "A4:A8": "head",
+     "A1": "head",
+     "A10": "note",
+     "A11": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 13,
+  "cols": 6,
+  "cells": {
+   "A1": "Preis pro km",
+   "B1": "0,25",
+   "A3": "Personen ↓  km →",
+   "B3": "10",
+   "C3": "25",
+   "D3": "50",
+   "E3": "100",
+   "A4": "1",
+   "A5": "2",
+   "A6": "3",
+   "A7": "4",
+   "A8": "5",
+   "B4": "=$A4*B$3*$B$1",
+   "C4": "=$A4*C$3*$B$1",
+   "D4": "=$A4*D$3*$B$1",
+   "E4": "=$A4*E$3*$B$1",
+   "B5": "=$A5*B$3*$B$1",
+   "C5": "=$A5*C$3*$B$1",
+   "D5": "=$A5*D$3*$B$1",
+   "E5": "=$A5*E$3*$B$1",
+   "B6": "=$A6*B$3*$B$1",
+   "C6": "=$A6*C$3*$B$1",
+   "D6": "=$A6*D$3*$B$1",
+   "E6": "=$A6*E$3*$B$1",
+   "B7": "=$A7*B$3*$B$1",
+   "C7": "=$A7*C$3*$B$1",
+   "D7": "=$A7*D$3*$B$1",
+   "E7": "=$A7*E$3*$B$1",
+   "B8": "=$A8*B$3*$B$1",
+   "C8": "=$A8*C$3*$B$1",
+   "D8": "=$A8*D$3*$B$1",
+   "E8": "=$A8*E$3*$B$1",
+   "A10": "💡 Alle drei Arten in einer Formel: $A4 (Spalte fest), B$3 (Zeile fest)",
+   "A11": "   und $B$1 (ganz fest). Probiere, was passiert, wenn ein $ fehlt."
+  },
+  "widths": {
+   "A": 160,
+   "B": 90,
+   "C": 90,
+   "D": 90,
+   "E": 90
+  },
+  "fmt": {
+   "B1": "eur",
+   "B4:E8": "eur"
+  },
+  "styles": {
+   "A3:E3": "head",
+   "A4:A8": "head",
+   "A1": "head",
+   "A10": "note",
+   "A11": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "gemischt-schwer"
+}

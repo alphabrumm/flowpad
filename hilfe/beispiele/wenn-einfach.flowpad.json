@@ -1,0 +1,100 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Versandkosten",
+ "tabs": [
+  {
+   "name": "Versandkosten",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Bestellung",
+     "B1": "Warenwert",
+     "C1": "Versand",
+     "D1": "Gesamt",
+     "A2": "Nr. 1",
+     "B2": "23,5",
+     "A3": "Nr. 2",
+     "B3": "50",
+     "A4": "Nr. 3",
+     "B4": "72,9",
+     "A5": "Nr. 4",
+     "B5": "49,99",
+     "C2": "=WENN(B2>=50;0;4,9)",
+     "C3": "=WENN(B3>=50;0;4,9)",
+     "C4": "=WENN(B4>=50;0;4,9)",
+     "C5": "=WENN(B5>=50;0;4,9)",
+     "D2": "=B2+C2",
+     "D3": "=B3+C3",
+     "D4": "=B4+C4",
+     "D5": "=B5+C5",
+     "A7": "💡 Ab 50 € ist der Versand gratis, sonst kostet er 4,90 €. Bestellung 2",
+     "A8": "   liegt genau auf der Grenze."
+    },
+    "widths": {
+     "A": 110,
+     "B": 100,
+     "C": 90,
+     "D": 100
+    },
+    "fmt": {
+     "B2:D5": "eur"
+    },
+    "styles": {
+     "A1:D1": "head",
+     "A7": "note",
+     "A8": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Bestellung",
+   "B1": "Warenwert",
+   "C1": "Versand",
+   "D1": "Gesamt",
+   "A2": "Nr. 1",
+   "B2": "23,5",
+   "A3": "Nr. 2",
+   "B3": "50",
+   "A4": "Nr. 3",
+   "B4": "72,9",
+   "A5": "Nr. 4",
+   "B5": "49,99",
+   "C2": "=WENN(B2>=50;0;4,9)",
+   "C3": "=WENN(B3>=50;0;4,9)",
+   "C4": "=WENN(B4>=50;0;4,9)",
+   "C5": "=WENN(B5>=50;0;4,9)",
+   "D2": "=B2+C2",
+   "D3": "=B3+C3",
+   "D4": "=B4+C4",
+   "D5": "=B5+C5",
+   "A7": "💡 Ab 50 € ist der Versand gratis, sonst kostet er 4,90 €. Bestellung 2",
+   "A8": "   liegt genau auf der Grenze."
+  },
+  "widths": {
+   "A": 110,
+   "B": 100,
+   "C": 90,
+   "D": 100
+  },
+  "fmt": {
+   "B2:D5": "eur"
+  },
+  "styles": {
+   "A1:D1": "head",
+   "A7": "note",
+   "A8": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "wenn-einfach"
+}

@@ -1,0 +1,306 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Streichergebnis",
+ "tabs": [
+  {
+   "name": "Streichergebnis",
+   "sheet": {
+    "rows": 12,
+    "cols": 7,
+    "cells": {
+     "A1": "Spieler",
+     "B1": "Spiel 1",
+     "C1": "Spiel 2",
+     "D1": "Spiel 3",
+     "E1": "Spiel 4",
+     "F1": "Wertung",
+     "A2": "Jonas",
+     "B2": "42",
+     "C2": "57",
+     "D2": "38",
+     "E2": "61",
+     "F2": "=SUMME(B2:E2)-MAX(B2:E2)-MIN(B2:E2)",
+     "A4": "💡 Der Bereich B2:E2 kommt dreimal in der Formel vor, im Diagramm aber",
+     "A5": "   nur einmal als Eingabe – ein Verteiler schickt ihn an SUMME, MAX und",
+     "A6": "   MIN."
+    },
+    "widths": {
+     "A": 100,
+     "F": 100
+    },
+    "fmt": {},
+    "styles": {
+     "A1:F1": "head",
+     "A4": "note",
+     "A5": "note",
+     "A6": "note"
+    }
+   },
+   "dfds": {
+    "F2": {
+     "nodes": [
+      {
+       "kind": "fn",
+       "fn": "-",
+       "id": "n1",
+       "x": 440,
+       "y": 389
+      },
+      {
+       "kind": "fn",
+       "fn": "-",
+       "id": "n2",
+       "x": 440,
+       "y": 303
+      },
+      {
+       "kind": "fn",
+       "fn": "SUMME",
+       "id": "n3",
+       "x": 440,
+       "y": 217
+      },
+      {
+       "kind": "in",
+       "name": "Spiel 1",
+       "label": "Spiel 1 (B2:E2)",
+       "ref": "B2:E2",
+       "id": "n4",
+       "x": 440,
+       "y": 45
+      },
+      {
+       "kind": "split",
+       "id": "n5",
+       "x": 440,
+       "y": 131
+      },
+      {
+       "kind": "fn",
+       "fn": "MAX",
+       "id": "n6",
+       "x": 565,
+       "y": 217
+      },
+      {
+       "kind": "fn",
+       "fn": "MIN",
+       "id": "n7",
+       "x": 558,
+       "y": 303
+      },
+      {
+       "kind": "out",
+       "name": "Wertung",
+       "label": "Wertung (F2)",
+       "ref": "F2",
+       "id": "n8",
+       "x": 440,
+       "y": 475
+      }
+     ],
+     "edges": [
+      {
+       "from": "n4",
+       "to": "n5",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n3",
+       "slot": 0
+      },
+      {
+       "from": "n3",
+       "to": "n2",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n6",
+       "slot": 0
+      },
+      {
+       "from": "n6",
+       "to": "n2",
+       "slot": 1
+      },
+      {
+       "from": "n2",
+       "to": "n1",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n7",
+       "slot": 0
+      },
+      {
+       "from": "n7",
+       "to": "n1",
+       "slot": 1
+      },
+      {
+       "from": "n1",
+       "to": "n8",
+       "slot": 0
+      }
+     ],
+     "w": 880,
+     "h": 560
+    }
+   },
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 7,
+  "cells": {
+   "A1": "Spieler",
+   "B1": "Spiel 1",
+   "C1": "Spiel 2",
+   "D1": "Spiel 3",
+   "E1": "Spiel 4",
+   "F1": "Wertung",
+   "A2": "Jonas",
+   "B2": "42",
+   "C2": "57",
+   "D2": "38",
+   "E2": "61",
+   "F2": "=SUMME(B2:E2)-MAX(B2:E2)-MIN(B2:E2)",
+   "A4": "💡 Der Bereich B2:E2 kommt dreimal in der Formel vor, im Diagramm aber",
+   "A5": "   nur einmal als Eingabe – ein Verteiler schickt ihn an SUMME, MAX und",
+   "A6": "   MIN."
+  },
+  "widths": {
+   "A": 100,
+   "F": 100
+  },
+  "fmt": {},
+  "styles": {
+   "A1:F1": "head",
+   "A4": "note",
+   "A5": "note",
+   "A6": "note"
+  }
+ },
+ "dfds": {
+  "F2": {
+   "nodes": [
+    {
+     "kind": "fn",
+     "fn": "-",
+     "id": "n1",
+     "x": 440,
+     "y": 389
+    },
+    {
+     "kind": "fn",
+     "fn": "-",
+     "id": "n2",
+     "x": 440,
+     "y": 303
+    },
+    {
+     "kind": "fn",
+     "fn": "SUMME",
+     "id": "n3",
+     "x": 440,
+     "y": 217
+    },
+    {
+     "kind": "in",
+     "name": "Spiel 1",
+     "label": "Spiel 1 (B2:E2)",
+     "ref": "B2:E2",
+     "id": "n4",
+     "x": 440,
+     "y": 45
+    },
+    {
+     "kind": "split",
+     "id": "n5",
+     "x": 440,
+     "y": 131
+    },
+    {
+     "kind": "fn",
+     "fn": "MAX",
+     "id": "n6",
+     "x": 565,
+     "y": 217
+    },
+    {
+     "kind": "fn",
+     "fn": "MIN",
+     "id": "n7",
+     "x": 558,
+     "y": 303
+    },
+    {
+     "kind": "out",
+     "name": "Wertung",
+     "label": "Wertung (F2)",
+     "ref": "F2",
+     "id": "n8",
+     "x": 440,
+     "y": 475
+    }
+   ],
+   "edges": [
+    {
+     "from": "n4",
+     "to": "n5",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n3",
+     "slot": 0
+    },
+    {
+     "from": "n3",
+     "to": "n2",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "slot": 0
+    },
+    {
+     "from": "n6",
+     "to": "n2",
+     "slot": 1
+    },
+    {
+     "from": "n2",
+     "to": "n1",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n7",
+     "slot": 0
+    },
+    {
+     "from": "n7",
+     "to": "n1",
+     "slot": 1
+    },
+    {
+     "from": "n1",
+     "to": "n8",
+     "slot": 0
+    }
+   ],
+   "w": 880,
+   "h": 560
+  }
+ },
+ "tasks": {},
+ "cheatsheet": "dfdfn-schwer"
+}

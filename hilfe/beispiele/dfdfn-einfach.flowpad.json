@@ -1,0 +1,282 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Tempo",
+ "tabs": [
+  {
+   "name": "Tempo",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Strecke (km)",
+     "B1": "Zeit (min)",
+     "C1": "km/h",
+     "A2": "12,5",
+     "B2": "37",
+     "C2": "=RUNDEN(A2*60/B2;2)",
+     "A4": "💡 RUNDEN ist die letzte Ellipse vor der Ausgabe – sie wird zuletzt",
+     "A5": "   gerechnet. Ihr zweiter Eingang ist die Konstante 2 (Stellen)."
+    },
+    "widths": {
+     "A": 120,
+     "B": 110,
+     "C": 100
+    },
+    "fmt": {
+     "C2": "d2"
+    },
+    "styles": {
+     "A1:C1": "head",
+     "A4": "note",
+     "A5": "note"
+    }
+   },
+   "dfds": {
+    "C2": {
+     "nodes": [
+      {
+       "kind": "fn",
+       "fn": "RUNDEN",
+       "id": "n1",
+       "x": 574,
+       "y": 303
+      },
+      {
+       "kind": "fn",
+       "fn": "/",
+       "id": "n2",
+       "x": 452,
+       "y": 217
+      },
+      {
+       "kind": "fn",
+       "fn": "*",
+       "id": "n3",
+       "x": 346,
+       "y": 131
+      },
+      {
+       "kind": "in",
+       "name": "Strecke (km)",
+       "label": "Strecke (km) (A2)",
+       "ref": "A2",
+       "id": "n4",
+       "x": 272,
+       "y": 45
+      },
+      {
+       "kind": "const",
+       "label": "60",
+       "id": "n5",
+       "x": 420,
+       "y": 67
+      },
+      {
+       "kind": "in",
+       "name": "Zeit (min)",
+       "label": "Zeit (min) (B2)",
+       "ref": "B2",
+       "id": "n6",
+       "x": 559,
+       "y": 45
+      },
+      {
+       "kind": "const",
+       "label": "2",
+       "id": "n7",
+       "x": 696,
+       "y": 239
+      },
+      {
+       "kind": "out",
+       "name": "km/h",
+       "label": "km/h (C2)",
+       "ref": "C2",
+       "id": "n8",
+       "x": 574,
+       "y": 389
+      }
+     ],
+     "edges": [
+      {
+       "from": "n4",
+       "to": "n3",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n3",
+       "slot": 1
+      },
+      {
+       "from": "n3",
+       "to": "n2",
+       "slot": 0
+      },
+      {
+       "from": "n6",
+       "to": "n2",
+       "slot": 1
+      },
+      {
+       "from": "n2",
+       "to": "n1",
+       "slot": 0
+      },
+      {
+       "from": "n7",
+       "to": "n1",
+       "slot": 1
+      },
+      {
+       "from": "n1",
+       "to": "n8",
+       "slot": 0
+      }
+     ],
+     "w": 880,
+     "h": 560
+    }
+   },
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Strecke (km)",
+   "B1": "Zeit (min)",
+   "C1": "km/h",
+   "A2": "12,5",
+   "B2": "37",
+   "C2": "=RUNDEN(A2*60/B2;2)",
+   "A4": "💡 RUNDEN ist die letzte Ellipse vor der Ausgabe – sie wird zuletzt",
+   "A5": "   gerechnet. Ihr zweiter Eingang ist die Konstante 2 (Stellen)."
+  },
+  "widths": {
+   "A": 120,
+   "B": 110,
+   "C": 100
+  },
+  "fmt": {
+   "C2": "d2"
+  },
+  "styles": {
+   "A1:C1": "head",
+   "A4": "note",
+   "A5": "note"
+  }
+ },
+ "dfds": {
+  "C2": {
+   "nodes": [
+    {
+     "kind": "fn",
+     "fn": "RUNDEN",
+     "id": "n1",
+     "x": 574,
+     "y": 303
+    },
+    {
+     "kind": "fn",
+     "fn": "/",
+     "id": "n2",
+     "x": 452,
+     "y": 217
+    },
+    {
+     "kind": "fn",
+     "fn": "*",
+     "id": "n3",
+     "x": 346,
+     "y": 131
+    },
+    {
+     "kind": "in",
+     "name": "Strecke (km)",
+     "label": "Strecke (km) (A2)",
+     "ref": "A2",
+     "id": "n4",
+     "x": 272,
+     "y": 45
+    },
+    {
+     "kind": "const",
+     "label": "60",
+     "id": "n5",
+     "x": 420,
+     "y": 67
+    },
+    {
+     "kind": "in",
+     "name": "Zeit (min)",
+     "label": "Zeit (min) (B2)",
+     "ref": "B2",
+     "id": "n6",
+     "x": 559,
+     "y": 45
+    },
+    {
+     "kind": "const",
+     "label": "2",
+     "id": "n7",
+     "x": 696,
+     "y": 239
+    },
+    {
+     "kind": "out",
+     "name": "km/h",
+     "label": "km/h (C2)",
+     "ref": "C2",
+     "id": "n8",
+     "x": 574,
+     "y": 389
+    }
+   ],
+   "edges": [
+    {
+     "from": "n4",
+     "to": "n3",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n3",
+     "slot": 1
+    },
+    {
+     "from": "n3",
+     "to": "n2",
+     "slot": 0
+    },
+    {
+     "from": "n6",
+     "to": "n2",
+     "slot": 1
+    },
+    {
+     "from": "n2",
+     "to": "n1",
+     "slot": 0
+    },
+    {
+     "from": "n7",
+     "to": "n1",
+     "slot": 1
+    },
+    {
+     "from": "n1",
+     "to": "n8",
+     "slot": 0
+    }
+   ],
+   "w": 880,
+   "h": 560
+  }
+ },
+ "tasks": {},
+ "cheatsheet": "dfdfn-einfach"
+}

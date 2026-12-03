@@ -1,0 +1,84 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Volljährig?",
+ "tabs": [
+  {
+   "name": "Volljährig?",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Name",
+     "B1": "Alter",
+     "C1": "volljährig?",
+     "A2": "Mia",
+     "B2": "17",
+     "A3": "Noah",
+     "B3": "18",
+     "A4": "Paul",
+     "B4": "19",
+     "A5": "Romy",
+     "B5": "15",
+     "C2": "=B2>=18",
+     "C3": "=B3>=18",
+     "C4": "=B4>=18",
+     "C5": "=B5>=18",
+     "A7": "💡 Ein Vergleich liefert WAHR oder FALSCH. Wichtig ist der Grenzfall:",
+     "A8": "   Noah ist genau 18 – mit >= zählt er mit."
+    },
+    "widths": {
+     "A": 100,
+     "B": 80,
+     "C": 120
+    },
+    "fmt": {},
+    "styles": {
+     "A1:C1": "head",
+     "A7": "note",
+     "A8": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Name",
+   "B1": "Alter",
+   "C1": "volljährig?",
+   "A2": "Mia",
+   "B2": "17",
+   "A3": "Noah",
+   "B3": "18",
+   "A4": "Paul",
+   "B4": "19",
+   "A5": "Romy",
+   "B5": "15",
+   "C2": "=B2>=18",
+   "C3": "=B3>=18",
+   "C4": "=B4>=18",
+   "C5": "=B5>=18",
+   "A7": "💡 Ein Vergleich liefert WAHR oder FALSCH. Wichtig ist der Grenzfall:",
+   "A8": "   Noah ist genau 18 – mit >= zählt er mit."
+  },
+  "widths": {
+   "A": 100,
+   "B": 80,
+   "C": 120
+  },
+  "fmt": {},
+  "styles": {
+   "A1:C1": "head",
+   "A7": "note",
+   "A8": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "vergleich-einfach"
+}

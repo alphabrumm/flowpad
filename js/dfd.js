@@ -42,6 +42,7 @@ export const DFD = (() => {
     WENN: { g: 'Logik', p: ['Prüfung', 'Dann_Wert', 'Sonst_Wert'], d: 'wählt je nach Prüfung einen Wert' },
     UND: { g: 'Logik', p: ['Wahrheitswert'], v: true, d: 'WAHR, wenn alle WAHR sind' },
     ODER: { g: 'Logik', p: ['Wahrheitswert'], v: true, d: 'WAHR, wenn mindestens einer WAHR ist' },
+    XODER: { g: 'Logik', p: ['Wahrheitswert'], v: true, d: 'WAHR, wenn genau einer von zweien WAHR ist (allgemein: eine ungerade Zahl)' },
     NICHT: { g: 'Logik', p: ['Wahrheitswert'], d: 'kehrt WAHR/FALSCH um' },
     SUMMEWENN: { g: 'Statistik', p: ['Bereich', 'Suchkriterium', 'Summe_Bereich'], opt: 1, d: 'addiert die Zellen, die das Kriterium erfüllen' },
     ZÄHLENWENN: { g: 'Statistik', p: ['Bereich', 'Suchkriterium'], d: 'zählt die Zellen, die das Kriterium erfüllen' },

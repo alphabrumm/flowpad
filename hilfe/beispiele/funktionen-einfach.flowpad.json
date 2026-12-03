@@ -1,0 +1,106 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Weitsprung",
+ "tabs": [
+  {
+   "name": "Weitsprung",
+   "sheet": {
+    "rows": 18,
+    "cols": 6,
+    "cells": {
+     "A1": "Name",
+     "B1": "Weite (m)",
+     "A2": "Ali",
+     "B2": "4,12",
+     "A3": "Ben",
+     "B3": "3,87",
+     "A4": "Clara",
+     "B4": "4,35",
+     "A5": "Dana",
+     "B5": "3,98",
+     "A6": "Emil",
+     "B6": "4,51",
+     "A7": "Fiona",
+     "B7": "4,05",
+     "A9": "Summe",
+     "B9": "=SUMME(B2:B7)",
+     "A10": "Mittelwert",
+     "B10": "=MITTELWERT(B2:B7)",
+     "A11": "Weitester",
+     "B11": "=MAX(B2:B7)",
+     "A12": "Kürzester",
+     "B12": "=MIN(B2:B7)",
+     "A13": "Anzahl",
+     "B13": "=ANZAHL(B2:B7)",
+     "A15": "💡 Fünf Funktionen über denselben Bereich B2:B7. Der Doppelpunkt heißt",
+     "A16": "   „bis“."
+    },
+    "widths": {
+     "A": 130,
+     "B": 110
+    },
+    "fmt": {
+     "B2:B11": "d2"
+    },
+    "styles": {
+     "A1:B1": "head",
+     "A9:A13": "head",
+     "A15": "note",
+     "A16": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 18,
+  "cols": 6,
+  "cells": {
+   "A1": "Name",
+   "B1": "Weite (m)",
+   "A2": "Ali",
+   "B2": "4,12",
+   "A3": "Ben",
+   "B3": "3,87",
+   "A4": "Clara",
+   "B4": "4,35",
+   "A5": "Dana",
+   "B5": "3,98",
+   "A6": "Emil",
+   "B6": "4,51",
+   "A7": "Fiona",
+   "B7": "4,05",
+   "A9": "Summe",
+   "B9": "=SUMME(B2:B7)",
+   "A10": "Mittelwert",
+   "B10": "=MITTELWERT(B2:B7)",
+   "A11": "Weitester",
+   "B11": "=MAX(B2:B7)",
+   "A12": "Kürzester",
+   "B12": "=MIN(B2:B7)",
+   "A13": "Anzahl",
+   "B13": "=ANZAHL(B2:B7)",
+   "A15": "💡 Fünf Funktionen über denselben Bereich B2:B7. Der Doppelpunkt heißt",
+   "A16": "   „bis“."
+  },
+  "widths": {
+   "A": 130,
+   "B": 110
+  },
+  "fmt": {
+   "B2:B11": "d2"
+  },
+  "styles": {
+   "A1:B1": "head",
+   "A9:A13": "head",
+   "A15": "note",
+   "A16": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "funktionen-einfach"
+}

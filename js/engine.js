@@ -252,12 +252,12 @@ export const CalcEngine = (() => {
           if (b) return A.length > 1 ? this.ev(A[1], st) : true;
           return A.length > 2 ? this.ev(A[2], st) : false;
         }
-        case 'UND': case 'ODER': {
+        case 'UND': case 'ODER': case 'XODER': {
           const vals = [];
           for (const a of A) { const v = this.ev(a, st); if (v && v.range) vals.push(...v.range.filter(x => x !== null)); else vals.push(v); }
-          let res = name === 'UND';
-          for (const v of vals) { const b = toBool(v); if (isErr(b)) return b; res = name === 'UND' ? res && b : res || b; }
-          return res;
+          let res = name === 'UND', n = 0;
+          for (const v of vals) { const b = toBool(v); if (isErr(b)) return b; if (b) n++; res = name === 'UND' ? res && b : res || b; }
+          return name === 'XODER' ? n % 2 === 1 : res;   // XODER: WAHR bei einer ungeraden Zahl von WAHR (bei zweien: genau eins)
         }
         case 'NICHT': { need(1); const b = toBool(this.ev(A[0], st)); return isErr(b) ? b : !b; }
         case 'ZÄHLENWENN': {

@@ -1,0 +1,348 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Bilderrahmen",
+ "tabs": [
+  {
+   "name": "Bilderrahmen",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Breite",
+     "B1": "Höhe",
+     "C1": "Rahmen",
+     "D1": "Gesamtfläche",
+     "A2": "30",
+     "B2": "20",
+     "C2": "5",
+     "D2": "=(A2+2*C2)*(B2+2*C2)",
+     "A4": "💡 Die Rahmenbreite C2 wird zweimal gebraucht. Im Diagramm gibt es sie",
+     "A5": "   trotzdem nur einmal – ein Verteiler (gefüllter Punkt) schickt sie an",
+     "A6": "   beide Ellipsen."
+    },
+    "widths": {
+     "A": 90,
+     "B": 90,
+     "C": 90,
+     "D": 130
+    },
+    "fmt": {},
+    "styles": {
+     "A1:D1": "head",
+     "A4": "note",
+     "A5": "note",
+     "A6": "note"
+    }
+   },
+   "dfds": {
+    "D2": {
+     "nodes": [
+      {
+       "kind": "fn",
+       "fn": "*",
+       "id": "n1",
+       "x": 434,
+       "y": 389
+      },
+      {
+       "kind": "fn",
+       "fn": "+",
+       "id": "n2",
+       "x": 335,
+       "y": 303
+      },
+      {
+       "kind": "in",
+       "name": "Breite",
+       "label": "Breite (A2)",
+       "ref": "A2",
+       "id": "n3",
+       "x": 248,
+       "y": 45
+      },
+      {
+       "kind": "fn",
+       "fn": "*",
+       "id": "n4",
+       "x": 422,
+       "y": 131
+      },
+      {
+       "kind": "const",
+       "label": "2",
+       "id": "n5",
+       "x": 364,
+       "y": 67
+      },
+      {
+       "kind": "in",
+       "name": "Rahmen",
+       "label": "Rahmen (C2)",
+       "ref": "C2",
+       "id": "n6",
+       "x": 480,
+       "y": 45
+      },
+      {
+       "kind": "split",
+       "id": "n8",
+       "x": 422,
+       "y": 217
+      },
+      {
+       "kind": "fn",
+       "fn": "+",
+       "id": "n9",
+       "x": 532,
+       "y": 303
+      },
+      {
+       "kind": "in",
+       "name": "Höhe",
+       "label": "Höhe (B2)",
+       "ref": "B2",
+       "id": "n10",
+       "x": 642,
+       "y": 45
+      },
+      {
+       "kind": "out",
+       "name": "Gesamtfläche",
+       "label": "Gesamtfläche (D2)",
+       "ref": "D2",
+       "id": "n11",
+       "x": 434,
+       "y": 475
+      }
+     ],
+     "edges": [
+      {
+       "from": "n3",
+       "to": "n2",
+       "slot": 0
+      },
+      {
+       "from": "n5",
+       "to": "n4",
+       "slot": 0
+      },
+      {
+       "from": "n6",
+       "to": "n4",
+       "slot": 1
+      },
+      {
+       "from": "n4",
+       "to": "n8",
+       "slot": 0
+      },
+      {
+       "from": "n8",
+       "to": "n2",
+       "slot": 1
+      },
+      {
+       "from": "n2",
+       "to": "n1",
+       "slot": 0
+      },
+      {
+       "from": "n10",
+       "to": "n9",
+       "slot": 0
+      },
+      {
+       "from": "n8",
+       "to": "n9",
+       "slot": 1
+      },
+      {
+       "from": "n9",
+       "to": "n1",
+       "slot": 1
+      },
+      {
+       "from": "n1",
+       "to": "n11",
+       "slot": 0
+      }
+     ],
+     "w": 880,
+     "h": 560
+    }
+   },
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Breite",
+   "B1": "Höhe",
+   "C1": "Rahmen",
+   "D1": "Gesamtfläche",
+   "A2": "30",
+   "B2": "20",
+   "C2": "5",
+   "D2": "=(A2+2*C2)*(B2+2*C2)",
+   "A4": "💡 Die Rahmenbreite C2 wird zweimal gebraucht. Im Diagramm gibt es sie",
+   "A5": "   trotzdem nur einmal – ein Verteiler (gefüllter Punkt) schickt sie an",
+   "A6": "   beide Ellipsen."
+  },
+  "widths": {
+   "A": 90,
+   "B": 90,
+   "C": 90,
+   "D": 130
+  },
+  "fmt": {},
+  "styles": {
+   "A1:D1": "head",
+   "A4": "note",
+   "A5": "note",
+   "A6": "note"
+  }
+ },
+ "dfds": {
+  "D2": {
+   "nodes": [
+    {
+     "kind": "fn",
+     "fn": "*",
+     "id": "n1",
+     "x": 434,
+     "y": 389
+    },
+    {
+     "kind": "fn",
+     "fn": "+",
+     "id": "n2",
+     "x": 335,
+     "y": 303
+    },
+    {
+     "kind": "in",
+     "name": "Breite",
+     "label": "Breite (A2)",
+     "ref": "A2",
+     "id": "n3",
+     "x": 248,
+     "y": 45
+    },
+    {
+     "kind": "fn",
+     "fn": "*",
+     "id": "n4",
+     "x": 422,
+     "y": 131
+    },
+    {
+     "kind": "const",
+     "label": "2",
+     "id": "n5",
+     "x": 364,
+     "y": 67
+    },
+    {
+     "kind": "in",
+     "name": "Rahmen",
+     "label": "Rahmen (C2)",
+     "ref": "C2",
+     "id": "n6",
+     "x": 480,
+     "y": 45
+    },
+    {
+     "kind": "split",
+     "id": "n8",
+     "x": 422,
+     "y": 217
+    },
+    {
+     "kind": "fn",
+     "fn": "+",
+     "id": "n9",
+     "x": 532,
+     "y": 303
+    },
+    {
+     "kind": "in",
+     "name": "Höhe",
+     "label": "Höhe (B2)",
+     "ref": "B2",
+     "id": "n10",
+     "x": 642,
+     "y": 45
+    },
+    {
+     "kind": "out",
+     "name": "Gesamtfläche",
+     "label": "Gesamtfläche (D2)",
+     "ref": "D2",
+     "id": "n11",
+     "x": 434,
+     "y": 475
+    }
+   ],
+   "edges": [
+    {
+     "from": "n3",
+     "to": "n2",
+     "slot": 0
+    },
+    {
+     "from": "n5",
+     "to": "n4",
+     "slot": 0
+    },
+    {
+     "from": "n6",
+     "to": "n4",
+     "slot": 1
+    },
+    {
+     "from": "n4",
+     "to": "n8",
+     "slot": 0
+    },
+    {
+     "from": "n8",
+     "to": "n2",
+     "slot": 1
+    },
+    {
+     "from": "n2",
+     "to": "n1",
+     "slot": 0
+    },
+    {
+     "from": "n10",
+     "to": "n9",
+     "slot": 0
+    },
+    {
+     "from": "n8",
+     "to": "n9",
+     "slot": 1
+    },
+    {
+     "from": "n9",
+     "to": "n1",
+     "slot": 1
+    },
+    {
+     "from": "n1",
+     "to": "n11",
+     "slot": 0
+    }
+   ],
+   "w": 880,
+   "h": 560
+  }
+ },
+ "tasks": {},
+ "cheatsheet": "dfd-schwer"
+}

@@ -1,0 +1,104 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Kino",
+ "tabs": [
+  {
+   "name": "Kino",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Name",
+     "B1": "Alter",
+     "C1": "Tarif",
+     "D1": "Preis",
+     "A2": "Ella",
+     "B2": "12",
+     "A3": "Finn",
+     "B3": "17",
+     "A4": "Greta",
+     "B4": "18",
+     "A5": "Hugo",
+     "B5": "35",
+     "C2": "=WENN(B2<18;\"ermäßigt\";\"normal\")",
+     "C3": "=WENN(B3<18;\"ermäßigt\";\"normal\")",
+     "C4": "=WENN(B4<18;\"ermäßigt\";\"normal\")",
+     "C5": "=WENN(B5<18;\"ermäßigt\";\"normal\")",
+     "D2": "=WENN(C2=\"ermäßigt\";6,5;9,5)",
+     "D3": "=WENN(C3=\"ermäßigt\";6,5;9,5)",
+     "D4": "=WENN(C4=\"ermäßigt\";6,5;9,5)",
+     "D5": "=WENN(C5=\"ermäßigt\";6,5;9,5)",
+     "A7": "💡 Erst liefert WENN einen Text (Tarif), dann rechnet ein zweites WENN",
+     "A8": "   mit diesem Text weiter. Texte stehen in Anführungszeichen – auch im",
+     "A9": "   Vergleich C2=\"ermäßigt\"."
+    },
+    "widths": {
+     "A": 100,
+     "B": 80,
+     "C": 110,
+     "D": 90
+    },
+    "fmt": {
+     "D2:D5": "eur"
+    },
+    "styles": {
+     "A1:D1": "head",
+     "A7": "note",
+     "A8": "note",
+     "A9": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Name",
+   "B1": "Alter",
+   "C1": "Tarif",
+   "D1": "Preis",
+   "A2": "Ella",
+   "B2": "12",
+   "A3": "Finn",
+   "B3": "17",
+   "A4": "Greta",
+   "B4": "18",
+   "A5": "Hugo",
+   "B5": "35",
+   "C2": "=WENN(B2<18;\"ermäßigt\";\"normal\")",
+   "C3": "=WENN(B3<18;\"ermäßigt\";\"normal\")",
+   "C4": "=WENN(B4<18;\"ermäßigt\";\"normal\")",
+   "C5": "=WENN(B5<18;\"ermäßigt\";\"normal\")",
+   "D2": "=WENN(C2=\"ermäßigt\";6,5;9,5)",
+   "D3": "=WENN(C3=\"ermäßigt\";6,5;9,5)",
+   "D4": "=WENN(C4=\"ermäßigt\";6,5;9,5)",
+   "D5": "=WENN(C5=\"ermäßigt\";6,5;9,5)",
+   "A7": "💡 Erst liefert WENN einen Text (Tarif), dann rechnet ein zweites WENN",
+   "A8": "   mit diesem Text weiter. Texte stehen in Anführungszeichen – auch im",
+   "A9": "   Vergleich C2=\"ermäßigt\"."
+  },
+  "widths": {
+   "A": 100,
+   "B": 80,
+   "C": 110,
+   "D": 90
+  },
+  "fmt": {
+   "D2:D5": "eur"
+  },
+  "styles": {
+   "A1:D1": "head",
+   "A7": "note",
+   "A8": "note",
+   "A9": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "wenn-schwer"
+}

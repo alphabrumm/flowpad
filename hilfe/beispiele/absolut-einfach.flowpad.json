@@ -1,0 +1,90 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Euro in Dollar",
+ "tabs": [
+  {
+   "name": "Euro in Dollar",
+   "sheet": {
+    "rows": 13,
+    "cols": 6,
+    "cells": {
+     "A1": "Kurs (1 € in $)",
+     "B1": "1,08",
+     "A3": "Euro",
+     "B3": "Dollar",
+     "A4": "5",
+     "A5": "10",
+     "A6": "20",
+     "A7": "50",
+     "A8": "100",
+     "B4": "=A4*$B$1",
+     "B5": "=A5*$B$1",
+     "B6": "=A6*$B$1",
+     "B7": "=A7*$B$1",
+     "B8": "=A8*$B$1",
+     "A10": "💡 Der Kurs steht nur einmal in B1. In B4 steht =A4*$B$1 – beim",
+     "A11": "   Ausfüllen wandert A4 mit, $B$1 bleibt fest. Ändere den Kurs!"
+    },
+    "widths": {
+     "A": 150,
+     "B": 100
+    },
+    "fmt": {
+     "A4:A8": "eur",
+     "B1": "d2",
+     "B4:B8": "d2"
+    },
+    "styles": {
+     "A3:B3": "head",
+     "A1": "head",
+     "A10": "note",
+     "A11": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 13,
+  "cols": 6,
+  "cells": {
+   "A1": "Kurs (1 € in $)",
+   "B1": "1,08",
+   "A3": "Euro",
+   "B3": "Dollar",
+   "A4": "5",
+   "A5": "10",
+   "A6": "20",
+   "A7": "50",
+   "A8": "100",
+   "B4": "=A4*$B$1",
+   "B5": "=A5*$B$1",
+   "B6": "=A6*$B$1",
+   "B7": "=A7*$B$1",
+   "B8": "=A8*$B$1",
+   "A10": "💡 Der Kurs steht nur einmal in B1. In B4 steht =A4*$B$1 – beim",
+   "A11": "   Ausfüllen wandert A4 mit, $B$1 bleibt fest. Ändere den Kurs!"
+  },
+  "widths": {
+   "A": 150,
+   "B": 100
+  },
+  "fmt": {
+   "A4:A8": "eur",
+   "B1": "d2",
+   "B4:B8": "d2"
+  },
+  "styles": {
+   "A3:B3": "head",
+   "A1": "head",
+   "A10": "note",
+   "A11": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "absolut-einfach"
+}

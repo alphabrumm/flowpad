@@ -49,6 +49,7 @@ const EX = {
     WENN: { kurz: '=WENN(5>3;"ja";"nein")', lang: { t: { A1: 'Punkte', B1: 'Ergebnis', A2: '17' }, f: '=WENN(A2>=20;"bestanden";"nicht bestanden")', z: 'B2', x: 'Prüft eine Bedingung. Ist sie WAHR, kommt der Dann-Wert heraus, sonst der Sonst-Wert. Ändere A2 auf 20 – was passiert?' } },
     UND: { kurz: '=UND(WAHR;FALSCH)', lang: { t: { A1: 'Alter', B1: 'Größe (cm)', A2: '12', B2: '145' }, f: '=UND(A2>=10;B2>=140)', z: 'C2', x: 'Darf ins Fahrgeschäft? Nur WAHR, wenn alle Bedingungen erfüllt sind.' } },
     ODER: { kurz: '=ODER(WAHR;FALSCH)', lang: { t: { A1: 'Tag', A2: 'Sa' }, f: '=ODER(A2="Sa";A2="So")', z: 'B2', x: 'Wochenende? WAHR, wenn mindestens eine Bedingung erfüllt ist.' } },
+    XODER: { kurz: '=XODER(WAHR;FALSCH)', lang: { t: { A1: 'Mitglied', B1: 'Geburtstag', A2: 'ja', B2: 'ja' }, f: '=XODER(A2="ja";B2="ja")', z: 'C2', x: 'Entweder – oder: WAHR, wenn genau eine der beiden Bedingungen erfüllt ist. Sind beide erfüllt, ist das Ergebnis FALSCH.' } },
     NICHT: { kurz: '=NICHT(WAHR)', lang: { t: { A1: 'bezahlt?', A2: 'FALSCH' }, f: '=NICHT(A2)', z: 'B2', x: 'Kehrt einen Wahrheitswert um: aus FALSCH wird WAHR („noch offen“).' } },
 
     CODE: { kurz: '=CODE("A")', lang: { t: { A1: 'Zeichen', A2: 'a' }, f: '=CODE(A2)', z: 'B2', x: 'Die Nummer eines Zeichens im Zeichensatz: „a“ hat die 97.' } },

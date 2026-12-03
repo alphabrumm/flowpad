@@ -1,0 +1,116 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Notenschnitt",
+ "tabs": [
+  {
+   "name": "Notenschnitt",
+   "sheet": {
+    "rows": 12,
+    "cols": 7,
+    "cells": {
+     "A1": "Name",
+     "B1": "Note 1",
+     "C1": "Note 2",
+     "D1": "Note 3",
+     "E1": "Note 4",
+     "F1": "Schnitt",
+     "A2": "Lena",
+     "B2": "2",
+     "C2": "3",
+     "D2": "1",
+     "E2": "2",
+     "A3": "Max",
+     "B3": "4",
+     "C3": "3",
+     "D3": "3",
+     "E3": "2",
+     "A4": "Sofia",
+     "B4": "1",
+     "C4": "2",
+     "D4": "2",
+     "E4": "1",
+     "A5": "Tim",
+     "B5": "3",
+     "C5": "5",
+     "D5": "4",
+     "E5": "3",
+     "F2": "=RUNDEN(MITTELWERT(B2:E2);1)",
+     "F3": "=RUNDEN(MITTELWERT(B3:E3);1)",
+     "F4": "=RUNDEN(MITTELWERT(B4:E4);1)",
+     "F5": "=RUNDEN(MITTELWERT(B5:E5);1)",
+     "A7": "💡 Innen MITTELWERT, außen RUNDEN: =RUNDEN(MITTELWERT(B2:E2);1). Das",
+     "A8": "   Ergebnis der inneren Funktion ist die Zahl für die äußere."
+    },
+    "widths": {
+     "A": 100,
+     "F": 90
+    },
+    "fmt": {
+     "F2:F5": "d1"
+    },
+    "styles": {
+     "A1:F1": "head",
+     "A7": "note",
+     "A8": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 7,
+  "cells": {
+   "A1": "Name",
+   "B1": "Note 1",
+   "C1": "Note 2",
+   "D1": "Note 3",
+   "E1": "Note 4",
+   "F1": "Schnitt",
+   "A2": "Lena",
+   "B2": "2",
+   "C2": "3",
+   "D2": "1",
+   "E2": "2",
+   "A3": "Max",
+   "B3": "4",
+   "C3": "3",
+   "D3": "3",
+   "E3": "2",
+   "A4": "Sofia",
+   "B4": "1",
+   "C4": "2",
+   "D4": "2",
+   "E4": "1",
+   "A5": "Tim",
+   "B5": "3",
+   "C5": "5",
+   "D5": "4",
+   "E5": "3",
+   "F2": "=RUNDEN(MITTELWERT(B2:E2);1)",
+   "F3": "=RUNDEN(MITTELWERT(B3:E3);1)",
+   "F4": "=RUNDEN(MITTELWERT(B4:E4);1)",
+   "F5": "=RUNDEN(MITTELWERT(B5:E5);1)",
+   "A7": "💡 Innen MITTELWERT, außen RUNDEN: =RUNDEN(MITTELWERT(B2:E2);1). Das",
+   "A8": "   Ergebnis der inneren Funktion ist die Zahl für die äußere."
+  },
+  "widths": {
+   "A": 100,
+   "F": 90
+  },
+  "fmt": {
+   "F2:F5": "d1"
+  },
+  "styles": {
+   "A1:F1": "head",
+   "A7": "note",
+   "A8": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "runden-einfach"
+}

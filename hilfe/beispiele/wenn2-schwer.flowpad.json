@@ -1,0 +1,100 @@
+{
+ "format": "flowpad",
+ "version": 1,
+ "name": "Musterbeispiel: Notenschlüssel",
+ "tabs": [
+  {
+   "name": "Notenschlüssel",
+   "sheet": {
+    "rows": 12,
+    "cols": 6,
+    "cells": {
+     "A1": "Name",
+     "B1": "Prozent",
+     "C1": "Note",
+     "A2": "Anna",
+     "B2": "92",
+     "A3": "Bastian",
+     "B3": "85",
+     "A4": "Cem",
+     "B4": "70",
+     "A5": "Dila",
+     "B5": "54,9",
+     "A6": "Ede",
+     "B6": "40",
+     "A7": "Fritzi",
+     "B7": "19",
+     "C2": "=WENN(B2>85;1;WENN(B2>=70;2;WENN(B2>=55;3;WENN(B2>=40;4;WENN(B2>=20;5;6)))))",
+     "C3": "=WENN(B3>85;1;WENN(B3>=70;2;WENN(B3>=55;3;WENN(B3>=40;4;WENN(B3>=20;5;6)))))",
+     "C4": "=WENN(B4>85;1;WENN(B4>=70;2;WENN(B4>=55;3;WENN(B4>=40;4;WENN(B4>=20;5;6)))))",
+     "C5": "=WENN(B5>85;1;WENN(B5>=70;2;WENN(B5>=55;3;WENN(B5>=40;4;WENN(B5>=20;5;6)))))",
+     "C6": "=WENN(B6>85;1;WENN(B6>=70;2;WENN(B6>=55;3;WENN(B6>=40;4;WENN(B6>=20;5;6)))))",
+     "C7": "=WENN(B7>85;1;WENN(B7>=70;2;WENN(B7>=55;3;WENN(B7>=40;4;WENN(B7>=20;5;6)))))",
+     "A9": "💡 Sechs Noten, fünf WENN – von oben nach unten geprüft: über 85 % eine",
+     "A10": "   1, ab 70 % eine 2 … Bastian hat genau 85 %: noch keine 1."
+    },
+    "widths": {
+     "A": 100,
+     "B": 90,
+     "C": 70
+    },
+    "fmt": {
+     "B2:B7": "d1"
+    },
+    "styles": {
+     "A1:C1": "head",
+     "A9": "note",
+     "A10": "note"
+    }
+   },
+   "dfds": {},
+   "tasks": {}
+  }
+ ],
+ "tab": 0,
+ "sheet": {
+  "rows": 12,
+  "cols": 6,
+  "cells": {
+   "A1": "Name",
+   "B1": "Prozent",
+   "C1": "Note",
+   "A2": "Anna",
+   "B2": "92",
+   "A3": "Bastian",
+   "B3": "85",
+   "A4": "Cem",
+   "B4": "70",
+   "A5": "Dila",
+   "B5": "54,9",
+   "A6": "Ede",
+   "B6": "40",
+   "A7": "Fritzi",
+   "B7": "19",
+   "C2": "=WENN(B2>85;1;WENN(B2>=70;2;WENN(B2>=55;3;WENN(B2>=40;4;WENN(B2>=20;5;6)))))",
+   "C3": "=WENN(B3>85;1;WENN(B3>=70;2;WENN(B3>=55;3;WENN(B3>=40;4;WENN(B3>=20;5;6)))))",
+   "C4": "=WENN(B4>85;1;WENN(B4>=70;2;WENN(B4>=55;3;WENN(B4>=40;4;WENN(B4>=20;5;6)))))",
+   "C5": "=WENN(B5>85;1;WENN(B5>=70;2;WENN(B5>=55;3;WENN(B5>=40;4;WENN(B5>=20;5;6)))))",
+   "C6": "=WENN(B6>85;1;WENN(B6>=70;2;WENN(B6>=55;3;WENN(B6>=40;4;WENN(B6>=20;5;6)))))",
+   "C7": "=WENN(B7>85;1;WENN(B7>=70;2;WENN(B7>=55;3;WENN(B7>=40;4;WENN(B7>=20;5;6)))))",
+   "A9": "💡 Sechs Noten, fünf WENN – von oben nach unten geprüft: über 85 % eine",
+   "A10": "   1, ab 70 % eine 2 … Bastian hat genau 85 %: noch keine 1."
+  },
+  "widths": {
+   "A": 100,
+   "B": 90,
+   "C": 70
+  },
+  "fmt": {
+   "B2:B7": "d1"
+  },
+  "styles": {
+   "A1:C1": "head",
+   "A9": "note",
+   "A10": "note"
+  }
+ },
+ "dfds": {},
+ "tasks": {},
+ "cheatsheet": "wenn2-schwer"
+}
