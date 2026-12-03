@@ -202,6 +202,10 @@ Alle vier gibt es zusätzlich im Stil „Hack the Grid“ als PathFinder-Lernpfa
 exportiert mit „für FlowPad“ (`api.buildForApp()`), SCORM-Pakete entstehen beim Bauen unter `dist/scorm/`.
 Die Seiten werden aus einer Aufgabenliste erzeugt; dabei werden alle Musterlösungen und typische falsche Lösungen mit FlowPads Engine gegengeprüft.
 
+**Endgegner: Tabellenkalkulation** (`C1-5_Endgegner_Tabellenkalkulation.html`, **BX3X8**): Abschluss-Challenge zu Abschnitt 1, fünf Phasen
+gegen TABULOX (Grundlagen, Formeln und Datenflüsse, Bezüge, Funktionen, WENN). Von der Lehrkraft in PathFinder gebaut (Quelle
+`editor/beispiele/c1-5.json`, Export „für FlowPad“ unverändert übernommen); SCORM-Paket `scorm/C1-5_Endgegner_Tabellenkalkulation_FlowPad_SCORM.zip`.
+
 ## Lernpfad-Editor (PathFinder)
 
 Der Lernpfad-Editor ist jetzt **PathFinder** (eigenes Repo `alphabrumm/pathfinder`), hier als Git-Submodul unter
