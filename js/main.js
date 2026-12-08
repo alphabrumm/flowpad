@@ -215,8 +215,14 @@ function updateCellInfo() {
     $('#dfdCellName').textContent = lab ? lab : '';
     showTaskBar(t);
     editor.setFormulaHidden(!!(t && t.mode === 'formel' && !t.done));
+    lockToCell(t);
     const raw = project.sheet.cells[cell];
     $('#btnToDfd').disabled = !(typeof raw === 'string' && raw.trim().startsWith('='));
+}
+/** Formel-Aufgabe (noch nicht gelöst): Die Formel schreibt man selbst – „DFD → Zelle“ ist gesperrt, sonst ließe sich ein gegebenes Diagramm einfach übernehmen */
+function lockToCell(t) {
+    const on = !!(t && t.mode === 'formel' && !t.done), b = $('#btnToCell');
+    b.disabled = on; b.title = on ? 'In dieser Aufgabe schreibst du die Formel selbst in die Zelle.' : '';
 }
 function ctxFor(a) { return { raw: project.sheet.cells, rows: project.sheet.rows, cols: project.sheet.cols, cell: a, tests: project.tasks?.[a]?.tests }; }
 function testText(res) {
@@ -241,6 +247,7 @@ $('#btnToDfd').addEventListener('click', async () => {
     if (layoutMode() === 'narrow') showView('diagramm');
 });
 $('#btnToCell').addEventListener('click', () => {
+    if ($('#btnToCell').disabled) return;
     ensureView('grid');
     const f = editor.formula(), model = editor.getModel();
     const err = DFD.ruleCheck(model, f);
@@ -402,7 +409,7 @@ function checkFormulaTask(a) {
     grid.say(lastTaskMsg.html, lastTaskMsg.cls);
 }
 function report(a, ok, how, formula) {
-    const t = project.tasks?.[a]; if (t) { t.done = t.done || ok; touch(); if (a === cell) { showTaskBar(t); editor.setFormulaHidden(t.mode === 'formel' && !t.done); } }
+    const t = project.tasks?.[a]; if (t) { t.done = t.done || ok; touch(); if (a === cell) { showTaskBar(t); editor.setFormulaHidden(t.mode === 'formel' && !t.done); lockToCell(t); } }
     postToLernpfad({ type: 'flowpad-result', cell: a, ok, how, formula, task: t?.id });
     probe?.reported();
 }
