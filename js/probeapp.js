@@ -43,10 +43,11 @@ export function parseVorlage(v, title = '') {
         const cells = Object.fromEntries(Object.entries(j.cells || {}).map(([k, x]) => [normCell(k), String(x)]).filter(([k]) => k));
         const sheet = { cells, fmt: j.fmt, styles: j.styles, widths: j.widths, edit: j.edit, rows: j.rows, cols: j.cols, title: j.sheetTitle || j.title || title };
         sheet.id = 'probe:' + hash(JSON.stringify([cells, j.fmt, j.styles, j.edit, j.rows, j.cols]));
-        return { sheet, cell: normCell(j.cell || j.zelle), mode: j.mode || j.modus || '', dfd: j.dfd === 'leer' ? 'leer' : j.term || '', views: j.ansichten || j.views || null };
+        const dfd = j.dfd === 'leer' ? 'leer' : j.term || '', lock = [].concat(j.sperren || j.lock || []).map(String);
+        return { sheet, cell: normCell(j.cell || j.zelle), mode: j.mode || j.modus || (dfd ? (dfd === 'leer' ? 'diagramm' : 'formel') : ''), dfd, views: j.ansichten || j.views || null, lock };
     }
     const cells = {}, fmt = {}, styles = {}, widths = {}, keep = [];
-    let edit, rows, cols, tab = '', cell = '', mode = '', dfd = '', views = null, r = 0;
+    let edit, rows, cols, tab = '', cell = '', mode = '', dfd = '', views = null, lock = [], r = 0;
     for (const raw of v.split('\n')) {
         const l = raw.trim(); if (!l || l.startsWith('//') || l.startsWith('#')) continue;
         if (l.startsWith('|')) { // Tabellenzeile ab A1
@@ -62,6 +63,7 @@ export function parseVorlage(v, title = '') {
         else if (k === 'zelle' || k === 'aufgabe') cell = normCell(val);
         else if (k === 'modus') mode = /formel/i.test(val) ? 'formel' : /diagramm|dfd/i.test(val) ? 'diagramm' : '';
         else if (k === 'diagramm') dfd = /^leer$/i.test(val) ? 'leer' : val.startsWith('=') ? val : '';
+        else if (k === 'sperren' || k === 'sperre') lock = val.toLowerCase().split(/[\s;,]+/).map(x => x.replace(/[→>\s-]+/g, '')).map(x => x === 'fxdfd' ? 'fx-dfd' : x === 'dfdzelle' ? 'dfd-zelle' : '').filter(Boolean);
         else if (k === 'ansichten') { const w = val.toLowerCase(); views = { tabelle: /tabelle/.test(w), diagramm: /diagramm/.test(w) }; }
         else if (k === 'format') { pairs(val).forEach(([a, f]) => { const x = FMT[f.toLowerCase()]; if (x) fmt[a] = x; }); keep.push(l); }
         else if (k === 'stil') { pairs(val).forEach(([a, f]) => { const x = STYLE[f.toLowerCase()]; if (x) styles[a] = x; }); keep.push(l); }
@@ -73,7 +75,9 @@ export function parseVorlage(v, title = '') {
     }
     const sheet = { id: 'probe:' + hash(keep.join('\n')), title: tab || title, cells, ...(Object.keys(fmt).length ? { fmt } : {}), ...(Object.keys(styles).length ? { styles } : {}),
         ...(Object.keys(widths).length ? { widths } : {}), ...(edit ? { edit } : {}), ...(rows ? { rows } : {}), ...(cols ? { cols } : {}) };
-    return { sheet, cell, mode, dfd, views };
+    // Ohne „Modus:“: ein gegebenes Diagramm heißt Formel gesucht, „Diagramm: leer“ heißt Diagramm gesucht
+    if (!mode && dfd) mode = dfd === 'leer' ? 'diagramm' : 'formel';
+    return { sheet, cell, mode, dfd, views, lock };
 }
 
 /** Prüfung lesen → [{ cell, target, how }] */
@@ -164,7 +168,7 @@ export class ProbeBridge {
         for (const c of P.filter(c => c.cell !== main)) await this.api.task({ cell: c.cell, id: this.task.id, target: c.target, title, mode: c.how || V?.mode || '' });
         if (main) {
             const c = P.find(x => x.cell === main);
-            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.views ? { ansichten: V.views } : {}) });
+            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.dfd && V.dfd !== 'leer' ? { read: true } : {}), ...(V?.lock?.length ? { lock: V.lock } : {}), ...(V?.views ? { ansichten: V.views } : {}) });
             if (V?.dfd && V.dfd !== 'leer') await this.api.dfd(main, V.dfd);
         }
         if (!this.exam && title) this.api.toast(`Aufgabe „${title}“ geöffnet`);

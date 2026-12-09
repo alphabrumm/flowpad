@@ -64,7 +64,8 @@ export function Grid(root, host) {
         tds = {}; table.querySelectorAll('td').forEach(td => tds[td.dataset.a] = td);
         if (!tds[sel]) sel = 'A1';
     }
-    const canEdit = a => !editable || editable.has(a);
+    let dfdOnly = new Set(); // Diagramm-Aufgaben: die Formel entsteht nur über „DFD → Zelle“
+    const canEdit = a => (!editable || editable.has(a)) && !dfdOnly.has(a);
 
     function colored(src) {
         const refs = E.refsIn(src); if (!refs.length) return esc(src);
@@ -110,7 +111,7 @@ export function Grid(root, host) {
         const raw = sheet.get(a);
         input.value = raw === undefined ? '' : String(raw);
         input.disabled = !canEdit(a);
-        input.placeholder = canEdit(a) ? 'Inhalt oder =Formel eingeben' : 'Diese Zelle ist gesperrt';
+        input.placeholder = canEdit(a) ? 'Inhalt oder =Formel eingeben' : dfdOnly.has(a) ? 'Hier baust du das Diagramm – die Formel entsteht mit „DFD → Zelle“' : 'Diese Zelle ist gesperrt';
         render();
         reveal(tds[a]);
         if (!quiet && host.onSelect) host.onSelect(a);
@@ -279,6 +280,7 @@ export function Grid(root, host) {
         select: a => select(a),
         get selected() { return sel; },
         setMarks(set) { marks = set; render(); },
+        lockCells(set) { const k = [...set].sort().join(); if (k === [...dfdOnly].sort().join()) return; dfdOnly = new Set(set); render(); select(sel, true); },
         setHot(cells) { hot = new Set(cells || []); render(); },
         startPick(done, text) {
             if (editing) commit(false);

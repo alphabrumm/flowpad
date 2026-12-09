@@ -216,13 +216,28 @@ function updateCellInfo() {
     showTaskBar(t);
     editor.setFormulaHidden(!!(t && t.mode === 'formel' && !t.done));
     lockToCell(t);
-    const raw = project.sheet.cells[cell];
-    $('#btnToDfd').disabled = !(typeof raw === 'string' && raw.trim().startsWith('='));
+    applyLocks();
 }
 /** Formel-Aufgabe (noch nicht gelöst): Die Formel schreibt man selbst – „DFD → Zelle“ ist gesperrt, sonst ließe sich ein gegebenes Diagramm einfach übernehmen */
 function lockToCell(t) {
-    const on = !!(t && t.mode === 'formel' && !t.done), b = $('#btnToCell');
+    const on = !!(t && !t.done && t.mode === 'formel') || openLocks().noCell, b = $('#btnToCell');
     b.disabled = on; b.title = on ? 'In dieser Aufgabe schreibst du die Formel selbst in die Zelle.' : '';
+}
+/** Sperren der offenen Aufgaben dieses Reiters (bis gelöst; in Prüfungen wird nichts „gelöst“, dort gelten sie immer):
+ *  Diagramm-Aufgabe → Formelzeile der Aufgabenzelle gesperrt und „fx → DFD“ aus (sonst Formel tippen und Diagramm zeichnen lassen);
+ *  Diagramm lesen (gegebenes Diagramm) oder „Sperren: fx-dfd“ → „fx → DFD“ aus (sonst ließe sich die eigene Formel am Bild nachprüfen);
+ *  Diagramm lesen oder „Sperren: dfd-zelle“ → „DFD → Zelle“ in allen Zellen aus */
+function openLocks() {
+    const T = Object.entries(project.tasks || {}).filter(([, t]) => t && !t.done);
+    return { noFx: T.some(([, t]) => t.mode === 'diagramm' || t.read || t.lock?.includes('fx-dfd')), cells: new Set(T.filter(([, t]) => t.mode === 'diagramm').map(([a]) => a)),
+        // gegebenes Diagramm bzw. „Sperren: dfd-zelle“: in keiner Zelle (sonst Diagramm in eine freie Zelle verlegen oder nachbauen und die Formel ablesen)
+        noCell: T.some(([, t]) => t.read || t.lock?.includes('dfd-zelle')) };
+}
+function applyLocks() {
+    const L = openLocks(), raw = project.sheet.cells[cell], b = $('#btnToDfd');
+    grid.lockCells(L.cells);
+    b.disabled = L.noFx || !(typeof raw === 'string' && raw.trim().startsWith('='));
+    b.title = L.noFx ? 'In dieser Aufgabe zeichnet FlowPad das Diagramm nicht selbst.' : 'Aus der Formel der Zelle das Datenflussdiagramm zeichnen';
 }
 function ctxFor(a) { return { raw: project.sheet.cells, rows: project.sheet.rows, cols: project.sheet.cols, cell: a, tests: project.tasks?.[a]?.tests }; }
 function testText(res) {
@@ -231,6 +246,7 @@ function testText(res) {
 }
 
 $('#btnToDfd').addEventListener('click', async () => {
+    if ($('#btnToDfd').disabled || openLocks().noFx) return;
     const raw = project.sheet.cells[cell];
     if (!(typeof raw === 'string' && raw.trim().startsWith('='))) { editor.say(`In <b>${cell}</b> steht keine Formel.`, 'bad'); return; }
     const cur = editor.getModel();
@@ -409,7 +425,7 @@ function checkFormulaTask(a) {
     grid.say(lastTaskMsg.html, lastTaskMsg.cls);
 }
 function report(a, ok, how, formula) {
-    const t = project.tasks?.[a]; if (t) { t.done = t.done || ok; touch(); if (a === cell) { showTaskBar(t); editor.setFormulaHidden(t.mode === 'formel' && !t.done); lockToCell(t); } }
+    const t = project.tasks?.[a]; if (t) { t.done = t.done || ok; touch(); if (a === cell) { showTaskBar(t); editor.setFormulaHidden(t.mode === 'formel' && !t.done); } lockToCell(project.tasks?.[cell]); applyLocks(); }
     postToLernpfad({ type: 'flowpad-result', cell: a, ok, how, formula, task: t?.id });
     probe?.reported();
 }
@@ -515,7 +531,7 @@ async function lernpfadAction(m) {
         if (!validCell(a)) throw new Error(`„${m.cell}“ ist keine Zelle dieser Tabelle.`);
         const made = m.cells ? await lernpfadAction({ action: 'sheet', id: m.id, cells: m.cells, rows: m.rows, cols: m.cols, widths: m.widths, fmt: m.fmt, styles: m.styles, edit: m.edit, title: m.sheetTitle, select: a }) : null;
         project.tasks = project.tasks || {};
-        project.tasks[a] = { id: m.id, target: m.target, title: m.title, prompt: m.prompt, mode: m.mode, tests: Array.isArray(m.tests) ? m.tests : undefined };
+        project.tasks[a] = { id: m.id, target: m.target, title: m.title, prompt: m.prompt, mode: m.mode, tests: Array.isArray(m.tests) ? m.tests : undefined, ...(m.read ? { read: true } : {}), ...(Array.isArray(m.lock) && m.lock.length ? { lock: m.lock.map(String) } : {}) };
         if (m.dfd === 'leer' && made !== 'existing' && project.dfds[a]) { pushUndo(); delete project.dfds[a]; grid.setMarks(new Set(Object.keys(project.dfds))); }
         touch();
         grid.select(a);
