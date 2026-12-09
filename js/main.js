@@ -932,6 +932,10 @@ async function start() {
             cell: () => cell,
             toast: t => toast(esc(t)),
             setReadonly: on => { document.body.classList.toggle('fp-readonly', !!on); $('#saved').textContent = on ? 'nur ansehen' : ''; },
+            // Lösungsansicht (probe v4): Musterformeln eintragen, Formel als Diagramm, Band „Musterlösung“
+            cells: map => { Object.entries(map).forEach(([a, v]) => setCell(String(a).toUpperCase(), v)); afterSheetChange(); },
+            select: a => { if (validCell(a)) grid.select(a); },
+            solution: on => { document.body.classList.toggle('fp-solution', !!on); $('#saved').textContent = on ? 'Musterlösung' : ''; },
         });
         await probe.start();
         $('#loading').hidden = true;

@@ -116,7 +116,7 @@ function checkOne(tab, c) {
 export class ProbeBridge {
     constructor(api) {
         this.api = api; this.origin = ''; this.readonly = false; this.exam = false; this.loadedOnce = false;
-        this.task = null; this.loading = Promise.resolve(); this.timer = null; this.readyTimer = null; this.runs = 0;
+        this.task = null; this.sol = false; this.loading = Promise.resolve(); this.timer = null; this.readyTimer = null; this.runs = 0;
     }
     static wanted() { try { return new URLSearchParams(location.search).has('probeapp') && window.parent !== window; } catch (e) { return false; } }
 
@@ -140,6 +140,7 @@ export class ProbeBridge {
             this.readonly = !!d.readonly; this.exam = !!d.exam; this.task = null;
             const s = d.state; q(() => this.apply(s));
         } else if (d.action === 'task') { const t = d.task || {}; q(() => this.openTask(t)); }
+        else if (d.action === 'loesung') { const t = d.task || {}; q(async () => { const r = await this.showLoesung(t); this.post({ action: 'loesung-ok', task: String(t.id ?? ''), ...r }); }); }
         else if (d.action === 'flush') { const req = String(d.req ?? ''); this.loading.then(() => this.sendState(req)); }
         else if (d.action === 'check') {
             const req = String(d.req ?? ''), t = d.task || {};
@@ -158,6 +159,7 @@ export class ProbeBridge {
 
     /** App-Aufgabe öffnen: Tabelle der Vorlage (eigener Reiter, Stand bleibt), Aufgabenzelle, Musterformeln aus der Prüfung (nicht in Prüfungen) */
     async openTask(t) {
+        if (this.sol) { this.sol = false; this.api.solution(false); this.api.setReadonly(this.readonly); }
         if (this.readonly) return;
         const title = String(t.title || '').trim(), V = parseVorlage(t.vorlage, title || 'Aufgabe');
         const P = this.exam ? [] : parsePruefung(t.pruefung).filter(c => !c.bad);
@@ -173,6 +175,24 @@ export class ProbeBridge {
         }
         if (!this.exam && title) this.api.toast(`Aufgabe „${title}“ geöffnet`);
         this.changed();
+    }
+
+    /** Lösungsansicht der Lehrkraft (v4): Vorlage laden und die Musterformeln eintragen – aus dem ```loesung-Block
+     *  (eine Zeile je Zelle, Format wie die Prüfung: „D2: =B2*C2“, mit „(diagramm)“ auch als Diagramm) bzw. sonst aus der Prüfung.
+     *  Schreibgeschützt, nichts wird gespeichert. */
+    async showLoesung(t) {
+        const src = String(t.loesung || '').trim() ? String(t.loesung).split(/\n+/).map(l => l.trim()).filter(Boolean).join(' && ') : String(t.pruefung || '');
+        const C = parsePruefung(src).filter(c => !c.bad);
+        if (!C.length) return { ok: false, note: 'keine Musterformeln (Lösungsblock bzw. Prüfung im Format „D2: =B2*C2“)' };
+        this.sol = true; clearTimeout(this.timer);
+        const V = parseVorlage(t.vorlage, 'Musterlösung');
+        await this.api.open(null); this.api.setReadonly(false);
+        if (V) await this.api.sheet({ ...V.sheet, id: 'loesung', title: 'Musterlösung', select: C[0].cell, ...(V.views ? { ansichten: V.views } : {}) });
+        this.api.cells(Object.fromEntries(C.map(c => [c.cell, c.target])));
+        for (const c of C.filter(c => c.how === 'diagramm')) await this.api.dfd(c.cell, c.target); // Diagramm aus der Musterformel
+        const main = C.find(c => c.how === 'diagramm') || C[C.length - 1]; this.api.select(main.cell);
+        this.api.setReadonly(true); this.api.solution(true);
+        return { ok: true, note: C.length === 1 ? `${C[0].cell}: ${C[0].target}` : `${C.length} Zellen` };
     }
 
     /** FlowPad hat ein Ergebnis zu einer Aufgabenzelle gemeldet (Formel geschrieben, DFD → Zelle, Prüfen) */
@@ -207,7 +227,7 @@ export class ProbeBridge {
     }
 
     changed() {
-        if (this.readonly || !this.origin) return;
+        if (this.readonly || this.sol || !this.origin) return; // Lösungsansicht: nichts speichern
         clearTimeout(this.timer); this.timer = setTimeout(() => this.sendState(), 700);
     }
     sendState(req = '') {
