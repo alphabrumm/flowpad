@@ -164,14 +164,15 @@ export class ProbeBridge {
         const title = String(t.title || '').trim(), V = parseVorlage(t.vorlage, title || 'Aufgabe');
         const P = this.exam ? [] : parsePruefung(t.pruefung).filter(c => !c.bad);
         this.task = { id: String(t.id ?? ''), title, pruefung: this.exam ? '' : String(t.pruefung ?? ''), vid: V?.sheet.id || '' };
-        if (V) await this.api.sheet({ ...V.sheet, id: V.sheet.id, title: V.sheet.title, select: V.cell || P[0]?.cell || 'A1', ...(V.views ? { ansichten: V.views } : {}) });
+        // Gibt es den Reiter schon (Aufgabe erneut geöffnet, Stand aus probe), bleibt das Diagramm des Kindes: nicht leeren, nicht neu vorgeben
+        const fresh = V ? (await this.api.sheet({ ...V.sheet, id: V.sheet.id, title: V.sheet.title, select: V.cell || P[0]?.cell || 'A1', ...(V.views ? { ansichten: V.views } : {}) })) !== 'existing' : true;
         const main = V?.cell || P[0]?.cell;
         // Aufgaben für die anderen Zellen der Prüfung zuerst, die Hauptzelle zuletzt (wird gewählt)
         for (const c of P.filter(c => c.cell !== main)) await this.api.task({ cell: c.cell, id: this.task.id, target: c.target, title, mode: c.how || V?.mode || '' });
         if (main) {
             const c = P.find(x => x.cell === main);
-            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.dfd && V.dfd !== 'leer' ? { read: true } : {}), ...(V?.lock?.length ? { lock: V.lock } : {}), ...(V?.views ? { ansichten: V.views } : {}) });
-            if (V?.dfd && V.dfd !== 'leer') await this.api.dfd(main, V.dfd);
+            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(fresh && V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.dfd && V.dfd !== 'leer' ? { read: true } : {}), ...(V?.lock?.length ? { lock: V.lock } : {}), ...(V?.views ? { ansichten: V.views } : {}) });
+            if (fresh && V?.dfd && V.dfd !== 'leer') await this.api.dfd(main, V.dfd);
         }
         if (!this.exam && title) this.api.toast(`Aufgabe „${title}“ geöffnet`);
         this.changed();
