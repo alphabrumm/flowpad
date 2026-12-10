@@ -142,6 +142,10 @@ export class ProbeBridge {
         } else if (d.action === 'task') { const t = d.task || {}; q(() => this.openTask(t)); }
         else if (d.action === 'loesung') { const t = d.task || {}; q(async () => { const r = await this.showLoesung(t); this.post({ action: 'loesung-ok', task: String(t.id ?? ''), ...r }); }); }
         else if (d.action === 'flush') { const req = String(d.req ?? ''); this.loading.then(() => this.sendState(req)); }
+        else if (d.action === 'text') { // Stand als Text für die Korrektur (z. B. KI-Korrektur in probe) – ändert nichts
+            const req = String(d.req ?? ''), t = d.task || {};
+            this.loading.then(() => { let text = ''; try { text = this.korrekturText(t); } catch (e) { text = '(Stand nicht lesbar)'; } this.post({ action: 'text-ok', req, text }); });
+        }
         else if (d.action === 'check') {
             const req = String(d.req ?? ''), t = d.task || {};
             this.loading.then(() => { const r = this.evaluate(String(t.pruefung ?? ''), String(t.vorlage ?? '')); this.post({ action: 'checked', req, ...r }); });
@@ -214,6 +218,39 @@ export class ProbeBridge {
         if (/[A-ZÄÖÜ][A-ZÄÖÜ.]+\s*\(/.test(s)) this.event('funktion');
         if (/\bWENN\s*\(/.test(s)) this.event('wenn');
         if (/\$/.test(s)) this.event('absolut');
+    }
+
+    /** Stand der Aufgabe als Text für eine Korrektur (Lehrkraft oder KI): Zellen mit Inhalt (Formel → Wert) und jedes Diagramm
+     *  der Tabelle mit seinen Bausteinen, Verbindungen und der Formel, die daraus entsteht. Ändert nichts. */
+    korrekturText(t = {}) {
+        let id = ''; try { id = parseVorlage(String(t.vorlage ?? ''))?.sheet.id || ''; } catch (e) { }
+        const p = this.api.project(), tab = (id && p.tabs.find(x => x.sheet && x.sheet.id === id)) || p.tabs[p.tab];
+        if (!tab?.sheet) return '(keine Tabelle)';
+        const sh = tab.sheet, S = new E.Sheet(sh.rows, sh.cols, sh.cells || {}), L = [`Tabelle „${tab.name || 'Tabelle'}“ – Zellen mit Inhalt:`];
+        const pos = a => { const q = E.parseAddr(a) || { r: 999, c: 99 }; return q.r * 100 + q.c; };
+        const cells = Object.keys(sh.cells || {}).filter(a => String(sh.cells[a]).trim() !== '').sort((a, b) => pos(a) - pos(b));
+        for (const a of cells.slice(0, 150)) {
+            const raw = String(sh.cells[a]); let v = '';
+            if (raw.trim().startsWith('=')) { try { v = E.display(S.value(a)); } catch (e) { v = '#FEHLER'; } }
+            L.push(`  ${a}: ${raw.slice(0, 200)}${raw.trim().startsWith('=') ? `  → ${v === '' ? '(leer)' : v}` : ''}`);
+        }
+        if (cells.length > 150) L.push(`  … und ${cells.length - 150} weitere Zellen`);
+        if (!cells.length) L.push('  (leer)');
+        const D = Object.entries(tab.dfds || {}).filter(([, m]) => m?.nodes?.length);
+        if (!D.length) L.push('', 'Kein Datenflussdiagramm.');
+        for (const [cell, m] of D) {
+            const nr = Object.fromEntries(m.nodes.map((n, i) => [n.id, i + 1])), ins = id => (m.edges || []).filter(e => e.to === id).sort((x, y) => (x.slot || 0) - (y.slot || 0)).map(e => nr[e.from]).filter(Boolean);
+            L.push('', `Datenflussdiagramm zu ${cell} (${m.nodes.length} Bausteine):`);
+            m.nodes.forEach((n, i) => {
+                const what = n.kind === 'in' ? `Eingabe ${n.ref || n.label || '?'}` : n.kind === 'const' ? `Konstante ${n.label ?? '?'}` : n.kind === 'fn' ? `Funktion „${n.fn || n.label || '?'}“`
+                    : n.kind === 'split' ? 'Verteiler' : n.kind === 'out' ? `Ausgabe ${n.ref || ''}${n.name ? ` „${n.name}“` : ''}` : n.kind;
+                const e = ins(n.id); L.push(`  ${i + 1}. ${what}${e.length ? ` ← von ${e.join(', ')}` : ''}`);
+            });
+            try { const f = DFD.formula(m); if (f.err) L.push(`  Diagramm unvollständig: ${f.err}`);
+                else { const err = DFD.ruleCheck(m, f); L.push(`  Formel aus dem Diagramm: ${f.text}`); if (err) L.push(`  Regelverstoß: ${typeof err === 'string' ? err : 'ja'}`); } }
+            catch (e) { L.push('  Diagramm unvollständig'); }
+        }
+        return L.join('\n').slice(0, 12000);
     }
 
     /** Prüfung am Stand auswerten (ändert nichts) */
