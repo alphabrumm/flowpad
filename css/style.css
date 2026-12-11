@@ -189,9 +189,8 @@ body[data-layout="wide"] .bottomnav { display: none; }
 .grid td.out { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); }
 .grid td.err { color: var(--bad); font-weight: 700; }
 .grid td.fx { color: var(--blue); }
-/* gewählte Zelle: pulsiert zart pink (hell und dunkel) */
-:root { --sel: #e889b5; --sel-2: #f7c6dc; }
-:root[data-effective="dark"] { --sel: #ff9fcb; --sel-2: #b8668e; }
+/* gewählte Zelle: im Gelb der Knöpfe (--glow, folgt dem Design), pulsiert zwischen kräftig und hell */
+:root { --sel: var(--glow); --sel-2: color-mix(in srgb, var(--glow) 45%, var(--surface)); }
 .grid td.sel { outline: 4px solid var(--sel); outline-offset: -4px; z-index: 1; animation: selpulse 1.6s ease-in-out infinite; }
 @keyframes selpulse { 0%, 100% { outline-color: var(--sel); box-shadow: 0 0 0 0 color-mix(in srgb, var(--sel) 0%, transparent); }
   50% { outline-color: var(--sel-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sel) 26%, transparent); } }
