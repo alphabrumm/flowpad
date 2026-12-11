@@ -613,7 +613,8 @@ function applyLayout() {
     document.body.dataset.view = view;
     document.querySelectorAll('#bottomnav [data-view]').forEach(b => { b.classList.toggle('active', b.dataset.view === view || (mode === 'medium' && b.dataset.view === 'tabelle' && view !== 'lernpfad')); b.hidden = (b.dataset.view === 'lernpfad' && !has) || (mode === 'medium' && b.dataset.view === 'diagramm'); });
     $('#bottomnav').hidden = mode === 'wide' || (!has && mode === 'medium');
-    document.body.classList.toggle('lp-wide', pref.get('lpWide', '0') === '1');
+    document.body.classList.toggle('lefty', lefty());
+    $('#leftySwitch').setAttribute('aria-checked', String(lefty()));
     // Ansichten ein-/ausblenden (Querformat): Tabelle, Diagramm, Lernpfad
     const wide = mode === 'wide';
     const showLp = has && pref.get('lpCollapsed', '0') !== '1';
@@ -633,11 +634,54 @@ function applyLayout() {
     const ratio = +pref.get('split', '0.45');
     document.documentElement.style.setProperty('--split', String(Math.max(0.2, Math.min(0.8, ratio))));
     document.documentElement.style.setProperty('--vsplit', String(Math.max(0.25, Math.min(0.75, +pref.get('vsplit', '0.5')))));
+    applyLpWidth();
     setTimeout(() => editor.fit(), 30);
 }
 window.addEventListener('resize', () => applyLayout());
+// ---------- Lefty und Breite des Lernpfads (vgl. JPad) ----------
+/** Standard (Rechtshänder): Lernpfad links, Tabelle und Diagramm rechts; „Lefty“ (flowpad.lefty = 1): gespiegelt, Lernpfad rechts */
+const lefty = () => pref.get('lefty', '0') === '1';
+$('#leftySwitch').addEventListener('click', () => { pref.set('lefty', lefty() ? '0' : '1'); applyLayout(); });
+/** Breite des Lernpfads als Anteil der Arbeitsfläche (flowpad.lpW); ohne Wert 38 % (früher „breit“: 52 %) – nie unter 300 px, Tabelle mind. 380 px */
+function applyLpWidth(f) {
+    if (f === undefined) { f = +pref.get('lpW', ''); if (!(f > 0 && f < 1)) f = pref.get('lpWide', '0') === '1' ? 0.52 : null; }
+    document.documentElement.style.setProperty('--lp-w', f == null ? '38%' : `${(f * 100).toFixed(2)}%`);
+    placeLpSplitSoon();
+}
+let lpSplitFrame = 0;
+function placeLpSplitSoon() { cancelAnimationFrame(lpSplitFrame); lpSplitFrame = requestAnimationFrame(placeLpSplit); }
+/** Griff mittig in die Lücke zwischen Lernpfad und Tabelle setzen (nur nebeneinander, beide sichtbar) */
+function placeLpSplit() {
+    const h = $('#lpSplit'), ws = $('.workspace'), lp = $('#lpPane').getBoundingClientRect(), le = $('#left').getBoundingClientRect();
+    const show = document.body.dataset.layout === 'wide' && hasLp() && !document.body.classList.contains('lp-collapsed') && !document.body.classList.contains('hide-left') && lp.width > 0 && le.width > 0;
+    h.hidden = !show; if (!show) return;
+    const w = ws.getBoundingClientRect(), x = lp.left < le.left ? (lp.right + le.left) / 2 : (le.right + lp.left) / 2;
+    h.style.left = (x - w.left) + 'px'; h.style.top = (lp.top - w.top) + 'px'; h.style.height = lp.height + 'px';
+}
+(() => {
+    const h = $('#lpSplit'), ws = $('.workspace'); let drag = null, frac = null, lastTap = 0;
+    const fracAt = x => {
+        const w = ws.getBoundingClientRect(), cs = getComputedStyle(ws), left = w.left + parseFloat(cs.paddingLeft), right = w.right - parseFloat(cs.paddingRight), inner = right - left;
+        const lpLeft = $('#lpPane').getBoundingClientRect().left < $('#left').getBoundingClientRect().left;
+        const lpW = (lpLeft ? x - left : right - x) - 4; // halbe Lücke
+        return Math.max(300, Math.min(inner - 8 - 380, lpW)) / inner;
+    };
+    h.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const now = Date.now();
+        if (now - lastTap < 350) { pref.set('lpW', ''); pref.set('lpWide', '0'); applyLpWidth(); setTimeout(() => editor.fit(), 30); lastTap = 0; return; } // Doppeltippen: Standardbreite
+        lastTap = now; drag = e.pointerId; h.setPointerCapture(e.pointerId); ws.classList.add('is-resizing');
+    });
+    h.addEventListener('pointermove', e => { if (drag == null || e.pointerId !== drag) return; frac = fracAt(e.clientX); applyLpWidth(frac); });
+    const end = e => {
+        if (drag == null || e.pointerId !== drag) return;
+        drag = null; ws.classList.remove('is-resizing');
+        if (frac != null) pref.set('lpW', String(frac));
+        frac = null; editor.fit();
+    };
+    h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+})();
 document.querySelectorAll('#bottomnav [data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
-$('#btnLpWide').addEventListener('click', () => { pref.set('lpWide', pref.get('lpWide', '0') === '1' ? '0' : '1'); applyLayout(); });
 $('#btnLpCollapse').addEventListener('click', e => { e.stopPropagation(); toggleView('lp'); });
 /**
  * Ansichten setzen (z. B. vom Lernpfad): { tabelle, diagramm, lernpfad } – fehlende Angaben bleiben, wie sie sind.

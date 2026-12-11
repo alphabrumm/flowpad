@@ -76,7 +76,8 @@ const TIPS = [
     ['[data-fb="close"]', 'Fertig', 'Blendet die Werte des Ablaufs wieder aus.'],
 
     // ---------- Lernpfad, Ansicht ----------
-    ['#btnLpWide', 'Lernpfad breiter/schmaler', 'Macht den Lernpfad breiter oder wieder schmaler.'],
+    ['#lpSplit', 'Breite des Lernpfads', 'Ziehen: Lernpfad breiter oder schmaler (wird gemerkt). Doppeltippen: wieder Standardbreite.'],
+    ['#leftySwitch', 'Lefty', 'Für Linkshänder: Tabelle und Diagramm links, Lernpfad rechts. Ausgeschaltet (Standard): Lernpfad links, Tabelle und Diagramm rechts.'],
     ['#btnLpCollapse', 'Lernpfad ausblenden', 'Blendet den Lernpfad aus. Dann steht das Diagramm rechts neben der Tabelle. Wieder einblenden: oben mit dem Lernpfad-Schalter.'],
     ['#tgGrid', 'Tabelle ein/aus', 'Gefüllt: Die Tabelle ist zu sehen. Antippen blendet sie aus oder wieder ein.'],
     ['#tgDfd', 'Diagramm ein/aus', 'Gefüllt: Das Datenflussdiagramm ist zu sehen. Antippen blendet es aus oder wieder ein.'],

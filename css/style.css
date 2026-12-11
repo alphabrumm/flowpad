@@ -98,9 +98,19 @@ code { font-family: var(--font-code); font-size: .9em; background: var(--surface
 .splitter { display: grid; place-items: center; cursor: row-resize; background: var(--surface-2); border-block: 1px solid var(--line); touch-action: none; }
 .splitter span { width: 54px; height: 5px; border-radius: 3px; background: var(--ink-2); opacity: .45; }
 .splitter.active span { background: var(--blue); opacity: 1; }
-.lp-pane { display: none; flex: 0 0 38%; min-width: 320px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(15, 26, 43, .06); }
+.lp-pane { display: none; flex: 0 0 var(--lp-w, 38%); min-width: 300px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(15, 26, 43, .06); }
 body.has-lp .lp-pane { display: flex; }
-body.lp-wide .lp-pane { flex-basis: 52%; }
+/* Rechtshänder (Standard): Lernpfad links, Tabelle und Diagramm rechts. „Lefty“ (Menü → Darstellung): Lernpfad rechts wie früher */
+body.has-lp[data-layout="wide"]:not(.lefty) .workspace { flex-direction: row-reverse; }
+body.has-lp[data-layout="wide"] .left { min-width: 380px; }
+/* Griff zwischen Lernpfad und Tabelle: Breite des Lernpfads frei ziehen (wie Split View am iPad, vgl. JPad) */
+.lp-split { position: absolute; z-index: 6; width: 28px; margin-left: -14px; display: flex; align-items: center; justify-content: center; cursor: col-resize; touch-action: none; -webkit-user-select: none; user-select: none; }
+.lp-split[hidden] { display: none; }
+.lp-split > span { width: 6px; height: 56px; border-radius: 3px; background: color-mix(in srgb, var(--ink-2) 45%, transparent); transition: background .15s, height .15s, width .15s; }
+.lp-split:active > span, .workspace.is-resizing .lp-split > span { background: var(--glow); height: 80px; width: 7px; }
+@media (hover: hover) { .lp-split:hover > span { background: var(--glow); } }
+.workspace.is-resizing iframe, .workspace.is-resizing .left { pointer-events: none; }
+.workspace.is-resizing { -webkit-user-select: none; user-select: none; cursor: col-resize; }
 /* eingeklappt: schmale Leiste rechts, der Lernpfad bleibt geladen (nur unsichtbar) */
 /* Lernpfad ausgeblendet: bleibt geladen (Stand, Scrollposition), ist aber unsichtbar */
 body.lp-collapsed[data-layout="wide"] .lp-pane { position: absolute; width: 1px; height: 1px; overflow: hidden; visibility: hidden; pointer-events: none; }
@@ -330,6 +340,15 @@ button.taskbadge { cursor: pointer; font: inherit; font-size: .8em; font-weight:
 .segmented button { flex: 1; min-height: 40px; border: 0; background: var(--surface); cursor: pointer; }
 .segmented button + button { border-left: 1px solid var(--line); }
 .segmented button.active { background: var(--acc); color: var(--acc-ink); font-weight: 700; }
+/* Schalter „Lefty“ im Menü */
+.mirror-switch { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 12px; padding: 8px 10px; border: 0; border-radius: 8px; background: var(--surface-2); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.mirror-switch .ic { width: 22px; height: 22px; flex: none; }
+.mirror-text { flex: 1; display: flex; flex-direction: column; gap: 1px; } .mirror-text small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.switch-knob { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: color-mix(in srgb, var(--ink-2) 35%, transparent); transition: background .2s; }
+.switch-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s; }
+.mirror-switch[aria-checked="true"] .switch-knob { background: var(--acc); }
+.mirror-switch[aria-checked="true"] .switch-knob::after { transform: translateX(18px); }
+.mirror-switch[aria-checked="true"] > .ic { color: var(--acc); }
 .skin-picker { display: flex; gap: 6px; margin-top: 8px; }
 .skin-picker button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; font-size: .85em; }
 .skin-picker button.active { border-color: var(--acc); font-weight: 700; }
