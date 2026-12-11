@@ -189,9 +189,12 @@ body[data-layout="wide"] .bottomnav { display: none; }
 .grid td.out { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); }
 .grid td.err { color: var(--bad); font-weight: 700; }
 .grid td.fx { color: var(--blue); }
-.grid td.sel { outline: 4px solid var(--blue); outline-offset: -4px; z-index: 1; animation: selpulse 1.4s ease-in-out infinite; }
-@keyframes selpulse { 0%, 100% { outline-color: var(--blue); box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent); }
-  50% { outline-color: color-mix(in srgb, var(--blue) 55%, var(--glow)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 30%, transparent); } }
+/* gewählte Zelle: pulsiert zart pink (hell und dunkel) */
+:root { --sel: #e889b5; --sel-2: #f7c6dc; }
+:root[data-effective="dark"] { --sel: #ff9fcb; --sel-2: #b8668e; }
+.grid td.sel { outline: 4px solid var(--sel); outline-offset: -4px; z-index: 1; animation: selpulse 1.6s ease-in-out infinite; }
+@keyframes selpulse { 0%, 100% { outline-color: var(--sel); box-shadow: 0 0 0 0 color-mix(in srgb, var(--sel) 0%, transparent); }
+  50% { outline-color: var(--sel-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sel) 26%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .grid td.sel { animation: none; } }
 .grid td.copysrc { outline: 2px dashed var(--ink); outline-offset: -4px; }
 .grid td.hot { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); }
