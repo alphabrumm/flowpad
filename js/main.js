@@ -139,6 +139,7 @@ const grid = Grid($('#grid'), {
     setMany(map) { if (document.body.classList.contains('fp-readonly')) return; pushUndo(); Object.entries(map).forEach(([a, v]) => setCell(a, v)); afterSheetChange(); },
     onSelect(a) { showCell(a); },
     onFx() { openHandbuch(txt => grid.insertText(txt)); },
+    functions: DFD.F, // Autovervollständigung in der Eingabezeile
     onReroll() { if (editor.flowing) editor.stopFlow(); updateCellInfo(); },
 });
 /** Zellen für Ablauf und Wertschildchen: Zufallsformeln durch die Zahl ersetzen, die gerade in der Tabelle steht –

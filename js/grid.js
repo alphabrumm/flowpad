@@ -43,9 +43,11 @@ export function Grid(root, host) {
           <button type="button" class="calc-tool" data-act="formulas" aria-pressed="false" title="Formeln zeigen" aria-label="Formeln zeigen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><path d="M9.5 10.5h5M9.5 13.5h5"/></svg></button>
         </div>
       </div>
+      <div class="calc-ac" hidden role="listbox" aria-label="Vorschläge für Funktionen"></div>
       <div class="calc-pick" hidden><span></span><button type="button" class="fbtn" data-act="pickcancel">Abbrechen</button></div>
       <div class="calc-preview" aria-live="polite"></div>
       <div class="calc-scroll"><table></table></div>`;
+    const acBox = root.querySelector('.calc-ac');
     const input = root.querySelector('.calc-input'), nameBox = root.querySelector('.calc-name'), prev = root.querySelector('.calc-preview');
     const table = root.querySelector('table'), pickBar = root.querySelector('.calc-pick'), scroller = root.querySelector('.calc-scroll');
     let sayTimer = null;
@@ -118,7 +120,7 @@ export function Grid(root, host) {
         } else prev.innerHTML = sheet.get(sel) !== undefined ? `<b>${sel}</b>: ${esc(sheet.get(sel))}` : `<b>${sel}</b>: <i>leer</i>`;
     }
     function select(a, quiet) {
-        sel = a; editing = false;
+        sel = a; editing = false; acHide();
         nameBox.textContent = a;
         const raw = sheet.get(a);
         input.value = raw === undefined ? '' : String(raw);
@@ -157,7 +159,67 @@ export function Grid(root, host) {
         input.value = v.slice(0, s) + txt + v.slice(e);
         const np = s + txt.length;
         try { input.setSelectionRange(np, np); } catch (err) { }
-        editing = true; showRefs(input.value);
+        editing = true; showRefs(input.value); ac();
+    }
+
+    // ---------- Autovervollständigung der Funktionen (host.functions: { NAME: { p: [Parameter], v?, opt?, d } }) ----------
+    const norm = s => String(s).toUpperCase().replace(/Ä/g, 'AE').replace(/Ö/g, 'OE').replace(/Ü/g, 'UE');
+    const FN = () => host.functions || {};
+    let acList = [], acAt = 0, acLen = 0;
+    /** unter der Tastenleiste einblenden – die Tasten = $ ; ( ) bleiben frei */
+    function acShow() { const kb = root.querySelector('.calc-keybar'); acBox.style.top = (kb.offsetTop + kb.offsetHeight) + 'px'; acBox.hidden = false; }
+    function acHide() { acList = []; if (acBox) { acBox.hidden = true; acBox.innerHTML = ''; } }
+    /** Parameterzeile einer Funktion, aktueller Parameter hervorgehoben */
+    function sig(name, arg) {
+        const f = FN()[name]; if (!f) return '';
+        const P = f.p || [], n = P.length;
+        const parts = P.map((p, i) => { const on = f.v && i === n - 1 ? arg >= i : arg === i, opt = f.opt && i >= n - f.opt; return `<span class="${on ? 'on' : ''}">${opt ? '[' : ''}${esc(p)}${opt ? ']' : ''}</span>`; });
+        if (f.v) parts.push('<span>…</span>');
+        return `<b>${esc(name)}</b>(${parts.join('; ')})`;
+    }
+    function ac() {
+        if (!acBox) return;
+        const v = input.value, pos = input.selectionStart ?? v.length, before = v.slice(0, pos);
+        if (document.activeElement !== input || !v.trim().startsWith('=') || (before.match(/["“„”]/g) || []).length % 2) { acHide(); return; }
+        const F = FN(), names = Object.keys(F).filter(k => /^[A-ZÄÖÜ]/.test(k));
+        // 1. Name wird gerade getippt (mind. 2 Buchstaben – Spalten gibt es nur von A bis Z, also kein Zellbezug)
+        const m = before.match(/(?:^\s*=|[=+\-*\/^(;:<>&\s])([A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü.]*)$/);
+        if (m && m[1].length >= 2 && v[pos] !== '(') {
+            const q = norm(m[1]);
+            const list = names.filter(n => norm(n).startsWith(q)).sort((a, b) => a.length - b.length || a.localeCompare(b, 'de'));
+            if (list.length && !(list.length === 1 && norm(list[0]) === q && F[list[0]].p.length)) {
+                acList = list.slice(0, 8); acAt = pos - m[1].length; acLen = m[1].length;
+                acBox.innerHTML = acList.map((n, i) => `<button type="button" data-fn="${esc(n)}" class="${i ? '' : 'first'}" role="option" title="${esc(F[n].d || '')}"><b>${esc(n.slice(0, m[1].length))}</b>${esc(n.slice(m[1].length))}</button>`).join('')
+                    + `<span class="calc-ac-sig">${sig(acList[0], -1)}${F[acList[0]].d ? ` – ${esc(F[acList[0]].d)}` : ''}</span>`;
+                acShow(); return;
+            }
+        }
+        acList = [];
+        // 2. in den Klammern einer Funktion: Parameter anzeigen
+        let depth = 0, arg = 0;
+        for (let i = before.length - 1; i >= 0; i--) {
+            const ch = before[i];
+            if (ch === ')') depth++;
+            else if (ch === '(') {
+                if (depth) { depth--; continue; }
+                const nm = before.slice(0, i).match(/([A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü.]*)\s*$/), key = nm && Object.keys(F).find(k => norm(k) === norm(nm[1]));
+                if (key) { acBox.innerHTML = `<span class="calc-ac-sig">${sig(key, arg)}</span>`; acShow(); return; }
+                arg = 0; // Klammer ohne Funktion: weiter außen suchen
+            } else if (ch === ';' && !depth) arg++;
+        }
+        acHide();
+    }
+    function acTake(name) {
+        const F = FN()[name]; if (!F) return;
+        const v = input.value, ins = name + (F.p.length ? '(' : '()');
+        input.value = v.slice(0, acAt) + ins + v.slice(acAt + acLen);
+        const np = acAt + ins.length; try { input.focus({ preventScroll: true }); input.setSelectionRange(np, np); } catch (e) { }
+        editing = true; showRefs(input.value); ac();
+    }
+    if (acBox) {
+        acBox.addEventListener('pointerdown', ev => ev.preventDefault()); // Tastatur bleibt offen
+        acBox.addEventListener('mousedown', ev => ev.preventDefault());
+        acBox.addEventListener('click', ev => { const b = ev.target.closest('[data-fn]'); if (b) acTake(b.dataset.fn); });
     }
 
     // ---------- Auswahl für das Diagramm (Zelle oder Bereich) ----------
@@ -235,8 +297,15 @@ export function Grid(root, host) {
     root.querySelector('[data-act=pickcancel]').addEventListener('click', () => { dropTouchPick(); pick = null; root.classList.remove('picking'); pickBar.hidden = true; render(); });
 
     root.querySelector('.calc-fxbtn').addEventListener('click', () => host.onFx && host.onFx());
-    input.addEventListener('input', () => { editing = true; showRefs(input.value); });
-    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); commit(true); } if (ev.key === 'Escape') select(sel, true); });
+    input.addEventListener('input', () => { editing = true; showRefs(input.value); ac(); });
+    input.addEventListener('keydown', ev => {
+        if (ev.key === 'Tab' && acList.length) { ev.preventDefault(); acTake(acList[0]); return; } // Tab: ersten Vorschlag übernehmen
+        if (ev.key === 'Escape' && !acBox.hidden) { ev.preventDefault(); acHide(); return; }
+        if (ev.key === 'Enter') { ev.preventDefault(); commit(true); } if (ev.key === 'Escape') select(sel, true);
+    });
+    input.addEventListener('keyup', ev => { if (/^Arrow|Home|End/.test(ev.key)) ac(); });
+    input.addEventListener('click', () => ac());
+    input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input) acHide(); }, 150));
     root.querySelector('.calc-ok').addEventListener('click', () => commit(false));
     root.querySelector('.calc-clear').addEventListener('click', () => {
         if (!canEdit(sel)) { say('Diese Zelle ist gesperrt.', 'bad'); return; }

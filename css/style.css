@@ -129,7 +129,18 @@ body[data-layout="wide"] .bottomnav { display: none; }
 /* ---------- Tabelle ---------- */
 .grid-pane { overflow: hidden; }
 #grid { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.calc-fx { display: flex; gap: 6px; align-items: stretch; padding: 6px 8px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.calc-fx { position: relative; display: flex; gap: 6px; align-items: stretch; padding: 6px 8px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+/* Autovervollständigung: schwebt unter der Eingabezeile, verschiebt die Tabelle nicht */
+.grid { position: relative; }
+.calc-ac { position: absolute; left: 8px; right: 8px; top: 0; z-index: 30; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 6px 8px;
+  background: var(--surface); border: 2px solid var(--line); border-radius: 8px; box-shadow: 0 6px 16px rgba(15, 26, 43, .22); font-family: var(--font-code); }
+.calc-ac[hidden] { display: none; }
+.calc-ac button { min-height: 38px; padding: 0 12px; border: 2px solid var(--line); border-radius: 19px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.calc-ac button.first { border-color: var(--acc); background: color-mix(in srgb, var(--glow) 30%, var(--surface)); }
+.calc-ac button b { font-weight: 800; }
+.calc-ac-sig { flex-basis: 100%; font-size: 14px; color: var(--ink-2); }
+.calc-ac button + .calc-ac-sig { padding-top: 2px; }
+.calc-ac-sig .on { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .calc-name { flex: none; min-width: 52px; display: grid; place-items: center; font-family: var(--font-code); font-weight: 700; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
 .calc-fxlabel { flex: none; display: grid; place-items: center; font-family: var(--font-code); font-style: italic; color: var(--ink-2); padding: 0 2px; }
 .calc-input { flex: 1; min-width: 0; font-family: var(--font-code); font-size: 17px; padding: 7px 10px; border: 2px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
