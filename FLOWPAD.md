@@ -232,6 +232,10 @@ Würfel und Pasch blenden das Diagramm aus (`Ansichten: tabelle`) – gedacht au
   ergibt mit `node tools/lernpfade/m10-zufall/gen-html.mjs` den Text für probe (`M10-2_Zufall_im_Rechenblatt_probe.txt`, in probe über
   „Fertigen Lernpfad laden“) und die eigenständige Seite unter `learn/10/` (spricht FlowPad über `window.FlowPad` an, Vorlagen
   werden mit `parseVorlage` aus `js/probeapp.js` übersetzt). Braucht einen aktuellen PathFinder-Stand (`PATHFINDER`, Standard `../pathfinder`).
+- **Lehrkraft-Fassung:** `learn/lehrkraft/M10-2_Zufall_im_Rechenblatt_Lehrkraft.html` (bewusst ohne FlowCode, nicht in der Lernpfad-Liste;
+  öffnen mit `?lernpfad=learn/lehrkraft/M10-2_Zufall_im_Rechenblatt_Lehrkraft.html`) – alles ausgefüllt: Antworten, Quiz, alle Tipps,
+  Musterformeln; „▶ Lösung in FlowPad zeigen“ legt je App-Aufgabe einen Reiter „✓ …“ mit der fertigen Tabelle an. Quelle sind die
+  ```` ```loesung ````-Blöcke im Text (Stand am Ende jeder Station) – dieselben zeigt probe in der Lösungsansicht („✓ Lösung“).
 - **Zufall und Prüfen:** Formeln, die auf Zufallszellen verweisen, lassen sich nicht prüfen (jede Testbelegung würfelt neu).
   Deshalb steht in Zeile 2 zuerst ein fester Probewurf bzw. Testpunkt; erst nach der richtigen Formel ersetzen die Schüler ihn durch
   Zufallszahlen. Ereignis-Aufgaben (▶ Ablauf) haken die Schüler in der eigenständigen Fassung selbst ab.

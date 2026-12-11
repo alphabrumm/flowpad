@@ -35,8 +35,35 @@ function appMsgs(b) {
   return out;
 }
 
-const tipsOf = b => (b.tips || []).filter((t, i) => !(b.tipsHide || [])[i]);
-const tipHtml = b => tipsOf(b).length ? `<div class="tips" data-tips='${attr(tipsOf(b))}'><button class="btn ghost" data-act="tip">💡 Tipp</button><ol></ol></div>` : '';
+const LEHRKRAFT_REL = 'lehrkraft/M10-2_Zufall_im_Rechenblatt_Lehrkraft.html'; // bewusst nicht unter learn/9…13: keine FlowCode-Liste für Schüler
+let TEACH = false; // Lehrkraft-Fassung: alles ausgefüllt, Lösungen sichtbar, „Lösung in FlowPad zeigen“
+
+// ---------- Lehrkraft: Musterlösung einer App-Aufgabe (```loesung bzw. Prüfung) als fertige Tabelle in einem eigenen Reiter ----------
+function solLines(b) { return parsePruefung(String(b.appsol || '').trim() ? b.appsol.split(/\n+/).join(' && ') : b.pruefung).filter(c => !c.bad); }
+function solMsgs(b) {
+  const V = parseVorlage(b.vorlage, b.title); if (!V) return [];
+  const C = solLines(b), cells = { ...V.sheet.cells }; C.forEach(c => { cells[c.cell] = c.target; });
+  const D = C.filter(c => c.how === 'diagramm').map(c => ({ cell: c.cell, term: c.target }));
+  if (V.dfd && V.dfd !== 'leer' && V.cell) D.push({ cell: V.cell, term: V.dfd });
+  const main = D[0]?.cell || V.cell || C[C.length - 1]?.cell || 'A1';
+  const out = [{ action: 'sheet', ...V.sheet, id: 'loesung:' + b.id, title: ('✓ ' + b.title).slice(0, 40), cells, select: main, ansichten: { tabelle: true, diagramm: D.length > 0 } }];
+  D.forEach(d => out.push({ action: 'dfd', ...d }));
+  return out;
+}
+/** Musterformeln kurz: lange Spalten als „B2:B101 (ausgefüllt) =…“ zusammenfassen */
+function solSummary(b) {
+  const C = solLines(b), groups = [];
+  for (const c of C) {
+    const m = c.cell.match(/^([A-Z]+)(\d+)$/), g = groups[groups.length - 1];
+    if (g && !c.how && !g.how && g.col === m[1] && +m[2] === g.to + 1) { g.to++; continue; }
+    groups.push({ col: m[1], from: +m[2], to: +m[2], target: c.target, how: c.how });
+  }
+  return groups.map(g => g.from === g.to ? `<li><b>${g.col}${g.from}</b>${g.how === 'diagramm' ? ' (als Diagramm)' : ''}: <code>${esc(g.target)}</code></li>`
+    : `<li><b>${g.col}${g.from}:${g.col}${g.to}</b>: <code>${esc(g.target)}</code>, nach unten ausgefüllt</li>`).join('');
+}
+const tipsOf = b => (b.tips || []).filter((t, i) => TEACH || !(b.tipsHide || [])[i]);
+const teachTips = b => tipsOf(b).length ? `<div class="tips"><b>Tipps für die Schüler</b><ol>${tipsOf(b).map((t, i) => `<li>${t}${(b.tipsHide || [])[i] ? ' <i>(für Schüler verborgen)</i>' : ''}</li>`).join('')}</ol></div>` : '';
+const tipHtml = b => TEACH ? teachTips(b) : tipsOf(b).length ? `<div class="tips" data-tips='${attr(tipsOf(b))}'><button class="btn ghost" data-act="tip">💡 Tipp</button><ol></ol></div>` : '';
 const INFO = { merke: ['📌', 'Merke'], tipp: ['💡', 'Tipp'], achtung: ['⚠️', 'Achtung'], regel: ['📏', 'Regel'], abschluss: ['🏁', 'Geschafft'], begriff: ['📖', 'Begriff'] };
 
 let nTasks = 0;
@@ -47,30 +74,33 @@ function block(b) {
     case 'image': return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}"><figcaption>${esc(b.caption || '')}</figcaption></figure>`;
     case 'task': nTasks++; return `<section class="card task" data-id="${b.id}" data-xp="${+b.xp || 0}" data-ans="${esc(b.answer)}" data-form="${esc(b.ansForm || '')}">
 <header><span class="kind">✏️ Aufgabe</span><b>${esc(b.title)}</b><span class="xp">${+b.xp || 0} XP</span></header><div>${b.html}</div>
-<div class="answer">${b.ansForm === 'bruch' ? '<span class="frac"><input inputmode="numeric" aria-label="Zähler" data-z><span></span><input inputmode="numeric" aria-label="Nenner" data-n></span>' : '<input data-a aria-label="Antwort">'}
-<button class="btn" data-act="check">Prüfen</button><span class="msg" role="status"></span></div>${tipHtml(b)}</section>`;
+<div class="answer">${(() => { const [z, n] = String(b.answer || '').split('|')[0].split('/'), v = x => TEACH ? ` value="${esc(x ?? '')}"` : '';
+  return b.ansForm === 'bruch' ? `<span class="frac"><input inputmode="numeric" aria-label="Zähler" data-z${v(z)}><span></span><input inputmode="numeric" aria-label="Nenner" data-n${v(n)}></span>` : `<input data-a aria-label="Antwort"${v(String(b.answer || '').split('|')[0])}>`; })()}
+<button class="btn" data-act="check">Prüfen</button><span class="msg" role="status"></span></div>${TEACH ? `<div class="sol"><b>Lösung:</b> ${esc(b.solution || b.answer)}${String(b.answer || '').includes('|') ? ` <span class="hint">(akzeptiert: ${esc(b.answer.split('|').join(', '))})</span>` : ''}</div>` : ''}${tipHtml(b)}</section>`;
     case 'quiz': nTasks++; return `<section class="card quiz" data-id="${b.id}" data-xp="${+b.xp || 0}"><header><span class="kind">❓ Quiz</span><b>${b.qs.length} Frage${b.qs.length > 1 ? 'n' : ''}</b><span class="xp">${+b.xp || 0} XP</span></header>${b.html ? `<div>${b.html}</div>` : ''}
-${b.qs.map((q, i) => `<fieldset data-q="${i}"><legend>${q.q}</legend>${q.opts.map((o, j) => `<label><input type="radio" name="${b.id}-${i}" value="${j}" data-ok="${o.ok ? 1 : 0}"> <span>${o.t}</span></label>`).join('')}</fieldset>`).join('')}
+${b.qs.map((q, i) => `<fieldset data-q="${i}"${TEACH ? ' class="ok"' : ''}><legend>${q.q}</legend>${q.opts.map((o, j) => `<label><input type="radio" name="${b.id}-${i}" value="${j}" data-ok="${o.ok ? 1 : 0}"${TEACH && o.ok ? ' checked' : ''}> <span>${o.t}</span></label>`).join('')}</fieldset>`).join('')}
 <div class="answer"><button class="btn" data-act="quiz">Prüfen</button><span class="msg" role="status"></span></div></section>`;
     case 'apptask': {
       nTasks++;
-      const msgs = appMsgs(b), P = parsePruefung(b.pruefung).filter(c => !c.bad);
-      const how = b.event ? `<span class="hint">Wenn du fertig bist, hake die Aufgabe selbst ab.</span><button class="btn ghost" data-act="self">✓ Erledigt</button>` : P.length ? '<span class="hint">FlowPad prüft deine Formel, sobald du sie mit ✓ übernimmst.</span>' : '';
+      const msgs = TEACH ? solMsgs(b) : appMsgs(b), P = parsePruefung(b.pruefung).filter(c => !c.bad);
+      const how = TEACH ? (b.event ? `<span class="hint">Gelöst, wenn die Schüler ${b.event === 'ablauf' ? '▶ Ablauf abspielen' : 'das Ereignis „' + esc(b.event) + '“ auslösen'} (ohne probe haken sie selbst ab).</span>` : '') : b.event ? `<span class="hint">Wenn du fertig bist, hake die Aufgabe selbst ab.</span><button class="btn ghost" data-act="self">✓ Erledigt</button>` : P.length ? '<span class="hint">FlowPad prüft deine Formel, sobald du sie mit ✓ übernimmst.</span>' : '';
       return `<section class="card app" data-id="${b.id}" data-xp="${+b.xp || 0}" data-cells="${esc(P.map(c => c.cell).join(' '))}" data-msgs="${attr(msgs)}">
 <header><span class="kind">🔀 FlowPad</span><b>${esc(b.title)}</b><span class="xp">${+b.xp || 0} XP</span></header><div>${b.html}</div>
-<div class="answer">${msgs.length ? '<button class="btn" data-act="open">▶ In FlowPad öffnen</button>' : ''}${how}<span class="msg" role="status"></span></div>${tipHtml(b)}</section>`;
+<div class="answer">${msgs.length ? `<button class="btn" data-act="open">${TEACH ? '▶ Lösung in FlowPad zeigen' : '▶ In FlowPad öffnen'}</button>` : ''}${how}<span class="msg" role="status"></span></div>${TEACH && solLines(b).length ? `<div class="sol"><b>Musterlösung</b> (jede gleichwertige Formel zählt)<ul>${solSummary(b)}</ul></div>` : ''}${tipHtml(b)}</section>`;
     }
   }
   return '';
 }
 
+for (TEACH of [false, true]) {
+nTasks = 0;
 const stations = doc.stations.map((s, i) => `<section class="station" id="st${i + 1}"><h2><span class="nr">${i + 1}</span><span>${esc(s.title)}<small>${esc(s.sub || '')}</small></span></h2>
 ${s.blocks.map(block).join('\n')}</section>`).join('\n');
 
-const code = flowcodeOf(REL);
+const code = flowcodeOf(REL), openHref = TEACH ? `https://flowpad.pandapy.de/?lernpfad=learn/${LEHRKRAFT_REL}` : `https://flowpad.pandapy.de/?code=${code}`;
 const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(doc.title)}</title>
+<title>${esc(doc.title)}${TEACH ? ' – Lehrkraft-Fassung' : ''}</title>
 <style>
 :root { --bg:#eef3f9; --fl:#fff; --fl2:#f4f8fd; --ink:#142235; --ink2:#4d5f78; --line:#c9d6e6; --a1:#2a6fd6; --a2:#1f8a45; --bad:#c0392b; --gold:#b07a00; --goldsoft:#fff4d6; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg:#0d1626; --fl:#142036; --fl2:#1a2842; --ink:#e8f0fa; --ink2:#a9b8cf; --line:#2a3d5c; --a1:#7fb0ff; --a2:#6fd08b; --bad:#ff8a80; --gold:#f2c14e; --goldsoft:#3a2f12; color-scheme: dark; } }
@@ -114,25 +144,32 @@ fieldset label input { margin-top: 5px; width: 20px; height: 20px; flex: none; }
 fieldset.ok label:has(input:checked) { border-color: var(--a2); background: color-mix(in srgb, var(--a2) 14%, transparent); }
 fieldset.bad label:has(input:checked) { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
 .tips ol { margin: 6px 0 0; padding-left: 1.4em; } .tips li { background: var(--goldsoft); border-radius: 8px; padding: 4px 8px; margin: 4px 0; }
+.sol { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--a2) 12%, var(--fl)); border: 1px solid var(--a2); }
+.sol ul { margin: 4px 0 0; padding-left: 1.2em; } .tips > b { font-size: 14px; color: var(--ink2); }
+.teach { background: color-mix(in srgb, var(--a2) 14%, var(--fl)); border: 2px solid var(--a2); border-radius: 12px; padding: 10px 14px; margin: 16px 0; }
 .outside { background: var(--goldsoft); border: 2px dashed var(--gold); border-radius: 12px; padding: 10px 14px; margin: 16px 0; }
 </style></head>
 <body>
-<div class="hero"><small>${esc(doc.kicker)}</small><h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p></div>
+<div class="hero"><small>${esc(doc.kicker)}${TEACH ? ' · Lehrkraft-Fassung' : ''}</small><h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p></div>
 <div class="bar"><span id="cnt">0 von ${nTasks} geschafft</span><div class="track"><div class="fill" id="fill"></div></div><b id="xp">0 XP</b></div>
 <main>
-<div class="outside" id="outside" hidden><b>Dieser Lernpfad läuft in FlowPad.</b> Öffne ihn dort mit dem FlowCode <b>${code}</b> oder über
-<a href="https://flowpad.pandapy.de/?code=${code}">flowpad.pandapy.de/?code=${code}</a>. Hier kannst du ihn nur lesen und die Quizfragen lösen.</div>
+${TEACH ? `<div class="teach"><b>Lehrkraft-Fassung – alles ausgefüllt.</b> Antworten, Quiz und Tipps (auch die für Schüler verborgenen) sind eingetragen.
+„▶ Lösung in FlowPad zeigen“ legt zu jeder App-Aufgabe einen eigenen Reiter „✓ …“ mit der fertigen Tabelle an (Zufallszahlen, ausgefüllte Formeln, Auswertung; bei π mit Diagramm) – die Reiter der Schüler-Fassung bleiben unberührt.
+Die Schüler öffnen den Lernpfad mit dem FlowCode <b>${code}</b>. In probe zeigt der Editor dieselben Lösungen mit „✓ Lösung“.</div>` : ''}
+<div class="outside" id="outside" hidden><b>Dieser Lernpfad läuft in FlowPad.</b> Öffne ihn dort ${TEACH ? '' : `mit dem FlowCode <b>${code}</b> `}über
+<a href="${openHref}">${openHref.replace('https://', '')}</a>. Hier kannst du ihn nur lesen${TEACH ? '' : ' und die Quizfragen lösen'}.</div>
 <div class="goals"><b>Das lernst du</b><ul>${doc.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
 ${stations}
 </main>
 <script>
 (function () {
-  var KEY = 'zufall-im-rechenblatt', S = { solved: {}, tips: {}, quiz: {} };
+  var TEACH = ${TEACH}, KEY = 'zufall-im-rechenblatt' + (TEACH ? '-lehrkraft' : ''), S = { solved: {}, tips: {}, quiz: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
   var FP = window.FlowPad && window.FlowPad.inside ? window.FlowPad : null;
   if (!FP) { document.getElementById('outside').hidden = false; document.querySelectorAll('[data-act=open],[data-act=self]').forEach(function (b) { b.disabled = true; }); }
   var cards = [].slice.call(document.querySelectorAll('.card'));
+  if (TEACH) cards.forEach(function (c) { S.solved[c.dataset.id] = 1; });
   function show() {
     var n = 0, xp = 0;
     cards.forEach(function (c) { var d = !!S.solved[c.dataset.id]; c.classList.toggle('done', d); if (d) { n++; xp += +c.dataset.xp || 0; } });
@@ -144,9 +181,9 @@ ${stations}
   function say(c, t, ok) { var m = c.querySelector('.msg'); if (m) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad'); } }
   function num(s) { return String(s).trim().replace(/\\s+/g, '').replace(',', '.'); }
   // Tipps (gemerkt)
-  document.querySelectorAll('.tips').forEach(function (t) {
+  document.querySelectorAll('.tips[data-tips]').forEach(function (t) {
     var id = t.closest('.card').dataset.id, all = JSON.parse(t.dataset.tips), ol = t.querySelector('ol'), btn = t.querySelector('button');
-    function draw() { var k = S.tips[id] || 0; ol.innerHTML = all.slice(0, k).map(function (x) { return '<li>' + x.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join(''); btn.hidden = k >= all.length; btn.textContent = k ? '💡 Noch ein Tipp' : '💡 Tipp'; }
+    function draw() { var k = S.tips[id] || 0; ol.innerHTML = all.slice(0, k).map(function (x) { return '<li>' + x + '</li>'; }).join(''); btn.hidden = k >= all.length; btn.textContent = k ? '💡 Noch ein Tipp' : '💡 Tipp'; }
     btn.addEventListener('click', function () { S.tips[id] = (S.tips[id] || 0) + 1; save(); draw(); }); draw();
   });
   // Quiz-Auswahl wiederherstellen
@@ -177,6 +214,8 @@ ${stations}
 </script>
 </body></html>
 `;
-fs.writeFileSync(path.join(ROOT, 'learn', REL), html);
+const out = path.join(ROOT, 'learn', TEACH ? LEHRKRAFT_REL : REL);
+fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, html);
+console.log(TEACH ? 'Lehrkraft-Fassung' : 'FlowCode ' + code, 'Aufgaben', nTasks, 'Bytes', html.length);
+}
 fs.writeFileSync(path.join(HERE, 'M10-2_Zufall_im_Rechenblatt_probe.txt'), TEXT);
-console.log('FlowCode', code, 'Aufgaben', nTasks, 'Bytes', html.length);

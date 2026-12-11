@@ -38,6 +38,15 @@ Modus: formel
 Diagramm: =WENN(B2^2+C2^2<=1;1;0)
 Ansichten: tabelle, diagramm`;
 
+
+// ---------- Musterlösungen (```loesung: eine Zeile je Zelle wie die Prüfung; „(diagramm)“ zeichnet das Diagramm) ----------
+// Stand am Ende der Station: Zufallsspalten, ausgefüllte Formeln, Auswertung – für die Lösungsansicht in probe und die Lehrkraft-Fassung.
+const col = (c, f, from = 2, to = 101) => Array.from({ length: to - from + 1 }, (_, i) => `${c}${from + i}: ${f.replaceAll('{r}', from + i)}`);
+const loesung = lines => '```loesung\n' + lines.join('\n') + '\n```';
+const L_WUERFEL = loesung([...col('B', '=ZUFALLSBEREICH(1;6)'), ...col('C', '=WENN(B{r}=6;1;0)'), 'E3: =SUMME(C2:C101)/100']);
+const L_PASCH = loesung([...col('B', '=ZUFALLSBEREICH(1;6)'), ...col('C', '=ZUFALLSBEREICH(1;6)'), ...col('D', '=WENN(B{r}=C{r};1;0)'), 'E3: =SUMME(D2:D101)/100']);
+const L_PI = loesung([...col('B', '=ZUFALLSZAHL()'), ...col('C', '=ZUFALLSZAHL()'), ...col('D', '=WENN(B{r}^2+C{r}^2<=1;1;0)', 3), 'E3: =4*SUMME(D2:D101)/100', 'D2: =WENN(B2^2+C2^2<=1;1;0) (diagramm)']);
+
 const vorlage = (v, extra) => '```vorlage\n' + v + (extra ? '\n' + extra : '') + '\n```';
 
 // ---------- Bilder (hell und dunkel lesbar: eigene helle Fläche) ----------
@@ -114,7 +123,7 @@ App: flowpad
 ${vorlage(wuerfel, 'Zelle: C2\nModus: formel')}
 Prüfung: C2: =WENN(B2=6;1;0) (formel)
 Tipp: Die Funktion WENN hat drei Teile: Bedingung; Wert wenn ja; Wert wenn nein.
-Tipp: =WENN(B2=6;1;0)
+Tipp: \`=WENN(B2=6;1;0)\`
 XP: 20
 
 ### App-Aufgabe: Wie oft kam die Sechs?
@@ -124,8 +133,9 @@ Noch steht nur ein Wurf da – es kommt also 1 % heraus. Die Formel stimmt trot
 App: flowpad
 ${vorlage(wuerfel, 'Zelle: E3\nModus: formel')}
 Prüfung: E3: =ZÄHLENWENN(B2:B101;6)/100 (formel)
-Tipp: Fülle zuerst C2 bis C101 aus. Dann zählt SUMME(C2:C101) alle Sechsen.
-Tipp: =SUMME(C2:C101)/100
+${L_WUERFEL}
+Tipp: Fülle zuerst C2 bis C101 aus. Dann zählt \`SUMME(C2:C101)\` alle Sechsen.
+Tipp: \`=SUMME(C2:C101)/100\`
 XP: 20
 
 [Überschrift 2] Jetzt würfelt der Zufall
@@ -173,7 +183,7 @@ App: flowpad
 ${vorlage(pasch, 'Zelle: D2\nModus: formel')}
 Prüfung: D2: =WENN(B2=C2;1;0) (formel)
 Tipp: Ein Pasch heißt: Würfel 1 und Würfel 2 sind gleich.
-Tipp: =WENN(B2=C2;1;0)
+Tipp: \`=WENN(B2=C2;1;0)\`
 XP: 20
 
 ### App-Aufgabe: Anteil der Päsche
@@ -182,7 +192,8 @@ Gerade kommen 100 % heraus: In den leeren Zeilen sind beide Würfel „leer“ 
 App: flowpad
 ${vorlage(pasch, 'Zelle: E3\nModus: formel')}
 Prüfung: E3: =SUMME(D2:D101)/100 (formel)
-Tipp: Erst D2 bis D101 ausfüllen, dann =SUMME(D2:D101)/100.
+${L_PASCH}
+Tipp: Erst D2 bis D101 ausfüllen, dann \`=SUMME(D2:D101)/100\`.
 XP: 20
 
 [Überschrift 2] Würfeln lassen
@@ -217,7 +228,7 @@ App: flowpad
 ${vorlage(piDfd)}
 Prüfung: D2: =WENN(B2^2+C2^2<=1;1;0) (formel)
 Tipp: Ganz unten, direkt vor der Ausgabe, steht WENN – das ist die äußerste Funktion.
-Tipp: =WENN(B2^2+C2^2<=1;1;0)
+Tipp: \`=WENN(B2^2+C2^2<=1;1;0)\`
 XP: 30
 
 ### App-Aufgabe: π schätzen
@@ -226,8 +237,9 @@ Gerade kommt 4 heraus – alle leeren Zeilen zählen als Punkt (0 | 0), und der 
 App: flowpad
 ${vorlage(pi, 'Zelle: E3\nModus: formel')}
 Prüfung: E3: =4*SUMME(D2:D101)/100 (formel)
-Tipp: Anteil der Treffer: SUMME(D2:D101)/100
-Tipp: =4*SUMME(D2:D101)/100
+${L_PI}
+Tipp: Anteil der Treffer: \`SUMME(D2:D101)/100\`
+Tipp: \`=4*SUMME(D2:D101)/100\`
 XP: 20
 
 [Überschrift 2] Es regnet!
