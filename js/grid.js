@@ -145,7 +145,7 @@ export function Grid(root, host) {
         editing = false;
         const a = sel;
         if (String(sheet.get(a) ?? '') !== v) host.commit(a, v);
-        if (move) { const p = E.parseAddr(a); if (p.r + 1 < R) { select(E.addr(p.r + 1, p.c)); return; } }
+        if (move) { const p = E.parseAddr(a); if (p.r + 1 < R) { select(E.addr(p.r + 1, p.c)); readyToType(); return; } }
         select(a, true);
         if (/^\s+=/.test(v)) say('Achtung: Vor dem = steht ein Leerzeichen. Dann ist es keine Formel, sondern Text.', 'bad');
     }
@@ -287,12 +287,57 @@ export function Grid(root, host) {
         // Doppeltippen: Eingabezeile mit Schreibmarke am Ende, sofort losschreiben (Fokus im selben Tipp, sonst blockt iOS die Tastatur)
         const now = Date.now(), dbl = lastTap.a === td.dataset.a && now - lastTap.t < 450;
         lastTap = dbl ? { a: null, t: 0 } : { a: td.dataset.a, t: now };
-        if (dbl && sel === td.dataset.a && !input.disabled) {
+        // Doppeltippen oder erneutes Antippen der schon gewählten (pulsierenden) Zelle: Eingabe mit Schreibmarke am Ende, sofort losschreiben
+        if ((dbl || (sel === td.dataset.a && !editing && document.activeElement !== input)) && sel === td.dataset.a && !input.disabled) {
             try { input.focus({ preventScroll: true }); const n = input.value.length; input.setSelectionRange(n, n); } catch (e) { }
             return;
         }
         if (editing) commit(false);
-        select(td.dataset.a);
+        select(td.dataset.a); readyToType(); // war die Eingabezeile offen: das nächste Zeichen ersetzt den Inhalt der neuen Zelle
+    });
+    // ---------- Tastatur wie in Desktop-Tabellen: Zelle gewählt → einfach lostippen ----------
+    /** Eingabezeile mit markiertem Inhalt: das nächste Zeichen ersetzt ihn (nach Enter, Tab) */
+    function readyToType() { if (document.activeElement === input && !input.disabled) { try { input.select(); } catch (e) { } } }
+    function move(dr, dc) {
+        const p = E.parseAddr(sel); if (!p) return;
+        const r = Math.max(0, Math.min(R - 1, p.r + dr)), c = Math.max(0, Math.min(C - 1, p.c + dc));
+        select(E.addr(r, c));
+    }
+    /** Tasten gehören der Tabelle nur, wenn sonst nichts Eingaben annimmt (kein Feld, Menü, Dialog) und die Tabelle zu sehen ist */
+    function keysForGrid(ev) {
+        if (ev.defaultPrevented || ev.isComposing || ev.ctrlKey || ev.metaKey || ev.altKey) return false;
+        const a = document.activeElement;
+        if (a && a !== document.body && (a.matches('input, textarea, select, iframe, [contenteditable=""], [contenteditable="true"]') || a.closest('[aria-modal="true"], .drawer'))) return false;
+        if ([...document.querySelectorAll('[aria-modal="true"]')].some(d => d.offsetParent !== null)) return false;
+        const dr = document.getElementById('drawer'); if (dr && !dr.hasAttribute('inert')) return false;
+        if (pick || root.offsetParent === null || document.body.classList.contains('fp-readonly')) return false;
+        return true;
+    }
+    document.addEventListener('keydown', ev => {
+        if (!keysForGrid(ev)) return;
+        const k = ev.key;
+        const arrows = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+        if (arrows[k]) { ev.preventDefault(); move(...arrows[k]); return; }
+        if (k === 'Tab') { ev.preventDefault(); move(0, ev.shiftKey ? -1 : 1); return; }
+        if (k === 'Enter' || k === 'F2') { // vorhandenen Inhalt bearbeiten
+            ev.preventDefault();
+            if (!canEdit(sel)) { say('Diese Zelle ist gesperrt.', 'bad'); return; }
+            try { input.focus({ preventScroll: true }); const n = input.value.length; input.setSelectionRange(n, n); } catch (e) { }
+            return;
+        }
+        if (k === 'Backspace' || k === 'Delete') { // Zelle leeren
+            ev.preventDefault();
+            if (!canEdit(sel)) { say('Diese Zelle ist gesperrt.', 'bad'); return; }
+            if (sheet.get(sel) !== undefined) host.commit(sel, '');
+            select(sel, true); return;
+        }
+        if (k.length === 1) { // Zeichen: Inhalt ersetzen und weiterschreiben
+            ev.preventDefault();
+            if (!canEdit(sel)) { say('Diese Zelle ist gesperrt.', 'bad'); return; }
+            input.value = k; editing = true;
+            try { input.focus({ preventScroll: true }); input.setSelectionRange(1, 1); } catch (e) { }
+            showRefs(input.value); ac();
+        }
     });
     root.querySelector('[data-act=pickcancel]').addEventListener('click', () => { dropTouchPick(); pick = null; root.classList.remove('picking'); pickBar.hidden = true; render(); });
 
@@ -301,7 +346,16 @@ export function Grid(root, host) {
     input.addEventListener('keydown', ev => {
         if (ev.key === 'Tab' && acList.length) { ev.preventDefault(); acTake(acList[0]); return; } // Tab: ersten Vorschlag übernehmen
         if (ev.key === 'Escape' && !acBox.hidden) { ev.preventDefault(); acHide(); return; }
-        if (ev.key === 'Enter') { ev.preventDefault(); commit(true); } if (ev.key === 'Escape') select(sel, true);
+        if (ev.key === 'Enter') { ev.preventDefault(); commit(true); } if (ev.key === 'Escape') { select(sel, true); input.blur(); } // Esc: verwerfen, Tasten wieder für die Tabelle
+    });
+    // Tab in der Eingabezeile (ohne Vorschlag): übernehmen und nach rechts, Umschalt+Tab nach links
+    input.addEventListener('keydown', ev => {
+        // noch nicht getippt (nach Enter, Tab, Zellwechsel): Pfeiltasten wandern von Zelle zu Zelle wie in Desktop-Tabellen
+        const arrows = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+        if (arrows[ev.key] && !editing && !ev.shiftKey && !ev.altKey && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); move(...arrows[ev.key]); readyToType(); return; }
+        if (ev.key === 'Delete' && !editing && canEdit(sel)) { ev.preventDefault(); if (sheet.get(sel) !== undefined) host.commit(sel, ''); select(sel, true); readyToType(); return; }
+        if (ev.key !== 'Tab' || acList.length || ev.defaultPrevented) return;
+        ev.preventDefault(); commit(false); move(0, ev.shiftKey ? -1 : 1); readyToType();
     });
     input.addEventListener('keyup', ev => { if (/^Arrow|Home|End/.test(ev.key)) ac(); });
     input.addEventListener('click', () => ac());

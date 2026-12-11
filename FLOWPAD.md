@@ -15,7 +15,9 @@ Trennlinie zwischen Tabelle und Diagramm lässt sich ziehen (wird gemerkt). **An
 „+“ legt eine neue Tabelle an, Antippen des aktiven Reiters öffnet Umbenennen, Löschen und (bei Tabellen aus dem Lernpfad) „Neu aus dem Lernpfad laden“.
 Lädt der Lernpfad eine Tabelle, bekommt sie einen eigenen Reiter; ein zweites Laden wechselt nur dorthin, der Stand bleibt erhalten.
 
-**Zelle leeren:** ✕ links neben ✓. **Doppeltippen** auf eine Zelle öffnet die Eingabe mit Schreibmarke.
+**Zelle leeren:** ✕ links neben ✓. **Doppeltippen** oder **erneutes Antippen** der gewählten (pulsierenden) Zelle öffnet die Eingabe mit Schreibmarke (Bildschirmtastatur).
+
+**Tastatur wie in Desktop-Tabellen** (Hardware-Tastatur): Zelle gewählt → einfach lostippen (ersetzt den Inhalt), Enter oder F2 bearbeitet den vorhandenen Inhalt, Entf/Rücktaste leert die Zelle, Pfeiltasten und Tab/Umschalt+Tab wandern von Zelle zu Zelle, Enter übernimmt und geht nach unten, Tab nach rechts, Esc verwirft. Nach Enter, Tab oder einem Zellwechsel ersetzt das nächste Zeichen den Inhalt; Pfeiltasten wandern, bis man tippt. Nicht, solange Menü, Dialog, Handbuch oder ein Eingabefeld (auch im Lernpfad) den Fokus hat, und nicht in „nur ansehen“.
 
 ### Schulnotation im Diagramm
 Eingaben und Ausgabe in Rechtecken, Funktionen **und Rechenzeichen** in Ellipsen, Konstanten als reine Zahl,
