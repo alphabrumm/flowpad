@@ -221,6 +221,21 @@ Die Seiten werden aus einer Aufgabenliste erzeugt; dabei werden alle Musterlösu
 gegen TABULOX (Grundlagen, Formeln und Datenflüsse, Bezüge, Funktionen, WENN). Von der Lehrkraft in PathFinder gebaut (Quelle
 `editor/beispiele/c1-5.json`, Export „für FlowPad“ unverändert übernommen); SCORM-Paket `scorm/C1-5_Endgegner_Tabellenkalkulation_FlowPad_SCORM.zip`.
 
+## Mathematik 10: Zufall im Rechenblatt (M10 2)
+
+`learn/10/M10-2_Zufall_im_Rechenblatt.html` (FlowCode **8AP8L**) – Lernpfad zu stochastischen Simulationen und zur
+Monte-Carlo-Methode (LehrplanPLUS M10 2): Würfelmaschine (WENN, Anteil der Sechsen, ZUFALLSBEREICH), Pasch mit Pfadregel und
+Simulation, π aus Zufallspunkten mit einem gegebenen Datenflussdiagramm zum Lesen und Abspielen (▶ Ablauf), Rückblick.
+Würfel und Pasch blenden das Diagramm aus (`Ansichten: tabelle`) – gedacht auch für Lehrkräfte ohne Informatik.
+
+- **Eine Quelle, zwei Fassungen:** `tools/lernpfade/m10-zufall/text.mjs` (PathFinder-Textformat mit `### App-Aufgabe`, `App: flowpad`)
+  ergibt mit `node tools/lernpfade/m10-zufall/gen-html.mjs` den Text für probe (`M10-2_Zufall_im_Rechenblatt_probe.txt`, in probe über
+  „Fertigen Lernpfad laden“) und die eigenständige Seite unter `learn/10/` (spricht FlowPad über `window.FlowPad` an, Vorlagen
+  werden mit `parseVorlage` aus `js/probeapp.js` übersetzt). Braucht einen aktuellen PathFinder-Stand (`PATHFINDER`, Standard `../pathfinder`).
+- **Zufall und Prüfen:** Formeln, die auf Zufallszellen verweisen, lassen sich nicht prüfen (jede Testbelegung würfelt neu).
+  Deshalb steht in Zeile 2 zuerst ein fester Probewurf bzw. Testpunkt; erst nach der richtigen Formel ersetzen die Schüler ihn durch
+  Zufallszahlen. Ereignis-Aufgaben (▶ Ablauf) haken die Schüler in der eigenständigen Fassung selbst ab.
+
 ## Lernpfad-Editor (PathFinder)
 
 Der Lernpfad-Editor ist jetzt **PathFinder** (eigenes Repo `alphabrumm/pathfinder`), hier als Git-Submodul unter
