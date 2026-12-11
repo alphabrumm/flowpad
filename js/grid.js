@@ -209,6 +209,41 @@ export function Grid(root, host) {
         }
         acHide();
     }
+    /** offene Klammern vor der Schreibmarke (innen zuletzt): { name, arg } – Text in Anführungszeichen zählt nicht */
+    function openCalls(before) {
+        const st = []; let q = false;
+        for (let i = 0; i < before.length; i++) {
+            const ch = before[i];
+            if ('"“„”'.includes(ch)) { q = !q; continue; } if (q) continue;
+            if (ch === '(') { const nm = before.slice(0, i).match(/([A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü.]*)\s*$/), key = nm && Object.keys(FN()).find(k => norm(k) === norm(nm[1])); st.push({ name: key || '', arg: 0 }); }
+            else if (ch === ')') st.pop();
+            else if (ch === ';' && st.length) st[st.length - 1].arg++;
+        }
+        return st;
+    }
+    /** Enter beim Schreiben einer Funktion: zum nächsten Parameter (; einfügen bzw. überspringen); beim letzten Pflicht-Parameter
+     *  die Klammer schließen und außen weitermachen – ist keine Funktion mehr offen, ist es ein normales Enter (false). */
+    function paramStep() {
+        if (!editing || !input.value.trim().startsWith('=')) return false;
+        let v = input.value, pos = input.selectionStart ?? v.length;
+        if (input.selectionEnd !== pos || !/^[\s;)]*$/.test(v.slice(pos))) return false; // nur am Ende der Eingabe (oder vor ; und ))
+        let st = openCalls(v.slice(0, pos)), changed = false;
+        while (st.length) {
+            const top = st[st.length - 1], f = FN()[top.name];
+            const last = f ? Math.max(0, (f.v ? f.p.length : f.p.length - (f.opt || 0)) - 1) : 0;
+            if (f && top.arg < last) { // noch ein Parameter: Strichpunkt (vorhandenen überspringen)
+                if (v[pos] === ';') pos++; else { v = v.slice(0, pos) + ';' + v.slice(pos); pos++; }
+                changed = true; break;
+            }
+            if (v[pos] === ')') pos++; else { v = v.slice(0, pos) + ')' + v.slice(pos); pos++; } // letzter Parameter: Klammer zu
+            changed = true; st.pop();
+            if (st.length) st[st.length - 1].arg = openCalls(v.slice(0, pos)).slice(-1)[0]?.arg ?? 0;
+            else { input.value = v; try { input.setSelectionRange(pos, pos); } catch (e) { } showRefs(input.value); return false; } // alles geschlossen: normales Enter
+        }
+        if (!changed) return false;
+        input.value = v; try { input.setSelectionRange(pos, pos); } catch (e) { }
+        showRefs(input.value); ac(); return true;
+    }
     function acTake(name) {
         const F = FN()[name]; if (!F) return;
         const v = input.value, ins = name + (F.p.length ? '(' : '()');
@@ -344,8 +379,9 @@ export function Grid(root, host) {
     root.querySelector('.calc-fxbtn').addEventListener('click', () => host.onFx && host.onFx());
     input.addEventListener('input', () => { editing = true; showRefs(input.value); ac(); });
     input.addEventListener('keydown', ev => {
-        if (ev.key === 'Tab' && acList.length) { ev.preventDefault(); acTake(acList[0]); return; } // Tab: ersten Vorschlag übernehmen
+        if ((ev.key === 'Tab' || ev.key === 'Enter') && acList.length) { ev.preventDefault(); acTake(acList[0]); return; } // Tab/Enter: ersten Vorschlag übernehmen
         if (ev.key === 'Escape' && !acBox.hidden) { ev.preventDefault(); acHide(); return; }
+        if (ev.key === 'Enter' && !ev.shiftKey && paramStep()) { ev.preventDefault(); return; } // Enter in einer Funktion: zum nächsten Parameter
         if (ev.key === 'Enter') { ev.preventDefault(); commit(true); } if (ev.key === 'Escape') { select(sel, true); input.blur(); } // Esc: verwerfen, Tasten wieder für die Tabelle
     });
     // Tab in der Eingabezeile (ohne Vorschlag): übernehmen und nach rechts, Umschalt+Tab nach links
