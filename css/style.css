@@ -145,6 +145,12 @@ body[data-layout="wide"] .bottomnav { display: none; }
 .calc-tool .ic { width: 20px; height: 20px; }
 .calc-tool[aria-pressed="true"] { background: var(--glow); color: var(--acc-ink, #000); }
 .calc-tool:disabled { opacity: .4; cursor: default; }
+/* Würfel: erscheint, sobald eine Zufallsformel in der Tabelle steht */
+.calc-tool.calc-dice { background: var(--glow); color: var(--acc-ink, #000); }
+.calc-tool.calc-dice[hidden] { display: none; }
+.calc-tool.calc-dice.rolling .ic { animation: fp-roll .5s ease-out; }
+@keyframes fp-roll { 0% { transform: rotate(0) scale(1); } 40% { transform: rotate(200deg) scale(1.25); } 100% { transform: rotate(360deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .calc-tool.calc-dice.rolling .ic { animation: none; } }
 .calc-keys::-webkit-scrollbar { display: none; }
 .calc-keys button { flex: none; min-width: 38px; min-height: 36px; padding: 0 9px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--surface); font-family: var(--font-code); font-weight: 700; cursor: pointer; }
 .calc-keys .sep { flex: 1 0 8px; }

@@ -4,7 +4,7 @@
  */
 import E from './engine.js';
 import DFD from './dfd.js';
-import { Grid } from './grid.js';
+import { Grid, RANDOM_RE } from './grid.js';
 import { openHandbuch } from './handbuch.js';
 import { initTips } from './tips.js';
 import * as Store from './store.js';
@@ -139,7 +139,22 @@ const grid = Grid($('#grid'), {
     setMany(map) { if (document.body.classList.contains('fp-readonly')) return; pushUndo(); Object.entries(map).forEach(([a, v]) => setCell(a, v)); afterSheetChange(); },
     onSelect(a) { showCell(a); },
     onFx() { openHandbuch(txt => grid.insertText(txt)); },
+    onReroll() { if (editor.flowing) editor.stopFlow(); updateCellInfo(); },
 });
+/** Zellen für Ablauf und Wertschildchen: Zufallsformeln durch die Zahl ersetzen, die gerade in der Tabelle steht –
+ *  sonst würfelte jede neue Rechnung neu und das Diagramm zeigte andere Werte als die Tabelle. */
+function cellsNow() {
+    const cells = project.sheet.cells; if (!grid.random) return cells;
+    const out = Object.assign({}, cells);
+    for (const [a, raw] of Object.entries(cells)) {
+        if (typeof raw !== 'string' || !RANDOM_RE.test(raw)) continue;
+        const v = grid.value(a);
+        if (typeof v === 'number' && isFinite(v) && /^-?\d+(\.\d+)?$/.test(String(v))) out[a] = String(v).replace('.', ',');
+    }
+    return out;
+}
+/** Zahl für ein Wertschildchen: höchstens 4 Nachkommastellen (0,7283 statt 0,728274020358) */
+const flowNum = v => typeof v === 'number' && isFinite(v) && !Number.isInteger(v) && Math.abs(v) >= 0.001 ? Math.round(v * 1e4) / 1e4 : v;
 function setCell(a, raw) { if (raw === '' || raw === undefined || raw === null) delete project.sheet.cells[a]; else project.sheet.cells[a] = raw; }
 function afterSheetChange() { grid.refresh(); updateCellInfo(); touch(); }
 
@@ -163,13 +178,13 @@ const editor = DFD.Editor($('#dfd'), {
     cancelPick: () => grid.cancelPick(),
     /** Teilformel mit den Werten der Tabelle ausrechnen (Ablauf) */
     evalTerm(t) {
-        const sh = new E.Sheet(project.sheet.rows, project.sheet.cols, Object.assign({}, project.sheet.cells, { __flow: t }));
+        const sh = new E.Sheet(project.sheet.rows, project.sheet.cols, Object.assign({}, cellsNow(), { __flow: t }));
         const v = sh.value('__flow');
-        return { value: v, text: E.display(v), err: E.isErr(v) };
+        return { value: v, text: E.display(flowNum(v)), err: E.isErr(v) };
     },
     rangeValues(ref) {
-        const sh = new E.Sheet(project.sheet.rows, project.sheet.cols, project.sheet.cells);
-        try { return E.rangeCells(String(ref).replace(/\$/g, '')).map(a => E.display(sh.value(a), (project.sheet.fmt || {})[a])); } catch (e) { return []; }
+        const sh = new E.Sheet(project.sheet.rows, project.sheet.cols, cellsNow());
+        try { return E.rangeCells(String(ref).replace(/\$/g, '')).map(a => { const f = fmtOf(a), v = sh.value(a); return E.display(f ? v : flowNum(v), f); }); } catch (e) { return []; }
     },
     onFlowState(on) {
         const b = $('#btnFlow'); b.classList.toggle('active', on);

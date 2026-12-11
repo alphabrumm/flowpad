@@ -5,6 +5,8 @@
  */
 import E from './engine.js';
 
+/** Formeln mit Zufall: Sobald eine davon in der Tabelle steht, erscheint der Würfel-Knopf (neu würfeln, ohne etwas zu ändern). */
+export const RANDOM_RE = /\bZUFALLS(?:ZAHL|BEREICH)\s*\(/i;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const expand = list => { const out = new Set(); (list || []).forEach(r => { try { E.rangeCells(r).forEach(a => out.add(a)); } catch (e) { } }); return out; };
 const expandMap = obj => { const out = {}; Object.entries(obj || {}).forEach(([r, v]) => { try { E.rangeCells(r).forEach(a => out[a] = v); } catch (e) { } }); return out; };
@@ -33,6 +35,7 @@ export function Grid(root, host) {
       <div class="calc-keybar">
         <div class="calc-keys">${['=', '$', ';', ':', '(', ')', '+', '-', '*', '/', '"', '<', '>'].map(k => `<button type="button" data-ins="${esc(k)}">${esc(k)}</button>`).join('')}</div>
         <div class="calc-tools">
+          <button type="button" class="calc-tool calc-dice" data-act="reroll" hidden title="Zufallszahlen neu würfeln" aria-label="Zufallszahlen neu würfeln"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg></button>
           <button type="button" class="calc-tool" data-act="copy" title="Kopieren" aria-label="Kopieren"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>
           <button type="button" class="calc-tool" data-act="paste" disabled title="Einfügen" aria-label="Einfügen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2"/><path d="M9 12h6M9 16h4"/></svg></button>
           <button type="button" class="calc-tool" data-act="filldown" title="Nach unten ausfüllen" aria-label="Nach unten ausfüllen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="6" rx="1.5"/><path d="M12 11v9"/><path d="M8 16l4 4 4-4"/></svg></button>
@@ -96,6 +99,15 @@ export function Grid(root, host) {
         if (p) { const h = table.querySelector(`th[data-col="${p.c}"]`), v = table.querySelector(`th[data-row="${p.r}"]`); h && h.classList.add('hl'); v && v.classList.add('hl'); }
         showRefs(editing ? input.value : sheet.get(sel));
         root.querySelector('[data-act=paste]').disabled = !clip;
+        root.querySelector('[data-act=reroll]').hidden = !hasRandom();
+    }
+    const hasRandom = () => Object.values(host.getSheet().cells || {}).some(v => typeof v === 'string' && v.trim().startsWith('=') && RANDOM_RE.test(v));
+    /** neu würfeln: alle Zufallsformeln neu ausrechnen – der Inhalt der Tabelle bleibt, wie er ist (kein Speichern, kein Rückgängig) */
+    function reroll() {
+        sheet = new E.Sheet(R, C, host.getSheet().cells); render();
+        const b = root.querySelector('[data-act=reroll]'); b.classList.remove('rolling'); void b.offsetWidth; b.classList.add('rolling');
+        say('🎲 Neu gewürfelt – alle Zufallszahlen sind neu.');
+        if (host.onReroll) host.onReroll();
     }
     function showRefs(src) {
         Object.values(tds).forEach(td => td.classList.remove('rf0', 'rf1', 'rf2', 'rf3', 'rf4', 'rf5'));
@@ -240,6 +252,7 @@ export function Grid(root, host) {
     root.querySelectorAll('.calc-tools [data-act]').forEach(b => b.addEventListener('click', () => {
         const act = b.dataset.act;
         if (editing && act !== 'formulas') commit(false);
+        if (act === 'reroll') { reroll(); return; }
         if (act === 'copy') { clip = { a: sel, raw: sheet.get(sel) }; say(`<b>${sel}</b> kopiert. Wähle die Zielzelle und tippe auf <b>Einfügen</b>.`); render(); }
         if (act === 'paste' && clip) {
             if (!canEdit(sel)) { say('In diese Zelle kannst du nichts einfügen.', 'bad'); return; }
@@ -291,6 +304,9 @@ export function Grid(root, host) {
         cancelPick() { if (pick) { dropTouchPick(); pick = null; root.classList.remove('picking'); pickBar.hidden = true; render(); } },
         say,
         value: a => sheet.value(a),
+        /** steht irgendwo eine Zufallsformel? */
+        get random() { return hasRandom(); },
+        reroll,
         /** Text an der Schreibmarke einfügen (Handbuch); leere Zelle bekommt zuerst ein = */
         insertText(txt) {
             if (input.disabled) { say('Diese Zelle ist gesperrt – wähle eine andere Zelle.', 'bad'); return; }

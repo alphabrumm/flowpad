@@ -45,6 +45,7 @@ const TIPS = [
     ['[data-act="paste"]', 'Einfügen', 'Fügt die kopierte Zelle ein. Relative Bezüge verschieben sich mit: Aus =B2*C2 in D2 wird in D3 =B3*C3.'],
     ['[data-act="filldown"]', 'Nach unten ausfüllen', 'Kopiert die Formel der gewählten Zelle in die Zellen darunter – so weit die Tabelle daneben gefüllt ist.'],
     ['[data-act="fillright"]', 'Nach rechts ausfüllen', 'Kopiert die Formel der gewählten Zelle in die Zellen rechts daneben.'],
+    ['[data-act="reroll"]', 'Neu würfeln', 'Erscheint, sobald eine Zufallsformel (ZUFALLSZAHL, ZUFALLSBEREICH) in der Tabelle steht. Würfelt alle Zufallszahlen neu – die Formeln bleiben, wie sie sind.'],
     ['[data-act="formulas"]', 'Formeln zeigen', 'Zeigt in den Zellen die Formeln statt der Ergebnisse. Nochmal antippen: wieder die Werte.'],
     ['[data-act="pickcancel"]', 'Abbrechen', 'Bricht das Auswählen einer Zelle für das Diagramm ab.'],
 

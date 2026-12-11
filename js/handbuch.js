@@ -36,8 +36,8 @@ const EX = {
     SUMME: { kurz: '=SUMME(1;2;3)', lang: { t: { A1: 'Punkte', A2: '12', A3: '8', A4: '15', A5: '9' }, f: '=SUMME(A2:A5)', z: 'A6', x: 'Addiert alle Zahlen im Bereich A2 bis A5. Leere Zellen und Texte werden übersprungen.' } },
     VORZEICHEN: { kurz: '=VORZEICHEN(-3)', lang: { t: { A1: 'Änderung', A2: '-12' }, f: '=VORZEICHEN(A2)', x: 'Liefert 1 (positiv), 0 oder −1 (negativ).' } },
     WURZEL: { kurz: '=WURZEL(81)', lang: { t: { A1: 'Fläche (m²)', A2: '49' }, f: '=WURZEL(A2)', x: 'Ein quadratischer Raum mit 49 m² hat eine Seitenlänge von 7 m.' } },
-    ZUFALLSZAHL: { kurz: '=ZUFALLSZAHL()', lang: { t: {}, f: '=GANZZAHL(ZUFALLSZAHL()*6)+1', z: 'A1', x: 'Ein Würfel: Zufallszahl von 0 bis unter 1, mal 6, abrunden, plus 1. Bei jeder Änderung wird neu gewürfelt.' } },
-    ZUFALLSBEREICH: { kurz: '=ZUFALLSBEREICH(1;6)', lang: { t: { A1: 'von', B1: 'bis', A2: '1', B2: '100' }, f: '=ZUFALLSBEREICH(A2;B2)', x: 'Eine ganze Zufallszahl zwischen den beiden Grenzen (beide eingeschlossen).' } },
+    ZUFALLSZAHL: { kurz: '=ZUFALLSZAHL()', lang: { t: {}, f: '=GANZZAHL(ZUFALLSZAHL()*6)+1', z: 'A1', x: 'Ein Würfel: Zufallszahl von 0 bis unter 1, mal 6, abrunden, plus 1. Neu gewürfelt wird mit dem Würfel-Knopf über der Tabelle und bei jeder Änderung.' } },
+    ZUFALLSBEREICH: { kurz: '=ZUFALLSBEREICH(1;6)', lang: { t: { A1: 'von', B1: 'bis', A2: '1', B2: '100' }, f: '=ZUFALLSBEREICH(A2;B2)', x: 'Eine ganze Zufallszahl zwischen den beiden Grenzen (beide eingeschlossen). Neu würfeln: Würfel-Knopf über der Tabelle.' } },
 
     ANZAHL: { kurz: '=ANZAHL(4;"x";7)', lang: { t: { A1: 'Spieler', B1: 'Punkte', A2: 'Lena', B2: '1250', A3: 'Paul', B3: '980', A4: 'Tim' }, f: '=ANZAHL(B2:B4)', z: 'B5', x: 'Zählt nur Zellen mit Zahlen. Tim hat noch keine Punkte – er zählt nicht mit.' } },
     MAX: { kurz: '=MAX(4;9;2)', lang: { t: { A1: 'Weite (m)', A2: '4,12', A3: '4,35', A4: '4,28' }, f: '=MAX(A2:A4)', z: 'A5', x: 'Der größte Wert im Bereich – der beste Sprung.' } },

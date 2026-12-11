@@ -131,7 +131,7 @@ XP: 20
 [Überschrift 2] Jetzt würfelt der Zufall
 Ersetze die 6 in **B2** durch die Formel \`=ZUFALLSBEREICH(1;6)\`. Sie liefert eine ganze Zufallszahl von 1 bis 6. Fülle B2 dann nach unten aus.
 
-[Tipp] Jede Änderung in der Tabelle würfelt **alles neu**. Schreib z. B. eine beliebige Zahl in die freie Zelle **E5** und bestätige mit ✓ – schon liegen 100 neue Würfe auf dem Tisch.
+[Tipp] Sobald eine Zufallsformel in der Tabelle steht, erscheint über der Tabelle der **Würfel** 🎲. Ein Tipp darauf – schon liegen 100 neue Würfe auf dem Tisch. (Auch jede Änderung in der Tabelle würfelt neu.)
 
 ### Quiz
 Würfle mehrmals neu und beobachte **E3**.
@@ -232,8 +232,9 @@ XP: 20
 
 [Überschrift 2] Es regnet!
 Ersetze **B2** und **C2** durch \`=ZUFALLSZAHL()\`. Das ist eine Zufallszahl zwischen 0 und 1. Fülle beide Spalten nach unten aus.
+Tippe dann **D2** an und spiele im Bild unten noch einmal **▶** ab: Jetzt fließt ein Zufallspunkt durch die Rechnung.
 
-[Tipp] Notiere fünf Schätzwerte aus E3 untereinander in **E6** bis **E10**. Jede Eingabe lässt es neu regnen. In **E12** berechnest du ihren Mittelwert.
+[Tipp] Notiere fünf Schätzwerte aus E3 untereinander in **E6** bis **E10** – nach jedem Eintrag regnet es neu (oder du tippst auf den Würfel 🎲). In **E12** berechnest du ihren Mittelwert.
 
 ### Quiz
 ? Was beobachtest du bei 100 Punkten?

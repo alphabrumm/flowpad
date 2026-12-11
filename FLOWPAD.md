@@ -4,7 +4,7 @@
 
 | Bereich | Inhalt |
 |---|---|
-| oben links | Tabelle: Zelle antippen, in der Eingabezeile schreiben, ✓. Der gelbe Knopf **fx** öffnet das Handbuch aller Funktionen (kleines Beispiel in der Liste, angetippt ein größeres mit Tabelle; Ergebnisse rechnet FlowPad live aus, „einfügen“ schreibt den Funktionsnamen in die Formel). Beim Schreiben einer Formel fügt das Antippen einer Zelle ihre Adresse ein. Tasten `= $ ; : ( ) + - * / " < >`, Kopieren/Einfügen (Bezüge verschieben sich), ↓/→ Ausfüllen, Formeln zeigen. |
+| oben links | Tabelle: Zelle antippen, in der Eingabezeile schreiben, ✓. Der gelbe Knopf **fx** öffnet das Handbuch aller Funktionen (kleines Beispiel in der Liste, angetippt ein größeres mit Tabelle; Ergebnisse rechnet FlowPad live aus, „einfügen“ schreibt den Funktionsnamen in die Formel). Beim Schreiben einer Formel fügt das Antippen einer Zelle ihre Adresse ein. Tasten `= $ ; : ( ) + - * / " < >`, Kopieren/Einfügen (Bezüge verschieben sich), ↓/→ Ausfüllen, Formeln zeigen. Steht irgendwo eine Zufallsformel (ZUFALLSZAHL, ZUFALLSBEREICH), erscheint vorne in der Werkzeugleiste der **Würfel** 🎲: Er würfelt alle Zufallszahlen neu, ohne die Tabelle zu ändern (kein Speichern, kein Rückgängig). |
 | unten links | Datenflussdiagramm **der gewählten Zelle**. Jede Zelle hat ihr eigenes Diagramm (kleines Dreieck in der Zelle). |
 | rechts | Lernpfad (nur, wenn das Projekt einen hat). Breiter/schmaler und „nur Lernpfad“ über die Knöpfe im Kopf. |
 | unten (iPad hochkant, Handy) | Umschalten zwischen Lernpfad, Tabelle und Diagramm. |
@@ -235,6 +235,8 @@ Würfel und Pasch blenden das Diagramm aus (`Ansichten: tabelle`) – gedacht au
 - **Zufall und Prüfen:** Formeln, die auf Zufallszellen verweisen, lassen sich nicht prüfen (jede Testbelegung würfelt neu).
   Deshalb steht in Zeile 2 zuerst ein fester Probewurf bzw. Testpunkt; erst nach der richtigen Formel ersetzen die Schüler ihn durch
   Zufallszahlen. Ereignis-Aufgaben (▶ Ablauf) haken die Schüler in der eigenständigen Fassung selbst ab.
+- **Ablauf mit Zufall:** Der Ablauf rechnet mit den Zufallszahlen, die gerade in der Tabelle stehen (`cellsNow` in `js/main.js`),
+  nicht mit neu gewürfelten; Wertschildchen zeigen höchstens 4 Nachkommastellen bzw. das Zahlenformat der Zelle.
 
 ## Lernpfad-Editor (PathFinder)
 
