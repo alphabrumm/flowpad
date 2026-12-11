@@ -15,6 +15,8 @@ const T = await import(pathToFileURL(path.join(PF, 'pftext.js')).href);
 const { pappPlugin } = await import(pathToFileURL(path.join(PF, 'pfpapp.js')).href);
 
 const REL = '10/M10-2_Zufall_im_Rechenblatt.html';
+// Schrift „Caveat“ (SIL OFL, wie im Stickeralbum von PathFinder): fett, auf Latein und deutsche Zeichen beschnitten, eingebettet (der Lernpfad läuft abgeschottet)
+const CAVEAT = 'data:font/woff;base64,' + fs.readFileSync(path.join(HERE, '..', 'fonts', 'Caveat-700-sub.woff')).toString('base64');
 let k = 0;
 const env = { emptyDoc: f => ({ form: f, stations: [], design: {}, cert: { on: true }, kicker: '', goals: [] }), palettes: ['Pastell', 'Meer'].map(n => ({ n })), figures: [], uid: () => 'b' + (++k), plugins: [pappPlugin], isCheck: () => false, appName: 'probe' };
 const r = T.parseText(TEXT, env);
@@ -102,56 +104,76 @@ const html = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(doc.title)}${TEACH ? ' – Lehrkraft-Fassung' : ''}</title>
 <style>
-:root { --bg:#eef3f9; --fl:#fff; --fl2:#f4f8fd; --ink:#142235; --ink2:#4d5f78; --line:#c9d6e6; --a1:#2a6fd6; --a2:#1f8a45; --bad:#c0392b; --gold:#b07a00; --goldsoft:#fff4d6; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0d1626; --fl:#142036; --fl2:#1a2842; --ink:#e8f0fa; --ink2:#a9b8cf; --line:#2a3d5c; --a1:#7fb0ff; --a2:#6fd08b; --bad:#ff8a80; --gold:#f2c14e; --goldsoft:#3a2f12; color-scheme: dark; } }
+@font-face { font-family: "Caveat"; src: url(${CAVEAT}) format("woff"); font-weight: 700; font-display: swap; }
+/* Design „Stickeralbum“ wie in probe/PathFinder (ALBUM_THEME): Farben hell und dunkel, Sticker-Plätze, Sticker-Nummern */
+:root { --bg:#fdf3e3; --fl:#fff; --fl2:#fff6e8; --ink:#2a2340; --ink2:#625a7c; --line:#e6d6bd; --a1:#6a3fd1; --a1s:#e7ddff; --a2:#d1356b; --a2s:#ffdce8;
+  --a3:#ffcf3f; --a3d:#e0a500; --a3s:#fff4cc; --a3ink:#2a2340; --g1:#7b4fe0; --g2:#9b5de5; --g3:#f15bb5; --good:#1f8f55; --bad:#c23b3b;
+  --al1:#ffcf3f; --al2:#f15bb5; --al3:#4cc9f0; --al4:#06d6a0; --al5:#9b5de5; --al6:#ff8f3f; --slot: color-mix(in srgb, var(--ink) 32%, transparent);
+  --disp: "Caveat", "Bradley Hand", "Segoe Print", cursive; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1830; --fl:#2a2342; --fl2:#332a50; --ink:#f6f1ff; --ink2:#c4bbdd; --line:#463c66; --a1:#b79bff; --a1s:#3b2f66; --a2:#ff8fb8; --a2s:#4a2238;
+  --a3:#ffcf3f; --a3d:#ffdf7a; --a3s:#3d3418; --g1:#4a2f8f; --g2:#5d3aa0; --g3:#8f2f6e; --good:#78d29d; --bad:#ff8a8a; color-scheme: dark; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
-.hero { padding: 22px 18px 18px; background: linear-gradient(120deg, #2a6fd6, #1f8a45); color: #fff; }
-.hero small { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; font-size: 12px; }
-.hero h1 { margin: 4px 0 2px; font-size: 28px; line-height: 1.15; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--a2) 22%, transparent) 2px, transparent 2.6px), radial-gradient(color-mix(in srgb, var(--a1) 18%, transparent) 2px, transparent 2.6px);
+  background-size: 44px 44px; background-position: 0 0, 22px 22px; }
+.hero { position: relative; display: flex; gap: 16px; align-items: center; padding: 22px 18px 20px; color: #fff; background: linear-gradient(120deg, var(--g1), var(--g2) 55%, var(--g3)); }
+.logo { flex: none; width: 74px; height: 74px; display: grid; place-items: center; font-size: 40px; background: var(--al1); border: 4px solid #fff; border-radius: 26px; box-shadow: 0 5px 0 rgba(0,0,0,.18); transform: rotate(-6deg); }
+.hero small { font-weight: 700; letter-spacing: .06em; font-size: 13px; opacity: .95; }
+.hero h1 { margin: 2px 0; font: 700 40px/1 var(--disp); text-shadow: 0 3px 0 rgba(0,0,0,.18); }
 .hero p { margin: 0; opacity: .95; }
-.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; padding: 8px 18px; background: var(--fl); border-bottom: 1px solid var(--line); font-size: 14px; }
-.bar .track { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .bar .fill { height: 100%; width: 0; background: var(--a2); transition: width .4s; }
-main { padding: 4px 18px 60px; max-width: 760px; }
-.goals { background: var(--fl); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-top: 16px; }
-.goals ul { margin: 6px 0; padding-left: 1.2em; }
-.station h2 { display: flex; gap: 12px; align-items: center; margin: 34px 0 8px; font-size: 22px; line-height: 1.2; }
-.station h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--ink2); }
-.nr { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--a1); color: #fff; font-size: 18px; }
-@media (prefers-color-scheme: dark) { .nr { color: #0d1626; } }
-h3.sub { margin: 22px 0 4px; font-size: 18px; color: var(--a1); }
-code { font: .9em ui-monospace, Menlo, monospace; background: var(--fl2); border: 1px solid var(--line); padding: 0 5px; border-radius: 5px; white-space: nowrap; }
-figure { margin: 12px 0; } figure img { width: 100%; max-width: 520px; display: block; border-radius: 12px; } figcaption { font-size: 13px; color: var(--ink2); }
-.info { border-radius: 12px; padding: 10px 14px; margin: 12px 0; background: var(--fl2); border: 1px solid var(--line); border-left: 6px solid var(--a1); }
-.info.merke, .info.abschluss { border-left-color: var(--a2); } .info.tipp { border-left-color: var(--gold); }
-.card { background: var(--fl); border: 1px solid var(--line); border-left: 6px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
-.card.done { border-left-color: var(--a2); }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 18px; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 2px solid var(--line); font-size: 14px; }
+.bar .album { font: 700 22px/1 var(--disp); color: var(--a1); }
+.bar .track { flex: 1; min-width: 120px; height: 10px; border-radius: 999px; background: var(--fl2); border: 2px solid var(--line); overflow: hidden; }
+.bar .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--al1), var(--al2), var(--al3)); transition: width .5s ease; }
+.stops { display: flex; gap: 8px; } .stops a { display: grid; place-items: center; width: 34px; height: 34px; border: 2.5px dashed var(--slot); border-radius: 50%; color: var(--ink2); font: 700 20px/1 var(--disp); text-decoration: none; }
+.stops a.done { border: 3px solid #fff; color: #fff; background: var(--al1); box-shadow: 0 2px 4px rgba(0,0,0,.2); transform: rotate(-8deg); }
+.stops a.done:nth-child(2) { background: var(--al2); transform: rotate(6deg); } .stops a.done:nth-child(3) { background: var(--al3); border-radius: 30%; } .stops a.done:nth-child(4) { background: var(--al4); transform: rotate(10deg); }
+.stops a.pop { animation: pop .7s cubic-bezier(.2, 1.7, .4, 1); } @keyframes pop { 0% { transform: scale(1.9) rotate(-30deg); opacity: 0; } 60% { opacity: 1; } }
+#xp { color: var(--a2); }
+main { padding: 4px 14px 60px; max-width: 780px; }
+.goals, .station { background: var(--fl); border-radius: 24px; box-shadow: 0 6px 0 var(--line); padding: 14px 20px 18px; margin: 22px 0 26px; }
+.goals ul { margin: 6px 0 0; padding-left: 1.2em; } .goals > b { font: 700 26px/1 var(--disp); color: var(--a1); }
+.station h2 { display: flex; gap: 14px; align-items: center; margin: 0 0 10px; font: 700 30px/1.05 var(--disp); color: var(--a1); }
+.station h2 small { display: block; font: 400 14px/1.3 -apple-system, system-ui, sans-serif; color: var(--ink2); margin-top: 2px; }
+.nr { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border: 4px solid #fff; border-radius: 50%; background: var(--a2); color: #fff; box-shadow: 0 3px 6px rgba(0,0,0,.2); transform: rotate(-8deg); font: 700 28px/1 var(--disp); }
+.station:nth-of-type(2n) .nr { transform: rotate(6deg); }
+h3.sub { margin: 22px 0 4px; font: 700 25px/1.1 var(--disp); color: var(--a2); }
+code { font: .88em ui-monospace, Menlo, monospace; background: var(--a3s); border: 1px solid var(--line); padding: 0 5px; border-radius: 6px; white-space: nowrap; }
+figure { margin: 14px 0; } figure img { width: 100%; max-width: 520px; display: block; border-radius: 18px; border: 5px solid #fff; box-shadow: 0 4px 0 var(--line); } figcaption { font-size: 13px; color: var(--ink2); margin-top: 4px; }
+.info { border-radius: 18px; padding: 10px 14px; margin: 14px 0; background: var(--a1s); border: 2px solid color-mix(in srgb, var(--a1) 35%, transparent); }
+.info > b { font: 700 22px/1.1 var(--disp); color: var(--a1); }
+.info.merke, .info.abschluss { background: color-mix(in srgb, var(--al4) 16%, var(--fl)); border-color: color-mix(in srgb, var(--good) 45%, transparent); } .info.merke > b, .info.abschluss > b { color: var(--good); }
+.info.tipp { background: var(--a3s); border-color: var(--a3d); } .info.tipp > b { color: var(--ink); }
+.card { position: relative; background: var(--fl2); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; margin: 16px 0; }
+.card.done { border-color: var(--good); }
+.card.done::after { content: "✓"; position: absolute; top: -14px; right: -10px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 3px solid #fff; background: var(--al4); color: #fff; font: 800 22px/1 system-ui, sans-serif; box-shadow: 0 2px 5px rgba(0,0,0,.25); transform: rotate(10deg); }
 .card header { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; }
-.card header b { flex: 1; } .kind { font-size: 13px; font-weight: 700; color: var(--ink2); } .xp { font-size: 13px; font-weight: 700; color: var(--gold); }
-.card.done header b::after { content: "  ✓ geschafft"; color: var(--a2); }
-.answer { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 8px; }
+.card header b { flex: 1; font: 700 24px/1.1 var(--disp); } .kind { font-size: 13px; font-weight: 700; color: var(--ink2); } .xp { font-size: 13px; font-weight: 800; color: var(--a2); margin-right: 22px; }
+.answer { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 10px; }
 .hint { font-size: 14px; color: var(--ink2); }
-.btn { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 2px solid var(--a1); background: var(--a1); color: #fff; font: 700 16px/1 inherit; cursor: pointer; }
-@media (prefers-color-scheme: dark) { .btn { color: #0d1626; } }
-.btn.ghost { background: transparent; color: var(--a1); }
+.btn { min-height: 44px; padding: 0 20px; border: 0; border-bottom: 4px solid var(--a3d); border-radius: 999px; background: var(--a3); color: var(--a3ink); font: 800 16px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
+.btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.btn.ghost { background: var(--fl); color: var(--a1); border: 2px solid var(--a1); border-bottom-width: 4px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-input[data-a], .frac input { font: inherit; min-height: 44px; width: 150px; padding: 4px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--fl2); color: var(--ink); }
+input[data-a], .frac input { font: inherit; min-height: 44px; width: 150px; padding: 4px 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--fl); color: var(--ink); }
 .frac { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; } .frac input { width: 70px; text-align: center; min-height: 38px; } .frac span { width: 76px; border-top: 3px solid var(--ink); }
-.msg { font-weight: 700; } .msg.ok { color: var(--a2); } .msg.bad { color: var(--bad); }
+.msg { font-weight: 700; } .msg.ok { color: var(--good); } .msg.bad { color: var(--bad); }
 fieldset { border: 0; margin: 10px 0 4px; padding: 0; } legend { font-weight: 700; margin-bottom: 4px; }
-fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-fieldset label input { margin-top: 5px; width: 20px; height: 20px; flex: none; }
-fieldset.ok label:has(input:checked) { border-color: var(--a2); background: color-mix(in srgb, var(--a2) 14%, transparent); }
-fieldset.bad label:has(input:checked) { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); }
-.tips ol { margin: 6px 0 0; padding-left: 1.4em; } .tips li { background: var(--goldsoft); border-radius: 8px; padding: 4px 8px; margin: 4px 0; }
-.sol { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--a2) 12%, var(--fl)); border: 1px solid var(--a2); }
+fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; margin: 6px 0; border: 2px solid var(--line); border-radius: 14px; background: var(--fl); cursor: pointer; }
+fieldset label input { margin-top: 5px; width: 20px; height: 20px; flex: none; accent-color: var(--a1); }
+fieldset.ok label:has(input:checked) { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--fl)); }
+fieldset.bad label:has(input:checked) { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--fl)); }
+.tips ol { margin: 6px 0 0; padding-left: 1.4em; } .tips li { background: var(--a3s); border-radius: 12px; padding: 4px 10px; margin: 4px 0; }
+.sol { margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: color-mix(in srgb, var(--al4) 14%, var(--fl)); border: 2px solid var(--good); }
 .sol ul { margin: 4px 0 0; padding-left: 1.2em; } .tips > b { font-size: 14px; color: var(--ink2); }
-.teach { background: color-mix(in srgb, var(--a2) 14%, var(--fl)); border: 2px solid var(--a2); border-radius: 12px; padding: 10px 14px; margin: 16px 0; }
-.outside { background: var(--goldsoft); border: 2px dashed var(--gold); border-radius: 12px; padding: 10px 14px; margin: 16px 0; }
+.teach { background: color-mix(in srgb, var(--al4) 14%, var(--fl)); border: 2px solid var(--good); border-radius: 18px; padding: 10px 14px; margin: 16px 0; }
+.outside { background: var(--a3s); border: 2px dashed var(--a3d); border-radius: 18px; padding: 10px 14px; margin: 16px 0; }
+a { color: var(--a1); }
+@media (prefers-reduced-motion: reduce) { .stops a.pop { animation: none; } .bar .fill { transition: none; } }
 </style></head>
 <body>
-<div class="hero"><small>${esc(doc.kicker)}${TEACH ? ' · Lehrkraft-Fassung' : ''}</small><h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p></div>
-<div class="bar"><span id="cnt">0 von ${nTasks} geschafft</span><div class="track"><div class="fill" id="fill"></div></div><b id="xp">0 XP</b></div>
+<div class="hero"><div class="logo" aria-hidden="true">🎲</div><div><small>${esc(doc.kicker)}${TEACH ? ' · Lehrkraft-Fassung' : ''}</small><h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p></div></div>
+<div class="bar"><span class="album">Dein Album</span><nav class="stops" aria-label="Stationen">${doc.stations.map((s, i) => `<a href="#st${i + 1}" title="${esc(s.title)}">${i + 1}</a>`).join('')}</nav><div class="track"><div class="fill" id="fill"></div></div><span id="cnt">0 von ${nTasks} geschafft</span><b id="xp">0 XP</b></div>
 <main>
 ${TEACH ? `<div class="teach"><b>Lehrkraft-Fassung – alles ausgefüllt.</b> Antworten, Quiz und Tipps (auch die für Schüler verborgenen) sind eingetragen.
 „▶ Lösung in FlowPad zeigen“ legt zu jeder App-Aufgabe einen eigenen Reiter „✓ …“ mit der fertigen Tabelle an (Zufallszahlen, ausgefüllte Formeln, Auswertung; bei π mit Diagramm) – die Reiter der Schüler-Fassung bleiben unberührt.
@@ -176,6 +198,13 @@ ${stations}
     document.getElementById('cnt').textContent = n + ' von ' + cards.length + ' geschafft';
     document.getElementById('fill').style.width = Math.round(n / cards.length * 100) + '%';
     document.getElementById('xp').textContent = xp + ' XP';
+    // Stationen als Sticker: Eine Station klebt ihren Sticker ein, sobald alle ihre Aufgaben geschafft sind
+    [].forEach.call(document.querySelectorAll('.station'), function (st, i) {
+      var cs = st.querySelectorAll('.card'), ok = cs.length && [].every.call(cs, function (c) { return S.solved[c.dataset.id]; }), a = document.querySelectorAll('.stops a')[i];
+      if (!a) return; if (ok && !a.classList.contains('done') && show.ready) { a.classList.add('pop'); setTimeout(function () { a.classList.remove('pop'); }, 800); }
+      a.classList.toggle('done', !!ok); a.textContent = ok ? '★' : String(i + 1);
+    });
+    show.ready = true;
   }
   function solve(c, text) { if (!S.solved[c.dataset.id]) { S.solved[c.dataset.id] = 1; save(); } say(c, text || '✓ Richtig!', true); show(); }
   function say(c, t, ok) { var m = c.querySelector('.msg'); if (m) { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad'); } }
