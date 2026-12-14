@@ -16,7 +16,13 @@ import { ProbeBridge } from './probeapp.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const pref = { get(k, d) { try { const v = localStorage.getItem('flowpad.' + k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('flowpad.' + k, v); } catch (e) { } } };
+// Als probe-App: Ansichten (Tabelle/Diagramm/Lernpfad) nur im Speicher – probe steuert sie je Aufgabe, und die eigenen Einstellungen von FlowPad bleiben unberührt
+// (im abgeschotteten iFrame gibt es ohnehin kein localStorage)
+const PREF_MEM = ProbeBridge.wanted() ? new Map() : null, PREF_LOCAL = new Set(['showGrid', 'showDfd', 'lpCollapsed']);
+const pref = {
+    get(k, d) { if (PREF_MEM?.has(k)) return PREF_MEM.get(k); try { const v = localStorage.getItem('flowpad.' + k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { if (PREF_MEM && PREF_LOCAL.has(k)) { PREF_MEM.set(k, String(v)); return; } if (PREF_MEM) PREF_MEM.set(k, String(v)); try { localStorage.setItem('flowpad.' + k, v); } catch (e) { } },
+};
 
 let project = null;          // aktuelles Projekt
 let probe = null;            // FlowPad als probe-App (?probeapp=1): probe hält den Stand, siehe probeapp.js
@@ -552,8 +558,8 @@ async function lernpfadAction(m) {
         touch();
         grid.select(a);
         if (layoutMode() !== 'wide') showView(m.mode === 'formel' ? 'tabelle' : 'diagramm');
-        if (m.ansichten || m.views) setViews(m.ansichten || m.views);
-        ensureView(m.mode === 'formel' ? 'grid' : 'dfd');
+        if (m.ansichten || m.views) setViews(m.ansichten || m.views); // ausdrücklich gesetzte Ansichten gelten (probe: Diagramm nur bei Diagramm-Aufgaben)
+        else ensureView(m.mode === 'formel' ? 'grid' : 'dfd');
         return;
     }
     if (m.action === 'getSheet') {
@@ -995,6 +1001,7 @@ async function start() {
             // Lösungsansicht (probe v4): Musterformeln eintragen, Formel als Diagramm, Band „Musterlösung“
             cells: map => { Object.entries(map).forEach(([a, v]) => setCell(String(a).toUpperCase(), v)); afterSheetChange(); },
             select: a => { if (validCell(a)) grid.select(a); },
+            views: v => setViews(v), // { tabelle, diagramm }
             solution: on => { document.body.classList.toggle('fp-solution', !!on); $('#saved').textContent = on ? 'Musterlösung' : ''; },
         });
         await probe.start();

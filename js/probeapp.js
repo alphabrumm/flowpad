@@ -158,6 +158,8 @@ export class ProbeBridge {
         this.runs = ok ? +s.runs || 0 : 0;
         const p = ok ? { format: 'flowpad', version: 1, name: 'FlowPad', tabs: s.tabs, tab: s.tab } : null;
         await this.api.open(p, ok ? s.sel : null);
+        // in probe: Diagramm-Ansicht nur, wenn im Stand schon Diagramme sind (sonst nur die Tabelle; Diagramm-Aufgaben blenden es ein)
+        this.api.views({ tabelle: true, diagramm: !!(ok && s.tabs.some(x => x && x.dfds && Object.keys(x.dfds).length)) });
         this.api.setReadonly(this.readonly);
     }
 
@@ -169,13 +171,17 @@ export class ProbeBridge {
         const P = this.exam ? [] : parsePruefung(t.pruefung).filter(c => !c.bad);
         this.task = { id: String(t.id ?? ''), title, pruefung: this.exam ? '' : String(t.pruefung ?? ''), vid: V?.sheet.id || '' };
         // Gibt es den Reiter schon (Aufgabe erneut geöffnet, Stand aus probe), bleibt das Diagramm des Kindes: nicht leeren, nicht neu vorgeben
-        const fresh = V ? (await this.api.sheet({ ...V.sheet, id: V.sheet.id, title: V.sheet.title, select: V.cell || P[0]?.cell || 'A1', ...(V.views ? { ansichten: V.views } : {}) })) !== 'existing' : true;
+        // Ansichten: in probe ist das Diagramm nur bei Diagramm-Aufgaben eingeblendet (Modus diagramm, „Diagramm:“, Prüfung mit „(diagramm)“) – „Ansichten:“ in der Vorlage geht vor
+        const dfdTask = !!(V?.dfd || V?.mode === 'diagramm' || parsePruefung(t.pruefung).some(c => !c.bad && c.how === 'diagramm'));
+        const views = V?.views || { tabelle: true, diagramm: dfdTask };
+        if (!V) this.api.views(views);
+        const fresh = V ? (await this.api.sheet({ ...V.sheet, id: V.sheet.id, title: V.sheet.title, select: V.cell || P[0]?.cell || 'A1', ansichten: views })) !== 'existing' : true;
         const main = V?.cell || P[0]?.cell;
         // Aufgaben für die anderen Zellen der Prüfung zuerst, die Hauptzelle zuletzt (wird gewählt)
-        for (const c of P.filter(c => c.cell !== main)) await this.api.task({ cell: c.cell, id: this.task.id, target: c.target, title, mode: c.how || V?.mode || '' });
+        for (const c of P.filter(c => c.cell !== main)) await this.api.task({ cell: c.cell, id: this.task.id, target: c.target, title, mode: c.how || V?.mode || '', ansichten: views });
         if (main) {
             const c = P.find(x => x.cell === main);
-            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(fresh && V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.dfd && V.dfd !== 'leer' ? { read: true } : {}), ...(V?.lock?.length ? { lock: V.lock } : {}), ...(V?.views ? { ansichten: V.views } : {}) });
+            await this.api.task({ cell: main, id: this.task.id, target: c?.target, title, mode: c?.how || V?.mode || '', ...(fresh && V?.dfd === 'leer' ? { dfd: 'leer' } : {}), ...(V?.dfd && V.dfd !== 'leer' ? { read: true } : {}), ...(V?.lock?.length ? { lock: V.lock } : {}), ansichten: views });
             if (fresh && V?.dfd && V.dfd !== 'leer') await this.api.dfd(main, V.dfd);
         }
         if (!this.exam && title) this.api.toast(`Aufgabe „${title}“ geöffnet`);
@@ -192,7 +198,8 @@ export class ProbeBridge {
         this.sol = true; clearTimeout(this.timer);
         const V = parseVorlage(t.vorlage, 'Musterlösung');
         await this.api.open(null); this.api.setReadonly(false);
-        if (V) await this.api.sheet({ ...V.sheet, id: 'loesung', title: 'Musterlösung', select: C[0].cell, ...(V.views ? { ansichten: V.views } : {}) });
+        const views = V?.views || { tabelle: true, diagramm: C.some(c => c.how === 'diagramm') };
+        if (V) await this.api.sheet({ ...V.sheet, id: 'loesung', title: 'Musterlösung', select: C[0].cell, ansichten: views }); else this.api.views(views);
         this.api.cells(Object.fromEntries(C.map(c => [c.cell, c.target])));
         for (const c of C.filter(c => c.how === 'diagramm')) await this.api.dfd(c.cell, c.target); // Diagramm aus der Musterformel
         const main = C.find(c => c.how === 'diagramm') || C[C.length - 1]; this.api.select(main.cell);
